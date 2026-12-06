@@ -29,7 +29,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.2.1"
+          gradle-version: "9.9.1"
       - name: Verify toolchain
         run: java -version
       - name: Run core tests
@@ -49,6 +49,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.2.1"
+          gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon :fabric-1_21_8:build
