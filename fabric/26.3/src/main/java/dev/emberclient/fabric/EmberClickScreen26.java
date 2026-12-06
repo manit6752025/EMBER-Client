@@ -14,7 +14,7 @@ public final class EmberClickScreen26 extends Screen {
 
     private static Component featureLabel(String id) {
         EmberFeatures26.Feature feature = EmberFeatures26.get(id);
-        return Component.literal(feature.name + "  [" + (feature.active() ? "ON" : "OFF") + "]");
+        return Component.literal(feature.name + "  [" + (feature.active() ? "ON" : "OFF") + "]  ·  " + EmberFeatures26.keyName(feature));
     }
 
     private void addFeatureButton(String id, int x, int y) {
@@ -32,12 +32,12 @@ public final class EmberClickScreen26 extends Screen {
         addFeatureButton("coords", left + 222, top + 82);
         addFeatureButton("keystrokes", left + 24, top + 118);
         addRenderableWidget(Button.builder(
-                Component.literal("Focus mode: " + EmberFeatures26.get("focus").mode.name()),
+                Component.literal("Focus " + EmberFeatures26.keyName(EmberFeatures26.get("focus")) + " mode: " + EmberFeatures26.get("focus").mode.name()),
                 button -> {
                     EmberFeatures26.Feature focus = EmberFeatures26.get("focus");
                     EmberFeatures26.setMode("focus", focus.mode == EmberFeatures26.Mode.HOLD
                             ? EmberFeatures26.Mode.TOGGLE : EmberFeatures26.Mode.HOLD);
-                    button.setMessage(Component.literal("Focus mode: " + focus.mode.name()));
+                    button.setMessage(Component.literal("Focus " + EmberFeatures26.keyName(focus) + " mode: " + focus.mode.name()));
                 }
         ).bounds(left + 222, top + 118, 174, 28).build());
         addFeatureButton("cps", left + 24, top + 154);
