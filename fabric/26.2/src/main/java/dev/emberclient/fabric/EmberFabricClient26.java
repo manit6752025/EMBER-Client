@@ -109,11 +109,10 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         y += 13;
                     }
                     if (EmberFeatures26.enabled("direction")) {
-                        String[] headings = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
                         float yaw = client.player.getYRot();
-                        int headingIndex = Math.floorMod((int) Math.floor((yaw + 22.5f) / 45.0f) + 4, 8);
-                        int degrees = Math.floorMod(Math.round(yaw), 360);
-                        graphics.text(client.font, "FACING  " + headings[headingIndex] + "  ·  " + degrees + "°",
+                        String heading = dev.emberclient.core.orientation.CompassMath.heading(yaw);
+                        int degrees = dev.emberclient.core.orientation.CompassMath.normalizedDegrees(yaw);
+                        graphics.text(client.font, "FACING  " + heading + "  ·  " + degrees + "°",
                                 8, y, 0xFFB69BFF, true);
                         y += 13;
                     }
