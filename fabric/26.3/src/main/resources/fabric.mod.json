@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "emberclient",
+  "version": "${version}",
+  "name": "EMBER Client",
+  "description": "EMBER client for Minecraft 26.3; feature parity is being ported to the SDL and extracted-render-state APIs.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.emberclient.fabric.EmberFabricClient26"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
