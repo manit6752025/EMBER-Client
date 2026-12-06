@@ -206,6 +206,13 @@ final class EmberFeatures {
         Properties properties = new Properties();
         try (var input = Files.newInputStream(path)) {
             properties.load(input);
+            int schemaVersion;
+            try { schemaVersion = Integer.parseInt(properties.getProperty("config.version", "0")); }
+            catch (NumberFormatException exception) { schemaVersion = 0; }
+            if (schemaVersion > 1) {
+                System.err.println("EMBER config was created by a newer version; keeping defaults.");
+                return;
+            }
             for (Feature feature : FEATURES.values()) {
                 String key = properties.getProperty(feature.id + ".key");
                 String mode = properties.getProperty(feature.id + ".mode");
@@ -227,18 +234,32 @@ final class EmberFeatures {
 
     static void save(Path path) {
         Properties properties = new Properties();
+        properties.setProperty("config.version", "1");
         for (Feature feature : FEATURES.values()) {
             properties.setProperty(feature.id + ".key", keyName(feature));
             properties.setProperty(feature.id + ".mode", feature.mode.name().toLowerCase());
             properties.setProperty(feature.id + ".enabled", Boolean.toString(feature.toggled));
         }
+        Path temporary = null;
         try {
             Files.createDirectories(path.getParent());
-            try (var output = Files.newOutputStream(path)) {
+            temporary = Files.createTempFile(path.getParent(), "ember-config-", ".tmp");
+            try (var output = Files.newOutputStream(temporary)) {
                 properties.store(output, "EMBER client feature configuration");
+            }
+            try {
+                Files.move(temporary, path, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException exception) {
             System.err.println("EMBER could not save keybinds: " + exception.getMessage());
+        } finally {
+            if (temporary != null) {
+                try { Files.deleteIfExists(temporary); }
+                catch (IOException ignored) { /* Best-effort cleanup. */ }
+            }
         }
     }
 }
