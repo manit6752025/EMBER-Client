@@ -95,6 +95,11 @@ A single JAR is never assumed to work across Minecraft releases. EMBER uses a sh
 Release downloads will be published per Minecraft version. Never install a JAR built for a different game version.
 
 
+
+## Editable client configuration
+
+Modern 1.21.x adapters store module state and keybinds in `.minecraft/config/ember/client.yml`. The file is generated on first save and can be edited while Minecraft is closed. Its schema is versioned; invalid values are ignored in favour of safe defaults, and writes use a temporary file with an atomic replace where supported. Existing `keybinds.properties` files are imported automatically when no YAML file exists. See [docs/client.example.yml](docs/client.example.yml) for the supported format. This is a deliberately small YAML subset for EMBER's own settings, not a general-purpose YAML interpreter. The 26.x adapters and Forge 1.8.9 still need their own persistent-config integration.
+
 ## Release asset layout
 
 Each full release is intended to publish a version-matched Java client JAR and an install ZIP for every supported Java target: Fabric 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3, plus Forge 1.8.9. Each modern install ZIP bundles its exact JAR, installation notes and the matching original EMBER BedWars resource pack, so users do not need to generate the pack themselves. The resource pack is selected in Minecraft's Resource Packs screen after installation; it is not silently enabled. The release also includes `SHA256SUMS.txt` and GitHub's source-code ZIP/TAR.GZ archives. A `.mcworld` is published only when a genuine exported Bedrock world passes packaging validation.
