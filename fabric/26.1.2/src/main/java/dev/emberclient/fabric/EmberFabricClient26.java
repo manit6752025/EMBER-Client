@@ -119,7 +119,9 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                     }
                     if (EmberFeatures26.enabled("dimension")) {
                         String dimension = client.level == null ? "unknown" : client.level.dimension().location().toString();
-                        graphics.text(client.font, "DIMENSION  " + dimension, 8, y, 0xFFB8C4D8, true);
+                        String biome = client.level == null ? "unknown" : client.level.getBiome(client.player.blockPosition())
+                                .unwrapKey().map(key -> key.location().toString()).orElse("unknown");
+                        graphics.text(client.font, "DIMENSION  " + dimension + "  ·  " + biome, 8, y, 0xFFB8C4D8, true);
                         y += 13;
                     }
                     if (EmberFeatures26.enabled("armor")) {
