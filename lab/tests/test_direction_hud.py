@@ -106,8 +106,9 @@ class DirectionHudTests(unittest.TestCase):
             with self.subTest(version=version):
                 self.assertIn('"dimension", "Dimension HUD"', features)
                 self.assertIn('enabled("dimension")', client)
-                self.assertIn('dimension().location().toString()', client)
+                self.assertIn('dimension().toString()', client)
                 self.assertIn('getBiome(client.player.blockPosition())', client)
+                self.assertIn('.unwrapKey().map(Object::toString)', client)
 
 
     def test_forge_189_world_info_hud_is_toggleable_and_persisted(self):
