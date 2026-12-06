@@ -19,8 +19,8 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F004 Gradle wrapper and dependency locking
 - [ ] F005 Java toolchain policy
 - [ ] F006 Client bootstrap and lifecycle
-- [ ] F007 Module registry and metadata
-- [ ] F008 Typed settings model
+- [x] F007 Module registry and metadata
+- [x] F008 Typed settings model
 - [ ] F009 Setting validation and migrations
 - [ ] F010 Lifecycle-safe event bus
 - [ ] F011 Tick/render/input/world event abstractions
@@ -67,14 +67,14 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F050 UI localization and text scaling
 
 ## Phase 2 — Core HUD and quality of life (F051–F085)
-- [ ] F051 FPS display
+- [x] F051 FPS display
 - [ ] F052 Ping display and history
-- [ ] F053 Coordinates and facing
+- [x] F053 Coordinates and facing
 - [ ] F054 Biome/dimension display
 - [ ] F055 Clock and session timer
 - [ ] F056 Frame-time and memory monitor
 - [ ] F057 Local CPS counter
-- [ ] F058 Keystrokes HUD
+- [x] F058 Keystrokes HUD
 - [ ] F059 Sprint/sneak indicators
 - [ ] F060 Armor and durability HUD
 - [ ] F061 Held item and cooldown HUD
@@ -91,7 +91,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F072 Scoreboard styling
 - [ ] F073 Tab-list readability
 - [ ] F074 Advancement/toast history
-- [ ] F075 Session statistics
+- [x] F075 Session statistics
 - [ ] F076 Death-location marker where observable
 - [ ] F077 Resource-pack profile switcher
 - [ ] F078 Subtitle accessibility helpers
@@ -313,4 +313,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository has a shared Java core scaffold, module registry, session statistics, initial tests, CI workflow, compatibility notes and a Bedrock packaging helper. It does not yet contain a launchable Fabric client, working ClickGUI, published JAR or .mcworld artifact.
+The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable ClickGUI in active development, local .ember commands, persistent toggle/hold keybinds, local profiles, a visible-state BedWars scoreboard parser with fixtures, CI and a Bedrock packaging helper. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
