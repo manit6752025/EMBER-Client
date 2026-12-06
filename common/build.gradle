@@ -2,14 +2,11 @@ plugins {
     id "java-library"
 }
 
-def runtimeJava = Runtime.version().feature()
 def minimumJava = providers.gradleProperty("java_version").get().toInteger()
 
 java {
     toolchain {
-        // Use the JDK running this build. CI exercises 21–25 while all outputs
-        // remain Java 21 bytecode through options.release below.
-        languageVersion = JavaLanguageVersion.of(runtimeJava)
+        languageVersion = JavaLanguageVersion.of(minimumJava)
     }
     withSourcesJar()
 }

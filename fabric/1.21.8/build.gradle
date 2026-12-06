@@ -49,7 +49,6 @@ jar {
 }
 
 loom {
-    mixin {
-        defaultRefmapName = "ember.refmap.json"
-    }
+    useLegacyMixinAp = true
 }
+
