@@ -1,6 +1,7 @@
 package dev.emberclient.fabric;
 
 import java.util.List;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -62,8 +63,10 @@ public final class EmberHudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        if (click.button() == 0) {
             List<Element> items = elements();
             for (int i = items.size() - 1; i >= 0; i--) {
                 Element element = items.get(i);
@@ -79,12 +82,14 @@ public final class EmberHudEditorScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-        if (draggingId != null && button == 0) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        if (draggingId != null && click.button() == 0) {
             Element element = elements().stream().filter(item -> item.id().equals(draggingId)).findFirst().orElse(null);
             if (element != null) {
                 int x = Math.min(Math.max(0, (int) mouseX - dragOffsetX), Math.max(0, width - element.width()));
@@ -93,17 +98,17 @@ public final class EmberHudEditorScreen extends Screen {
             }
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(Click click) {
         if (draggingId != null) {
             EmberHudLayout.save();
             draggingId = null;
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     @Override
