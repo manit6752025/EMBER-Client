@@ -73,6 +73,21 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('EquipmentSlot.HEAD', client)
                 self.assertIn('addFeatureButton("armor"', screen)
 
+
+    def test_held_item_and_attack_cooldown_hud_is_integrated(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("getMainHandStack()", source)
+                self.assertIn("getAttackCooldownProgress(0.0F)", source)
+                self.assertIn('"HELD  " + heldName', source)
+        for version in ("26.1.2", "26.2", "26.3"):
+            source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("getMainHandItem()", source)
+                self.assertIn("getAttackStrengthScale(0.0F)", source)
+                self.assertIn('"HELD  " + heldName', source)
+
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
         client = (base / "EmberLegacy189.java").read_text()
