@@ -90,6 +90,9 @@ public final class EmberFabricClient implements ClientModInitializer {
                 String time = state.secondsRemaining().map(seconds -> String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)).orElse("unknown");
                 client.player.sendMessage(Text.literal("§dEMBER §fBedWars §7phase=" + state.phase().name().toLowerCase(java.util.Locale.ROOT)
                         + " time=" + time + " resources=" + state.resources() + " beds=" + state.bedAlive()), false);
+                for (String diagnostic : state.diagnostics()) {
+                    client.player.sendMessage(Text.literal(" §8• " + diagnostic), false);
+                }
             }
             case "bind" -> {
                 if (args.length < 4) {
