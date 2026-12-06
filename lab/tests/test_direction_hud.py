@@ -117,7 +117,7 @@ class DirectionHudTests(unittest.TestCase):
         self.assertIn("worldInfoEnabled", client)
         self.assertIn("getDimensionName()", client)
         self.assertIn("getBiomeGenForCoords", client)
-        self.assertIn('"world_info:\\n    enabled: " + worldInfoEnabled', client)
+        self.assertIn('"  world_info:\\n    enabled: " + worldInfoEnabled', client)
         self.assertIn("World Info:", gui)
 
     def test_legacy_adapter_registers_and_renders_direction(self):
