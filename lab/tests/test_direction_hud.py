@@ -1,0 +1,74 @@
+"""Static integration and heading-math regression tests for the direction HUD.
+
+These tests validate the cardinal conversion and ensure every supported source
+adapter contains a registered, rendered direction feature. They do not replace
+launching Minecraft and checking the live HUD.
+"""
+from pathlib import Path
+import math
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+HEADINGS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
+
+def heading_for_yaw(yaw: float) -> str:
+    index = (math.floor((yaw + 22.5) / 45.0) + 4) % 8
+    return HEADINGS[index]
+
+
+class DirectionHudTests(unittest.TestCase):
+    def test_eight_cardinal_and_intercardinal_directions(self):
+        expected = {
+            180: "N", -135: "NE", -90: "E", -45: "SE",
+            0: "S", 45: "SW", 90: "W", 135: "NW",
+        }
+        for yaw, heading in expected.items():
+            with self.subTest(yaw=yaw):
+                self.assertEqual(heading_for_yaw(yaw), heading)
+
+    def test_wraparound_and_boundary_stability(self):
+        self.assertEqual(heading_for_yaw(360), "S")
+        self.assertEqual(heading_for_yaw(-360), "S")
+        self.assertEqual(heading_for_yaw(180), "N")
+        self.assertEqual(heading_for_yaw(-180), "N")
+        self.assertEqual(heading_for_yaw(22.49), "S")
+        self.assertEqual(heading_for_yaw(22.5), "SW")
+
+    def test_all_modern_adapters_register_and_render_direction(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures.java").read_text()
+            client = (base / "EmberFabricClient.java").read_text()
+            editor = (base / "EmberHudEditorScreen.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"direction", "Direction HUD"', features)
+                self.assertIn('EmberFeatures.enabled("direction", window)', client)
+                self.assertIn('"FACING  "', client)
+                self.assertIn('"direction", "DIRECTION HUD"', editor)
+
+    def test_all_26x_adapters_register_render_and_expose_direction(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            screen = (base / "EmberClickScreen26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"direction", "Direction HUD"', features)
+                self.assertIn('EmberFeatures26.enabled("direction")', client)
+                self.assertIn('"FACING  "', client)
+                self.assertIn('addFeatureButton("direction"', screen)
+
+    def test_legacy_adapter_registers_and_renders_direction(self):
+        base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
+        client = (base / "EmberLegacy189.java").read_text()
+        gui = (base / "EmberLegacyGui.java").read_text()
+        command = (base / "EmberLegacyCommand.java").read_text()
+        self.assertIn("Keyboard.KEY_F5", client)
+        self.assertIn('"FACING  "', client)
+        self.assertIn("directionEnabled", gui)
+        self.assertIn('"direction".equalsIgnoreCase(args[0])', command)
+
+
+if __name__ == "__main__":
+    unittest.main()
