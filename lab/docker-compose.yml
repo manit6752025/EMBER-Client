@@ -1,0 +1,28 @@
+services:
+  ember-paper:
+    image: itzg/minecraft-server:java21
+    container_name: ember-private-lab
+    restart: unless-stopped
+    ports:
+      # Bind to loopback only: this lab is never exposed to the LAN or internet.
+      - "127.0.0.1:25565:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "1.21.8"
+      ONLINE_MODE: "TRUE"
+      ENABLE_WHITELIST: "TRUE"
+      WHITELIST: "${EMBER_LAB_WHITELIST:?Set EMBER_LAB_WHITELIST in lab/.env}"
+      ENABLE_RCON: "FALSE"
+      MEMORY: "2G"
+      MAX_PLAYERS: "4"
+      VIEW_DISTANCE: "6"
+      SIMULATION_DISTANCE: "4"
+      MOTD: "EMBER Private Test Lab"
+      TZ: "UTC"
+    volumes:
+      - ./data:/data
+      # Put only trusted, operator-approved anti-cheat test plugins here.
+      - ./plugins:/data/plugins:ro
+    security_opt:
+      - no-new-privileges:true
