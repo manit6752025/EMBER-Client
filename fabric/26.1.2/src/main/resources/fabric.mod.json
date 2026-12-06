@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "emberclient",
+  "version": "${version}",
+  "name": "EMBER Client",
+  "description": "EMBER client for Minecraft 26.1.2; unobfuscated adapter bootstrap, feature parity in progress.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.emberclient.fabric.EmberFabricClient26"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
