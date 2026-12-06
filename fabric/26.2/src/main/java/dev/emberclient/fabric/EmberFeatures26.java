@@ -35,6 +35,8 @@ final class EmberFeatures26 {
         register(category, inputType, "fps", "FPS Counter", InputConstants.KEY_F8, Mode.TOGGLE, true);
         register(category, inputType, "coords", "Coordinates", InputConstants.KEY_F9, Mode.TOGGLE, false);
         register(category, inputType, "keystrokes", "Keystrokes", InputConstants.KEY_F10, Mode.TOGGLE, false);
+        register(category, inputType, "cps", "Click Speed", InputConstants.KEY_F5, Mode.TOGGLE, false);
+        register(category, inputType, "effects", "Effect Tracker", InputConstants.KEY_F4, Mode.TOGGLE, false);
         register(category, inputType, "focus", "Focus Hold", InputConstants.KEY_R, Mode.HOLD, false);
     }
 
