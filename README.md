@@ -11,7 +11,7 @@ The active product plan is tracked in [ROADMAP.md](ROADMAP.md), covering 270 imp
 ## Project goals
 
 - Client-side Fabric mod for Minecraft Java Edition.
-- Version-specific adapters from Java 1.21.8 through the 26.x line, including a target for 26.3 once its Fabric toolchain and mappings are verified.
+- Version-specific adapters for Java 1.21.8–1.21.11 and separate unobfuscated 26.1.2, 26.2 and 26.3 targets; CI verification is in progress.
 - Shared, version-independent module, settings, profile and HUD model.
 - Premium dark ClickGUI, searchable modules, draggable HUD editor and saved profiles.
 - Minigame packs for BedWars, SkyWars, Duels, The Bridge and practice modes.
@@ -22,7 +22,7 @@ The active product plan is tracked in [ROADMAP.md](ROADMAP.md), covering 270 imp
 
 A single Fabric JAR is not assumed to work across every Minecraft release. EMBER uses a shared core plus isolated version adapters. Each adapter is built and tested against its exact Minecraft, Fabric Loader, Fabric API, mappings and Java toolchain combination.
 
-The initial supported baseline is Java Edition 1.21.8. Newer 1.21.x and 26.x targets are added as independent build targets only after their dependencies are confirmed. The requested 26.3 target is tracked explicitly and must not be advertised as working until CI builds and a launch smoke test pass.
+The 1.21.8 adapter is the feature-rich baseline. 1.21.9–1.21.11 have separate source/build targets carrying the current feature implementation. 26.1.2, 26.2 and 26.3 have separate unobfuscated bootstrap adapters; their full GUI/input/HUD feature parity is still being ported. Each target must pass its own CI build and launch smoke test before it is advertised as supported.
 
 ## Repository layout
 
@@ -46,7 +46,7 @@ The initial supported baseline is Java Edition 1.21.8. Newer 1.21.x and 26.x tar
 3. Build the corresponding adapter with Gradle.
 4. Copy the generated adapter JAR into the Fabric `mods` directory.
 
-Release downloads will be published per Minecraft version; do not install a JAR built for a different game version.
+Release downloads will be published per Minecraft version family; do not install a JAR built for a different game version. The 26.x adapters use Java 25 and the new unobfuscated/SDL toolchain.
 
 ## Bedrock companion world
 
@@ -63,14 +63,14 @@ Early development. No release JAR or Bedrock world should be considered producti
 
 ## In-game controls (1.21.8 adapter)
 
-The first interactive control slice is available in the Fabric adapter:
+The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, keybind editor, profile manager, configurable HUD modules and local `.ember` command interface. Default controls:
 
 | Input | Action |
 |---|---|
 | Right Shift | Open the EMBER ClickGUI |
 | F6 | Toggle FPS counter |
 | F7 | Toggle coordinates |
-| F8 | Toggle keystrokes HUD |
+| F8 | Toggle keystrokes HUD |\n| F9 | Toggle ping HUD |\n| F10 | Toggle local clock |\n| F11 | Toggle sprint indicator |\n| F12 | Toggle armour status |
 | Hold Left Alt | Show the temporary Focus indicator |
 
 The ClickGUI is non-pausing and uses the EMBER dark interface. Toggle modules remain enabled until switched off; hold modules are active only while the key is physically held.
@@ -98,9 +98,18 @@ Type these in the Minecraft chat:
 
 These are client-side chat commands and are not sent to the server. The command layer is intentionally limited to local client settings and HUD controls.
 
-Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Local profiles can be saved, loaded and listed with `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`; profiles are stored under `config/ember/profiles/` using atomic file replacement. Supported symbolic keys currently include F1–F12, SPACE, LALT/RALT, LSHIFT/RSHIFT, LCTRL/RCTRL and W/A/S/D. Current controls are an initial implementation: GUI-based key capture, full profile management, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
+Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Local profiles can be saved, loaded and listed with `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`; profiles are stored under `config/ember/profiles/` using atomic file replacement. The GUI keybind editor supports press-to-capture and TOGGLE/HOLD modes; conflicting bindings and the reserved Right Shift key are rejected. Symbolic keys include letters, digits, F1–F12, arrows, navigation keys, modifiers and punctuation. Profiles can be saved/loaded from the GUI or CLI. Draggable/resizable HUD editing, profile import/export, per-module settings and full BedWars server templates remain in development. The adapter has passed a CI build, but still needs an actual Minecraft launch and interaction test before release.
 
 
 ### BedWars visible-state overlay
 
-The BedWars HUD module reads only the visible sidebar scoreboard. It uses a conservative shared parser for match phase, timer, resource counts and explicit team-bed labels. Unknown scoreboard layouts remain unknown rather than being guessed. Enable it in the ClickGUI or with `.ember on bedwars`; its key is unbound by default. See [the parser notes](docs/BEDWARS-PARSER.md).
+The BedWars HUD module reads only the visible sidebar scoreboard and is enabled with `.ember on bedwars` or from the ClickGUI. It uses a conservative shared parser for match phase, timer, resource counts and explicit team-bed labels. Unknown scoreboard layouts remain unknown rather than being guessed. Enable it in the ClickGUI or with `.ember on bedwars`; its key is unbound by default. See [the parser notes](docs/BEDWARS-PARSER.md).
+
+
+### Version adapter status
+
+- **1.21.8:** feature-rich baseline; CI build verified.
+- **1.21.9–1.21.11:** separate adapter source and build targets; CI verification pending.
+- **26.1.2 / 26.2 / 26.3:** separate unobfuscated HUD bootstraps; full client feature parity pending because 26.x uses new rendering and SDL input APIs.
+
+See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and verification status.
