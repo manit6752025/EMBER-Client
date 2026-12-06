@@ -29,6 +29,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.open_gui", INPUT_TYPE, InputConstants.KEY_F7, CATEGORY));
         EmberFeatures26.initialize(CATEGORY, INPUT_TYPE);
+        EmberFeatures26.load(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleHud.consumeClick()) hudEnabled = !hudEnabled;
