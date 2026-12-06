@@ -12,7 +12,7 @@ import net.minecraft.text.Text;
 /** Searchable, category-based dark module browser. */
 public final class EmberClickScreen extends Screen {
     private static final int PANEL_WIDTH = 560;
-    private static final int PANEL_HEIGHT = 344;
+    private static final int PANEL_HEIGHT = 390;
     private static final int ACCENT = 0xFF9B7BFF;
     private static final int MUTED = 0xFF91A0B8;
     private static final List<String> CATEGORIES = List.of("ALL", "HUD", "INFO", "ACCESSIBILITY");
