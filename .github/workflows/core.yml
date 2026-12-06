@@ -3,6 +3,8 @@ name: Core CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.release/**'
   workflow_dispatch:
 
 concurrency:
