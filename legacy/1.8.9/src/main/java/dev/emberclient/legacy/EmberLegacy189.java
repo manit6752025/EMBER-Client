@@ -28,6 +28,7 @@ public final class EmberLegacy189 {
     static boolean directionEnabled = true;
 
     private static Path configPath;
+    private static String lastConfigState = "";
     private final KeyBinding toggleFps = new KeyBinding("key.ember.fps", Keyboard.KEY_F6, "key.categories.ember");
     private final KeyBinding toggleCoordinates = new KeyBinding("key.ember.coordinates", Keyboard.KEY_F7, "key.categories.ember");
     private final KeyBinding toggleDirection = new KeyBinding("key.ember.direction", Keyboard.KEY_F5, "key.categories.ember");
@@ -72,13 +73,18 @@ public final class EmberLegacy189 {
                 coordinatesEnabled = true;
                 directionEnabled = true;
             }
+            lastConfigState = configState();
         } catch (IOException | NumberFormatException exception) {
             System.err.println("EMBER could not load legacy client.yml: " + exception.getMessage());
         }
     }
 
+    private static String configState() {
+        return fpsEnabled + "|" + coordinatesEnabled + "|" + directionEnabled;
+    }
+
     private static void saveConfig() {
-        if (configPath == null) return;
+        if (configPath == null || configState().equals(lastConfigState)) return;
         Path temporary = null;
         try {
             Files.createDirectories(configPath.getParent());
@@ -91,6 +97,7 @@ public final class EmberLegacy189 {
             } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
                 Files.move(temporary, configPath, StandardCopyOption.REPLACE_EXISTING);
             }
+            lastConfigState = configState();
         } catch (IOException exception) {
             System.err.println("EMBER could not save legacy client.yml: " + exception.getMessage());
         } finally {
