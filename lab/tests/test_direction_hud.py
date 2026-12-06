@@ -231,5 +231,28 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("width - 184", editor)
 
 
+    def test_26x_information_hud_editor_is_draggable_persistent_and_connected(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            editor_path = base / "EmberHudEditorScreen26.java"
+            layout_path = base / "EmberHudLayout26.java"
+            client_path = base / "EmberFabricClient26.java"
+            editor = editor_path.read_text()
+            layout = layout_path.read_text()
+            client = client_path.read_text()
+            with self.subTest(version=version):
+                for element in ("direction", "dimension", "memory"):
+                    self.assertIn('new Element("' + element + '"', editor)
+                    self.assertIn('"' + element + '"', layout)
+                    self.assertIn('EmberHudLayout26.get("' + element + '"', client)
+                self.assertIn("mouseClicked(double mouseX, double mouseY, int button)", editor)
+                self.assertIn("mouseDragged(double mouseX, double mouseY", editor)
+                self.assertIn("mouseReleased(double mouseX, double mouseY, int button)", editor)
+                self.assertIn("EmberHudLayout26.save()", editor)
+                self.assertIn('case "hud" ->', client)
+                self.assertIn("new EmberHudEditorScreen26()", client)
+                self.assertIn("EmberHudLayout26.load()", client)
+
+
 if __name__ == "__main__":
     unittest.main()
