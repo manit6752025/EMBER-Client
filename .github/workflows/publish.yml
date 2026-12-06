@@ -23,16 +23,16 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
         with:
-          ref: \${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.ref }}
 
       - name: Resolve release version
         id: version
         shell: bash
         run: |
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
-            VERSION="\${GITHUB_REF_NAME#v}"
+            VERSION="${GITHUB_REF_NAME#v}"
           else
-            VERSION="\${{ inputs.version }}"
+            VERSION="${{ inputs.version }}"
           fi
           if [[ "$VERSION" != "0.0.1" ]]; then
             echo "::error::This workflow only creates the first v0.0.1 release."
@@ -55,7 +55,7 @@ jobs:
 
       - name: Build Minecraft 1.21.8 Fabric adapter
         env:
-          VERSION: \${{ steps.version.outputs.value }}
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
           gradle --no-daemon \
             -Pinclude_fabric=true \
@@ -69,13 +69,13 @@ jobs:
           mkdir -p release-assets
           mapfile -t JARS < <(find fabric/1.21.8/build/libs -maxdepth 1 -type f -name '*.jar' \
             ! -name '*-dev.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
-          if [[ "\${#JARS[@]}" -ne 1 ]]; then
-            printf 'Expected exactly one remapped client JAR, found %s\n' "\${#JARS[@]}"
-            printf '%s\n' "\${JARS[@]}"
+          if [[ "${#JARS[@]}" -ne 1 ]]; then
+            printf 'Expected exactly one remapped client JAR, found %s\n' "${#JARS[@]}"
+            printf '%s\n' "${JARS[@]}"
             exit 1
           fi
-          unzip -p "\${JARS[0]}" fabric.mod.json | grep -q '"id"[[:space:]]*:[[:space:]]*"emberclient"'
-          cp "\${JARS[0]}" release-assets/ember-client-fabric-1.21.8-0.0.1.jar
+          unzip -p "${JARS[0]}" fabric.mod.json | grep -q '"id"[[:space:]]*:[[:space:]]*"emberclient"'
+          cp "${JARS[0]}" release-assets/ember-client-fabric-1.21.8-0.0.1.jar
           ls -lh release-assets
 
       - name: Set up Python
@@ -96,9 +96,9 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v\${{ steps.version.outputs.value }}
+          tag_name: v${{ steps.version.outputs.value }}
           target_commitish: main
-          name: EMBER Client v\${{ steps.version.outputs.value }} — Early Access
+          name: EMBER Client v${{ steps.version.outputs.value }} — Early Access
           body_path: docs/releases/0.0.1.md
           prerelease: true
           make_latest: false
