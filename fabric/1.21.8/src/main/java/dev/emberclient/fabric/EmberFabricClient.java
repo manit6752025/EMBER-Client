@@ -2,6 +2,7 @@ package dev.emberclient.fabric;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.LocalTime;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
@@ -183,6 +184,32 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         if (EmberFeatures.enabled("focus", window)) {
             context.drawTextWithShadow(client.textRenderer, "FOCUS", 8, y, 0xFFB69BFF);
+            y += 12;
+        }
+        if (EmberFeatures.enabled("ping", window)) {
+            var network = client.getNetworkHandler();
+            var entry = network == null ? null : network.getPlayerListEntry(client.player.getUuid());
+            String ping = entry == null ? "Ping: --" : "Ping: " + entry.getLatency() + " ms";
+            context.drawTextWithShadow(client.textRenderer, ping, 8, y, 0xFFB8C4D8);
+            y += 12;
+        }
+        if (EmberFeatures.enabled("clock", window)) {
+            context.drawTextWithShadow(client.textRenderer, "LOCAL  " + LocalTime.now().withNano(0), 8, y, 0xFFB8C4D8);
+            y += 12;
+        }
+        if (EmberFeatures.enabled("sprint", window) && client.player.isSprinting()) {
+            context.drawTextWithShadow(client.textRenderer, "SPRINT", 8, y, 0xFF8FE3B0);
+            y += 12;
+        }
+        if (EmberFeatures.enabled("armor", window)) {
+            int armorY = y;
+            for (var stack : client.player.getArmorItems()) {
+                if (!stack.isEmpty()) {
+                    int remaining = stack.getMaxDamage() - stack.getDamage();
+                    context.drawTextWithShadow(client.textRenderer, stack.getName().getString() + "  " + remaining + " left", 8, armorY, 0xFFD5DDF0);
+                    armorY += 11;
+                }
+            }
         }
         if (EmberFeatures.enabled("keystrokes", window)) {
             renderKeystrokes(context, client, window);
