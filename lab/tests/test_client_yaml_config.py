@@ -44,6 +44,17 @@ class ClientYamlConfigTests(unittest.TestCase):
         self.assertIn("loadLegacyProperties(legacy)", source)
         self.assertIn("save(path)", source)
 
+
+    def test_forge_189_persists_hud_preferences_as_yaml(self):
+        source = (ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy/EmberLegacy189.java").read_text()
+        command = (ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy/EmberLegacyCommand.java").read_text()
+        gui = (ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy/EmberLegacyGui.java").read_text()
+        self.assertIn('resolve("config/ember/client.yml")', source)
+        self.assertIn("StandardCopyOption.ATOMIC_MOVE", source)
+        self.assertIn("lastConfigState", source)
+        self.assertIn("persistSettings()", command)
+        self.assertIn("persistSettings()", gui)
+
     def test_parser_rejects_unknown_schema_and_validates_booleans(self):
         source = (ROOT / "fabric/1.21.8/src/main/java/dev/emberclient/fabric/EmberFeatures.java").read_text()
         self.assertIn("if (schema != 1)", source)
