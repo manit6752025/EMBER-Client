@@ -50,7 +50,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F033 Setting reset and defaults
 - [x] F034 Keybind editor
 - [x] F035 Keybind conflict detection
-- [~] F036 Draggable HUD editor includes direction, dimension/biome and Java heap elements; all added elements now persist their positions
+- [~] F036 Draggable HUD editor exposes direction, dimension/biome and Java heap elements on all four 1.21.x adapters; all three added elements persist positions and have parity regression coverage; 26.x editor/layout parity and live interaction testing remain
 - [ ] F037 HUD resize, anchors and scaling
 - [ ] F038 HUD element visibility controls
 - [ ] F039 Theme and accent editor
