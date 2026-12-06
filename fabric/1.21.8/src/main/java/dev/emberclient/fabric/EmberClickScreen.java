@@ -60,10 +60,10 @@ public final class EmberClickScreen extends Screen {
         }
 
         int cardWidth = 210;
-        int cardHeight = 48;
+        int cardHeight = 42;
         int gapX = 12;
-        int gapY = 9;
-        for (int i = 0; i < visible.size() && i < 12; i++) {
+        int gapY = 6;
+        for (int i = 0; i < visible.size() && i < 14; i++) {
             EmberFeatures.Feature feature = visible.get(i);
             int column = i % 2;
             int row = i / 2;
@@ -129,11 +129,11 @@ public final class EmberClickScreen extends Screen {
             if (categoryMatch && searchMatch) visible.add(feature);
         }
         int cardWidth = 210;
-        int cardHeight = 48;
+        int cardHeight = 42;
         int gapX = 12;
-        int gapY = 9;
+        int gapY = 6;
         int contentLeft = left + 158;
-        for (int i = 0; i < visible.size() && i < 12; i++) {
+        for (int i = 0; i < visible.size() && i < 14; i++) {
             EmberFeatures.Feature feature = visible.get(i);
             int x = contentLeft + (i % 2) * (cardWidth + gapX);
             int y = top + 108 + (i / 2) * (cardHeight + gapY);
