@@ -270,6 +270,17 @@ public final class EmberFabricClient implements ClientModInitializer {
         if (EmberFeatures.enabled("inventory", window)) {
             renderInventory(context, client);
         }
+        if (EmberFeatures.enabled("direction", window)) {
+            String[] headings = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+            float yaw = client.player.getYaw();
+            int headingIndex = Math.floorMod((int) Math.floor((yaw + 22.5f) / 45.0f) + 4, 8);
+            int degrees = Math.floorMod(Math.round(yaw), 360);
+            var directionPosition = EmberHudLayout.get("direction", 8, y);
+            context.drawTextWithShadow(client.textRenderer,
+                    "FACING  " + headings[headingIndex] + "  ·  " + degrees + "°",
+                    directionPosition.x(), directionPosition.y(), 0xFFB69BFF);
+            y += 12;
+        }
         if (EmberFeatures.enabled("keystrokes", window)) {
             renderKeystrokes(context, client, window);
         }
