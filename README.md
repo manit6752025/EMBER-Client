@@ -68,7 +68,7 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | Input | Action |
 |---|---|
 | Right Shift | Open the EMBER ClickGUI |
-| F5 | Toggle left/right clicks-per-second HUD |
+| F4 | Toggle active potion-effect tracker |\n| F5 | Toggle left/right clicks-per-second HUD |
 | F6 | Toggle FPS counter |
 | F7 | Toggle coordinates |
 | F8 | Toggle keystrokes HUD |
@@ -88,7 +88,7 @@ Type these in the Minecraft chat:
 .ember help
 .ember clickgui open
 .ember features
-.ember toggle cps
+.ember toggle effects\n.ember toggle cps
 .ember toggle fps
 .ember bind fps F9
 .ember bind focus SPACE
