@@ -26,18 +26,21 @@ public final class EmberLegacy189 {
     static boolean fpsEnabled = true;
     static boolean coordinatesEnabled = true;
     static boolean directionEnabled = true;
+    static boolean worldInfoEnabled = false;
 
     private static Path configPath;
     private static String lastConfigState = "";
     private final KeyBinding toggleFps = new KeyBinding("key.ember.fps", Keyboard.KEY_F6, "key.categories.ember");
     private final KeyBinding toggleCoordinates = new KeyBinding("key.ember.coordinates", Keyboard.KEY_F7, "key.categories.ember");
     private final KeyBinding toggleDirection = new KeyBinding("key.ember.direction", Keyboard.KEY_F5, "key.categories.ember");
+    private final KeyBinding toggleWorldInfo = new KeyBinding("key.ember.world_info", Keyboard.KEY_F4, "key.categories.ember");
 
     @Mod.EventHandler
     public void initialize(FMLInitializationEvent event) {
         ClientRegistry.registerKeyBinding(toggleFps);
         ClientRegistry.registerKeyBinding(toggleCoordinates);
         ClientRegistry.registerKeyBinding(toggleDirection);
+        ClientRegistry.registerKeyBinding(toggleWorldInfo);
         configPath = Minecraft.getMinecraft().mcDataDir.toPath().resolve("config/ember/client.yml");
         loadConfig();
         ClientCommandHandler.instance.registerCommand(new EmberLegacyCommand());
@@ -50,6 +53,7 @@ public final class EmberLegacy189 {
         while (toggleFps.isPressed()) fpsEnabled = !fpsEnabled;
         while (toggleCoordinates.isPressed()) coordinatesEnabled = !coordinatesEnabled;
         while (toggleDirection.isPressed()) directionEnabled = !directionEnabled;
+        while (toggleWorldInfo.isPressed()) worldInfoEnabled = !worldInfoEnabled;
         saveConfig();
     }
 
@@ -72,6 +76,7 @@ public final class EmberLegacy189 {
                     if ("fps".equals(feature)) fpsEnabled = enabled;
                     if ("coords".equals(feature)) coordinatesEnabled = enabled;
                     if ("direction".equals(feature)) directionEnabled = enabled;
+                    if ("world_info".equals(feature)) worldInfoEnabled = enabled;
                 }
             }
             if (version != 1) {
@@ -86,7 +91,7 @@ public final class EmberLegacy189 {
     }
 
     private static String configState() {
-        return fpsEnabled + "|" + coordinatesEnabled + "|" + directionEnabled;
+        return fpsEnabled + "|" + coordinatesEnabled + "|" + directionEnabled + "|" + worldInfoEnabled;
     }
 
     private static void saveConfig() {
@@ -130,6 +135,12 @@ public final class EmberLegacy189 {
             int z = (int) Math.floor(minecraft.thePlayer.posZ);
             minecraft.fontRendererObj.drawStringWithShadow(
                     String.format(Locale.ROOT, "XYZ  %d / %d / %d", x, y, z), 8, 20, 0xFFB8C4D8);
+        }
+        if (worldInfoEnabled && minecraft.theWorld != null) {
+            String dimension = minecraft.theWorld.provider.getDimensionName();
+            String biome = minecraft.theWorld.getBiomeGenForCoords(minecraft.thePlayer.getPosition()).biomeName;
+            minecraft.fontRendererObj.drawStringWithShadow(
+                    "WORLD  " + dimension + "  ·  " + biome, 8, 44, 0xFFB8C4D8);
         }
         if (directionEnabled) {
             String[] headings = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
