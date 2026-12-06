@@ -32,7 +32,7 @@ if (includeFabric) {
         if (moduleName == null) {
             throw new GradleException("Unknown fabric_target '${target}'. Valid targets: ${adapters.keySet().join(', ')}")
         }
-        include(": ${moduleName}".replace(" ", ""))
-        project(": ${moduleName}".replace(" ", "")).projectDir = file("fabric/${target}")
+        include(":" + moduleName)
+        project(":" + moduleName).projectDir = file("fabric/" + target)
     }
 }
