@@ -6,7 +6,7 @@ EMBER's shared Java core is deliberately independent of Minecraft classes. Each 
 |---|---|---:|---|
 | Java 1.21.8 | Full initial client slice; CI build verified, launch test pending | 21 | Loader 0.16.14, Fabric API 0.136.1+1.21.8, Yarn 1.21.8+build.1, Loom 1.19.7 |
 | Java 1.21.9 | Adapter port added; CI build pending | 21 | Loader 0.17.2, Fabric API 0.134.1+1.21.9, Yarn 1.21.9+build.1, Loom 1.19.7 |
-| Java 1.21.10 | Full 1.21.8 feature source ported; CI build pending | 21 | Loader 0.19.5, Fabric API 0.138.4+1.21.10, Yarn 1.21.10+build.3, Loom 1.19.7 |\n| Java 1.21.11 | Full 1.21.8 feature source ported; CI build pending | 21 | Loader 0.19.5, Fabric API 0.141.6+1.21.11, Yarn 1.21.11+build.6, Loom 1.19.7 |
+| Java 1.21.10 | Full 1.21.8 feature source ported; CI build pending | 21 | Loader 0.19.5, Fabric API 0.138.4+1.21.10, Yarn 1.21.10+build.3, Loom 1.19.7 |\n| Java 1.21.11 | Full 1.21.8 feature source ported; CI build pending | 21 | Loader 0.19.5, Fabric API 0.141.7+1.21.11, Yarn 1.21.11+build.6, Loom 1.19.7 |
 | Java 26.1.2 | Basic unobfuscated HUD toggle and control screen added; CI build pending, feature parity not ported | 25 | Loader 0.19.5, Fabric API 0.155.4+26.1.2, Loom 1.19.7 |
 | Java 26.2 | Minimal unobfuscated HUD bootstrap added; CI build pending, feature parity not ported | 25 | Loader 0.19.5, Fabric API 0.161.1+26.2, Loom 1.19.7 |
 | Java 26.3 | Minimal unobfuscated HUD bootstrap added; CI build pending, feature parity not ported | 25 | Loader 0.19.5, Fabric API 0.169.0+26.3, Loom 1.19.7 |
