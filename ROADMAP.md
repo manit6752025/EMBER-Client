@@ -165,7 +165,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 ## Phase 5 — Private-world lab and anti-cheat validation (F141–F165)
 - [ ] F141 Explicit private-lab mode and indicator
 - [ ] F142 Local test-world setup
-- [ ] F143 Paper server template
+- [x] F143 Paper server template
 - [ ] F144 Permissioned anti-cheat integration harness
 - [ ] F145 Synthetic movement test scenarios
 - [ ] F146 Synthetic input test scenarios
@@ -187,7 +187,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F162 Server config snapshots
 - [ ] F163 Reproducible bug reports
 - [ ] F164 Lab metrics export
-- [ ] F165 Lab isolation verification
+- [~] F165 Lab isolation verification
 
 ## Phase 6 — Minecraft version support (F166–F185)
 - [ ] F166 Verify 1.21.8 baseline build and launch
