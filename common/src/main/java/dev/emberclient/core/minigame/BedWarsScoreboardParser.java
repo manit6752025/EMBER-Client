@@ -28,12 +28,14 @@ public final class BedWarsScoreboardParser {
             Optional<Integer> secondsRemaining,
             Map<String, Integer> resources,
             Map<String, Boolean> bedAlive,
-            List<String> normalizedLines
+            List<String> normalizedLines,
+            List<String> diagnostics
     ) {
         public Snapshot {
             resources = Collections.unmodifiableMap(new LinkedHashMap<>(resources));
             bedAlive = Collections.unmodifiableMap(new LinkedHashMap<>(bedAlive));
             normalizedLines = List.copyOf(normalizedLines);
+            diagnostics = List.copyOf(diagnostics);
         }
     }
 
@@ -50,7 +52,15 @@ public final class BedWarsScoreboardParser {
         Optional<Integer> remaining = detectTime(lines);
         Map<String, Integer> resources = detectResources(lines);
         Map<String, Boolean> beds = detectBeds(lines);
-        return new Snapshot(phase, remaining, resources, beds, lines);
+        List<String> diagnostics = new java.util.ArrayList<>();
+        if (lines.isEmpty()) diagnostics.add("No visible scoreboard lines were available.");
+        else {
+            if (phase == Phase.UNKNOWN) diagnostics.add("Match phase is unknown; the visible scoreboard did not match a known template.");
+            if (remaining.isEmpty()) diagnostics.add("No valid match timer was detected.");
+            if (resources.isEmpty()) diagnostics.add("No supported resource counters were detected.");
+            if (beds.isEmpty()) diagnostics.add("No explicit team bed states were detected.");
+        }
+        return new Snapshot(phase, remaining, resources, beds, lines, diagnostics);
     }
 
     private static String normalize(String line) {
