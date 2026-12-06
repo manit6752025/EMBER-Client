@@ -109,6 +109,17 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('dimension().location().toString()', client)
                 self.assertIn('getBiome(client.player.blockPosition())', client)
 
+
+    def test_forge_189_world_info_hud_is_toggleable_and_persisted(self):
+        base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
+        client = (base / "EmberLegacy189.java").read_text()
+        gui = (base / "EmberLegacyGui.java").read_text()
+        self.assertIn("worldInfoEnabled", client)
+        self.assertIn("getDimensionName()", client)
+        self.assertIn("getBiomeGenForCoords", client)
+        self.assertIn('"world_info:\\n    enabled: " + worldInfoEnabled', client)
+        self.assertIn("World Info:", gui)
+
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
         client = (base / "EmberLegacy189.java").read_text()
