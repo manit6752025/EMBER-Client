@@ -31,3 +31,20 @@ Place trusted, operator-approved plugin JARs in `lab/plugins/` before starting t
 6. Reset the disposable world between test runs.
 
 Never expose this server publicly with operator credentials or debug endpoints. Do not use the lab to develop public-server anti-cheat bypasses, stealth or concealed automation.
+
+
+## Simple YAML configuration
+
+Edit `lab/ember-lab.yml` to retain private-lab settings between runs. It is deliberately
+disabled by default and only allowlists loopback hosts. The configuration supports
+observation, synthetic test inputs, controlled network simulation and privacy-conscious
+telemetry. Anti-cheat bypass is not implemented; `anti_cheat.bypass` must remain
+`false`. Do not point this harness at public servers or servers without explicit
+operator permission.
+
+Validate the configuration and run its regression tests with:
+
+```bash
+python -m pip install -r lab/requirements.txt
+python -m unittest discover -s lab/tests -v
+```
