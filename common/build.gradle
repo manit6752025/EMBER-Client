@@ -2,16 +2,21 @@ plugins {
     id "java-library"
 }
 
+def runtimeJava = Runtime.version().feature()
+def minimumJava = providers.gradleProperty("java_version").get().toInteger()
+
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(providers.gradleProperty("java_version").get().toInteger())
+        // Use the JDK running this build. CI exercises 21–25 while all outputs
+        // remain Java 21 bytecode through options.release below.
+        languageVersion = JavaLanguageVersion.of(runtimeJava)
     }
     withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
-    options.release = providers.gradleProperty("java_version").get().toInteger()
+    options.release = minimumJava
 }
 
 tasks.withType(Test).configureEach {
