@@ -17,8 +17,13 @@ logs/
 *.log
 .env
 .env.*
+!.env.example
 
 # Generated Bedrock exports
 dist/
 *.mcworld
 bedrock/world/
+
+# Private Minecraft lab data and untrusted plugin binaries
+lab/data/
+lab/plugins/*.jar
