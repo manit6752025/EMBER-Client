@@ -52,6 +52,7 @@ final class EmberFeatures {
         register(new Feature("sprint", "Sprint Status", "Shows when sprinting", "HUD", GLFW.GLFW_KEY_F11, Mode.TOGGLE));
         register(new Feature("armor", "Armor Status", "Armor durability overview", "HUD", GLFW.GLFW_KEY_F12, Mode.TOGGLE));
         register(new Feature("inventory", "Inventory Overview", "Live hotbar item and stack-count overview", "HUD", GLFW.GLFW_KEY_F4, Mode.TOGGLE));
+        register(new Feature("direction", "Direction HUD", "Cardinal heading and yaw", "HUD", GLFW.GLFW_KEY_F5, Mode.TOGGLE));
         register(new Feature("bedwars", "BedWars HUD", "Visible match timer, resources and bed state", "MINIGAME", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
         register(new Feature("session", "Session Stats", "Session duration and local deaths", "INFO", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
     }
