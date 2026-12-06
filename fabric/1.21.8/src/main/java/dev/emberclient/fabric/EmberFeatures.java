@@ -80,6 +80,13 @@ final class EmberFeatures {
         }
     }
 
+    static Feature keyConflict(int key, String exceptId) {
+        for (Feature feature : FEATURES.values()) {
+            if (!feature.id.equals(exceptId) && feature.key == key) return feature;
+        }
+        return null;
+    }
+
     static void toggle(String id) {
         Feature feature = get(id);
         if (feature != null && feature.mode == Mode.TOGGLE) feature.toggled = !feature.toggled;
