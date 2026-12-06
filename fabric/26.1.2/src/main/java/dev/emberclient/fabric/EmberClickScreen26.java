@@ -59,7 +59,7 @@ public final class EmberClickScreen26 extends Screen {
                 left + 24, top + 24, 0xFFF7F4FF, true);
         graphics.text(Minecraft.getInstance().font, "F6 master HUD  ·  F7 ClickGUI  ·  .ember features",
                 left + 24, top + 48, 0xFF91A0B8, true);
-        graphics.text(Minecraft.getInstance().font, "F4 effects  ·  F5 CPS  ·  F8 FPS  ·  F9 coordinates  ·  F10 keystrokes  ·  R focus hold",
+        graphics.text(Minecraft.getInstance().font, "P effects  ·  O CPS  ·  F8 FPS  ·  F9 coordinates  ·  F10 keystrokes  ·  R focus hold",
                 left + 24, top + 64, 0xFFB69BFF, true);
     }
 
