@@ -96,7 +96,17 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                                         8, y, 0xFFD5DDF0, true);
                                 y += 11;
                             }
+         
+                        var held = client.player.getMainHandItem();
+                        String heldName = held.isEmpty() ? "EMPTY" : held.getHoverName().getString() + " x" + held.getCount();
+                        if (!held.isEmpty() && held.getMaxDamage() > 0) {
+                            heldName += "  ·  " + Math.max(0, held.getMaxDamage() - held.getDamageValue())
+                                    + "/" + held.getMaxDamage();
                         }
+                        int attackReady = Math.round(client.player.getAttackStrengthScale(0.0F) * 100.0F);
+                        graphics.text(client.font, "HELD  " + heldName + "  ·  ATTACK  " + attackReady + "%",
+                                8, y, 0xFFB8C4D8, true);
+                        y += 13;               }
                     }
                     if (EmberFeatures26.enabled("direction")) {
                         String[] headings = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
