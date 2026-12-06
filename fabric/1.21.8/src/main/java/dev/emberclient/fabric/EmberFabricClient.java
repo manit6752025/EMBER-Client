@@ -277,7 +277,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             float yaw = client.player.getYaw();
             String heading = dev.emberclient.core.orientation.CompassMath.heading(yaw);
             int degrees = dev.emberclient.core.orientation.CompassMath.normalizedDegrees(yaw);
-            var directionPosition = EmberHudLayout.get("direction", 8, y);
+            var directionPosition = EmberHudLayout.get("direction", Math.max(8, (client.getWindow().getScaledWidth() - 196) / 2), y);
             context.drawTextWithShadow(client.textRenderer,
                     "FACING  " + heading + "  ·  " + degrees + "°",
                     directionPosition.x(), directionPosition.y(), 0xFFB69BFF);
