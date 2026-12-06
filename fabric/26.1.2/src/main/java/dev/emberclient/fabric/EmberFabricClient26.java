@@ -30,6 +30,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                 "key.emberclient.open_gui", INPUT_TYPE, InputConstants.KEY_F7, CATEGORY));
         EmberFeatures26.initialize(CATEGORY, INPUT_TYPE);
         EmberFeatures26.load(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
+        EmberHudLayout26.load();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleHud.consumeClick()) hudEnabled = !hudEnabled;
@@ -112,13 +113,14 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         float yaw = client.player.getYRot();
                         String heading = dev.emberclient.core.orientation.CompassMath.heading(yaw);
                         int degrees = dev.emberclient.core.orientation.CompassMath.normalizedDegrees(yaw);
+                        EmberHudLayout26.Position position = EmberHudLayout26.get("direction", 8, y);
                         graphics.text(client.font, "FACING  " + heading + "  ·  " + degrees + "°",
-                                8, y, 0xFFB69BFF, true);
+                                position.x(), position.y(), 0xFFB69BFF, true);
                         int compassCenter = client.getWindow().getGuiScaledWidth() / 2;
                         for (int tick = -3; tick <= 4; tick++) {
                             String label = dev.emberclient.core.orientation.CompassMath.tick(yaw, tick);
                             int labelX = compassCenter + tick * 24 - client.font.width(label) / 2;
-                            graphics.text(client.font, label, labelX, y + 13,
+                            graphics.text(client.font, label, labelX, position.y() + 13,
                                     tick == 0 ? 0xFFB69BFF : 0xFF91A0B8, true);
                         }
                         y += 25;
@@ -127,15 +129,18 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         Runtime runtime = Runtime.getRuntime();
                         long usedMiB = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L);
                         long maxMiB = runtime.maxMemory() / (1024L * 1024L);
+                        EmberHudLayout26.Position position = EmberHudLayout26.get("memory", 8, y);
                         graphics.text(client.font, "JAVA HEAP  " + usedMiB + " / " + maxMiB + " MiB",
-                                8, y, 0xFFB8C4D8, true);
+                                position.x(), position.y(), 0xFFB8C4D8, true);
                         y += 13;
                     }
                     if (EmberFeatures26.enabled("dimension")) {
                         String dimension = client.level == null ? "unknown" : client.level.dimension().toString();
                         String biome = client.level == null ? "unknown" : client.level.getBiome(client.player.blockPosition())
                                 .unwrapKey().map(Object::toString).orElse("unknown");
-                        graphics.text(client.font, "DIMENSION  " + dimension + "  ·  " + biome, 8, y, 0xFFB8C4D8, true);
+                        EmberHudLayout26.Position position = EmberHudLayout26.get("dimension", 8, y);
+                        graphics.text(client.font, "DIMENSION  " + dimension + "  ·  " + biome,
+                                position.x(), position.y(), 0xFFB8C4D8, true);
                         y += 13;
                     }
                     if (EmberFeatures26.enabled("armor")) {
@@ -169,11 +174,15 @@ public final class EmberFabricClient26 implements ClientModInitializer {
         if (client.player == null) return;
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            reply("EMBER commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember toggle <id> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name]");
+            reply("EMBER commands: .ember clickgui open | .ember hud edit | .ember features | .ember bind <id> <key> | .ember toggle <id> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name]");
             return;
         }
         switch (args[1].toLowerCase(java.util.Locale.ROOT)) {
             case "gui" -> client.setScreen(new EmberClickScreen26());
+            case "hud" -> {
+                if (args.length > 2 && "edit".equalsIgnoreCase(args[2])) client.setScreen(new EmberHudEditorScreen26());
+                else reply("Usage: .ember hud edit");
+            }
             case "clickgui" -> {
                 if (args.length > 2 && "open".equalsIgnoreCase(args[2])) client.setScreen(new EmberClickScreen26());
                 else reply("Usage: .ember clickgui open");
