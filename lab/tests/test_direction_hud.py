@@ -197,12 +197,14 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("CompassMath.tick(yaw, tick)", source)
                 self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
                 self.assertIn("getScaledWidth() / 2", source)
+                self.assertIn("y += 25;", source)
         for version in ("26.1.2", "26.2", "26.3"):
             source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient26.java").read_text()
             with self.subTest(version=version):
                 self.assertIn("CompassMath.tick(yaw, tick)", source)
                 self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
                 self.assertIn("getGuiScaledWidth() / 2", source)
+                self.assertIn("y += 25;", source)
 
 
 if __name__ == "__main__":
