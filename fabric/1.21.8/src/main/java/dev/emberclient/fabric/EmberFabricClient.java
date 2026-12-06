@@ -1,8 +1,6 @@
 package dev.emberclient.fabric;
 
-import dev.emberclient.core.settings.Setting;
-import java.util.HashMap;
-import java.util.Map;
+import java.nio.file.Path;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
@@ -16,21 +14,10 @@ import org.lwjgl.glfw.GLFW;
 /** Fabric entrypoint for EMBER's client-side presentation and controls. */
 public final class EmberFabricClient implements ClientModInitializer {
     private static boolean rightShiftWasDown;
-    private static final Map<Integer, Boolean> KEY_STATES = new HashMap<>();
-    private static final Setting<Boolean> FPS_HUD = new Setting<>(
-            "hud.fps", "FPS counter", "Show the current frame rate",
-            Boolean.class, true, value -> true
-    );
-    private static final Setting<Boolean> COORDINATES_HUD = new Setting<>(
-            "hud.coordinates", "Coordinates", "Show the player's block position",
-            Boolean.class, true, value -> true
-    );
 
     @Override
     public void onInitializeClient() {
-        // Defaults are deliberately conservative; the user enables HUD modules.
-        FPS_HUD.setValue(false);
-        COORDINATES_HUD.setValue(false);
+        EmberFeatures.load(configPath());
 
         HudElementRegistry.addLast(
                 Identifier.of("emberclient", "status_hud"),
@@ -45,9 +32,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             }
             rightShiftWasDown = rightShiftDown;
 
-            pollToggleKey(window, GLFW.GLFW_KEY_F6, "fps");
-            pollToggleKey(window, GLFW.GLFW_KEY_F7, "coords");
-            pollToggleKey(window, GLFW.GLFW_KEY_F8, "keystrokes");
+            EmberFeatures.tick(window);
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
@@ -63,13 +48,9 @@ public final class EmberFabricClient implements ClientModInitializer {
         return GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS;
     }
 
-    private static void pollToggleKey(long window, int key, String feature) {
-        boolean down = keyDown(window, key);
-        boolean wasDown = KEY_STATES.getOrDefault(key, false);
-        if (down && !wasDown) {
-            EmberFeatures.toggle(feature);
-        }
-        KEY_STATES.put(key, down);
+    private static Path configPath() {
+        return MinecraftClient.getInstance().runDirectory.toPath()
+                .resolve("config").resolve("ember").resolve("keybinds.properties");
     }
 
     private static void handleCommand(String raw) {
@@ -79,7 +60,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember toggle <id> | .ember on <id> | .ember off <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember toggle <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
@@ -87,6 +68,39 @@ public final class EmberFabricClient implements ClientModInitializer {
             case "clickgui" -> {
                 if (args.length > 2 && "open".equalsIgnoreCase(args[2])) client.setScreen(new EmberClickScreen());
                 else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
+            }
+            case "bind" -> {
+                if (args.length < 4) {
+                    client.player.sendMessage(Text.literal("§cUsage: .ember bind <module> <key>"), false);
+                    return;
+                }
+                EmberFeatures.Feature feature = EmberFeatures.get(args[2]);
+                int key = EmberFeatures.parseKey(args[3]);
+                if (feature == null || key == GLFW.GLFW_KEY_UNKNOWN) {
+                    client.player.sendMessage(Text.literal("§cUnknown module or key. Try F1-F12, SPACE, LALT, LSHIFT, LCTRL, W, A, S or D."), false);
+                    return;
+                }
+                feature.key = key;
+                EmberFeatures.save(configPath());
+                client.player.sendMessage(Text.literal("§dEMBER §f" + feature.id + " §7bound to " + EmberFeatures.keyName(feature)), false);
+            }
+            case "mode" -> {
+                if (args.length < 4) {
+                    client.player.sendMessage(Text.literal("§cUsage: .ember mode <module> <toggle|hold>"), false);
+                    return;
+                }
+                EmberFeatures.Feature feature = EmberFeatures.get(args[2]);
+                if (feature == null) {
+                    client.player.sendMessage(Text.literal("§cUnknown module: " + args[2]), false);
+                    return;
+                }
+                try {
+                    feature.mode = EmberFeatures.Mode.valueOf(args[3].toUpperCase());
+                    EmberFeatures.save(configPath());
+                    client.player.sendMessage(Text.literal("§dEMBER §f" + feature.id + " §7mode set to " + feature.mode.name().toLowerCase()), false);
+                } catch (IllegalArgumentException exception) {
+                    client.player.sendMessage(Text.literal("§cMode must be toggle or hold."), false);
+                }
             }
             case "features", "list", "modules" -> {
                 StringBuilder names = new StringBuilder("§dEMBER §7modules: ");
@@ -111,6 +125,7 @@ public final class EmberFabricClient implements ClientModInitializer {
                 } else {
                     EmberFeatures.set(feature.id, "on".equalsIgnoreCase(args[1]));
                 }
+                EmberFeatures.save(configPath());
                 client.player.sendMessage(Text.literal("§dEMBER §f" + feature.name + " §7" + (feature.toggled ? "enabled" : "disabled")), false);
             }
             default -> client.player.sendMessage(Text.literal("§cUnknown command. Try .ember help"), false);
