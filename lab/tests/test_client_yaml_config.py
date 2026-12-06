@@ -45,6 +45,19 @@ class ClientYamlConfigTests(unittest.TestCase):
         self.assertIn("save(path)", source)
 
 
+
+    def test_26x_profile_manager_has_safe_names_atomic_files_and_commands(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            profiles = (base / "EmberProfiles26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('Pattern.compile("[A-Za-z0-9_-]{1,32}")', profiles)
+                self.assertIn("StandardCopyOption.ATOMIC_MOVE", profiles)
+                self.assertIn("void save(String name)", profiles)
+                self.assertIn("void load(String name)", profiles)
+                self.assertIn('case "profile" -> handleProfileCommand(client, args)', client)
+
     def test_forge_189_persists_hud_preferences_as_yaml(self):
         source = (ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy/EmberLegacy189.java").read_text()
         command = (ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy/EmberLegacyCommand.java").read_text()
