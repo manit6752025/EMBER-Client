@@ -303,7 +303,10 @@ public final class EmberFabricClient implements ClientModInitializer {
             context.fill(slotX, y, slotX + slotSize, y + slotSize, 0xCC1A2639);
             if (!stack.isEmpty()) {
                 context.drawItem(stack, slotX + 3, y + 3);
-                context.drawItemInSlot(client.textRenderer, stack, slotX + 3, y + 3);
+                if (stack.getCount() > 1) {
+                    context.drawTextWithShadow(client.textRenderer, Integer.toString(stack.getCount()),
+                            slotX + 13, y + 13, 0xFFFFFFFF);
+                }
             }
             context.drawCenteredTextWithShadow(client.textRenderer, Integer.toString(slot + 1),
                     slotX + slotSize / 2, y + 25, 0xFF91A0B8);
