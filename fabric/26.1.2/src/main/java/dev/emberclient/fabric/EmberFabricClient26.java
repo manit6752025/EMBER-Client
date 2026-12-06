@@ -97,6 +97,15 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                             }
                         }
                     }
+                    if (EmberFeatures26.enabled("direction")) {
+                        String[] headings = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+                        float yaw = client.player.getYRot();
+                        int headingIndex = Math.floorMod((int) Math.floor((yaw + 22.5f) / 45.0f) + 4, 8);
+                        int degrees = Math.floorMod(Math.round(yaw), 360);
+                        graphics.text(client.font, "FACING  " + headings[headingIndex] + "  ·  " + degrees + "°",
+                                8, y, 0xFFB69BFF, true);
+                        y += 13;
+                    }
                     if (EmberFeatures26.enabled("focus")) {
                         graphics.text(client.font, "FOCUS  ·  HOLD R", 8, y, 0xFF8FE3B0, true);
                     }
