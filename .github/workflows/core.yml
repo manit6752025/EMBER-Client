@@ -236,6 +236,27 @@ jobs:
             !fabric/1.21.11/build/libs/*-dev.jar
           if-no-files-found: error
 
+  resourcepack:
+    name: Generate and test EMBER BedWars resource packs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test pack generator
+        run: python -m unittest discover -s resourcepacks/tests -v
+      - name: Generate pack ZIPs
+        run: python resourcepacks/ember-bedwars-16x/generate.py
+      - name: Upload resource pack variants
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-bedwars-16x-packs
+          path: resourcepacks/ember-bedwars-16x/dist/*.zip
+          if-no-files-found: error
+
   lab-isolation:
     name: Private lab isolation checks
     runs-on: ubuntu-latest
