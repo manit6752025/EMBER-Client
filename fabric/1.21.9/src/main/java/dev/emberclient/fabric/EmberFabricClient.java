@@ -281,7 +281,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             context.drawTextWithShadow(client.textRenderer,
                     "FACING  " + heading + "  ·  " + degrees + "°",
                     directionPosition.x(), directionPosition.y(), 0xFFB69BFF);
-            int compassCenter = client.getWindow().getScaledWidth() / 2;
+            int compassCenter = directionPosition.x() + 98;
             for (int tick = -3; tick <= 4; tick++) {
                 String label = dev.emberclient.core.orientation.CompassMath.tick(yaw, tick);
                 int labelX = compassCenter + tick * 24 - client.textRenderer.getWidth(label) / 2;
