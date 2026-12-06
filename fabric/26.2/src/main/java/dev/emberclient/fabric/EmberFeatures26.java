@@ -31,6 +31,7 @@ final class EmberFeatures26 {
     private static final List<Feature> FEATURES = new ArrayList<>();
     private static InputConstants.Type inputType;
     private static String lastSavedState = "";
+    private static boolean loading;
     private EmberFeatures26() { }
 
     static void initialize(KeyMapping.Category category, InputConstants.Type inputType) {
@@ -143,7 +144,9 @@ final class EmberFeatures26 {
 
 
     static void load(java.nio.file.Path path) {
+        loading = true;
         if (!java.nio.file.Files.isRegularFile(path)) {
+            loading = false;
             save(path);
             return;
         }
@@ -180,7 +183,9 @@ final class EmberFeatures26 {
                 if ("true".equals(enabled) || "false".equals(enabled)) feature.toggled = Boolean.parseBoolean(enabled);
             }
             lastSavedState = snapshot();
+            loading = false;
         } catch (java.io.IOException | NumberFormatException exception) {
+            loading = false;
             System.err.println("EMBER could not load client.yml: " + exception.getMessage());
         }
     }
@@ -194,6 +199,7 @@ final class EmberFeatures26 {
     }
 
     private static void saveIfChanged() {
+        if (loading) return;
         String state = snapshot();
         if (state.equals(lastSavedState)) return;
         save(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
