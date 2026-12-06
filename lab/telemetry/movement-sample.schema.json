@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emberclient.dev/schemas/movement-sample.schema.json",
+  "title": "EMBER private lab movement sample",
+  "type": "object",
+  "required": ["run_id", "scenario_id", "timestamp", "test_account_alias", "tick", "position", "state"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "scenario_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "test_account_alias": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "tick": { "type": "integer", "minimum": 0 },
+    "position": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": ["on_ground", "sprinting"],
+      "properties": {
+        "on_ground": { "type": "boolean" },
+        "sprinting": { "type": "boolean" },
+        "sneaking": { "type": "boolean" },
+        "using_item": { "type": "boolean" },
+        "vehicle": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "detection": {
+      "type": "object",
+      "properties": {
+        "plugin": { "type": "string" },
+        "rule_id": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "low", "medium", "high", "critical"] },
+        "violation_level": { "type": "number", "minimum": 0 },
+        "cancelled": { "type": "boolean" },
+        "false_positive_review": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
