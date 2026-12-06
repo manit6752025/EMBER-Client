@@ -90,8 +90,17 @@ Type these in the Minecraft chat:
 .ember mode fps toggle
 .ember on coords
 .ember off keystrokes
+.ember profile save bedwars
+.ember profile load bedwars
+.ember profile list
+.ember bedwars
 ```
 
 These are client-side chat commands and are not sent to the server. The command layer is intentionally limited to local client settings and HUD controls.
 
-Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Supported symbolic keys currently include F1–F12, SPACE, LALT/RALT, LSHIFT/RSHIFT, LCTRL/RCTRL and W/A/S/D. Current controls are an initial implementation: GUI-based key capture, full profile management, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
+Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Local profiles can be saved, loaded and listed with `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`; profiles are stored under `config/ember/profiles/` using atomic file replacement. Supported symbolic keys currently include F1–F12, SPACE, LALT/RALT, LSHIFT/RSHIFT, LCTRL/RCTRL and W/A/S/D. Current controls are an initial implementation: GUI-based key capture, full profile management, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
+
+
+### BedWars visible-state overlay
+
+The BedWars HUD module reads only the visible sidebar scoreboard. It uses a conservative shared parser for match phase, timer, resource counts and explicit team-bed labels. Unknown scoreboard layouts remain unknown rather than being guessed. Enable it in the ClickGUI or with `.ember on bedwars`; its key is unbound by default. See [the parser notes](docs/BEDWARS-PARSER.md).
