@@ -59,3 +59,35 @@ EMBER's experimental gameplay features are intended for private worlds and serve
 ## Status
 
 Early development. No release JAR or Bedrock world should be considered production-ready until CI and in-game smoke tests pass.
+
+
+## In-game controls (1.21.8 adapter)
+
+The first interactive control slice is available in the Fabric adapter:
+
+| Input | Action |
+|---|---|
+| Right Shift | Open the EMBER ClickGUI |
+| F6 | Toggle FPS counter |
+| F7 | Toggle coordinates |
+| F8 | Toggle keystrokes HUD |
+| Hold Left Alt | Show the temporary Focus indicator |
+
+The ClickGUI is non-pausing and uses the EMBER dark interface. Toggle modules remain enabled until switched off; hold modules are active only while the key is physically held.
+
+### EMBER command interface
+
+Type these in the Minecraft chat:
+
+```text
+.ember help
+.ember clickgui open
+.ember features
+.ember toggle fps
+.ember on coords
+.ember off keystrokes
+```
+
+These are client-side chat commands and are not sent to the server. The command layer is intentionally limited to local client settings and HUD controls.
+
+Current controls are an initial implementation: key rebinding, saved profiles, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
