@@ -1,0 +1,61 @@
+# EMBER Client configuration example
+# The live file is generated at .minecraft/config/ember/client.yml.
+# Values are local presentation and keybind preferences only.
+version: 1
+features:
+  fps:
+    key: F6
+    mode: toggle
+    enabled: true
+  effects:
+    key: P
+    mode: toggle
+    enabled: false
+  cps:
+    key: O
+    mode: toggle
+    enabled: false
+  coords:
+    key: F7
+    mode: toggle
+    enabled: false
+  keystrokes:
+    key: F8
+    mode: toggle
+    enabled: false
+  focus:
+    key: LALT
+    mode: hold
+    enabled: false
+  ping:
+    key: F9
+    mode: toggle
+    enabled: false
+  clock:
+    key: F10
+    mode: toggle
+    enabled: false
+  sprint:
+    key: F11
+    mode: toggle
+    enabled: false
+  armor:
+    key: F12
+    mode: toggle
+    enabled: false
+  inventory:
+    key: F4
+    mode: toggle
+    enabled: false
+  direction:
+    key: F5
+    mode: toggle
+    enabled: false
+  bedwars:
+    key: UNBOUND
+    mode: toggle
+    enabled: false
+  session:
+    key: UNBOUND
+    mode: toggle
+    enabled: false
