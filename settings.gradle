@@ -7,5 +7,15 @@ pluginManagement {
 }
 
 rootProject.name = "EMBER-Client"
-include(":common", ":fabric-1_21_8")
-project(":fabric-1_21_8").projectDir = file("fabric/1.21.8")
+include(":common")
+
+// Keep the shared-core CI matrix independent from Loom's Gradle JVM requirement.
+// Full builds include the Fabric adapter by default.
+def includeFabric = providers.gradleProperty("include_fabric")
+        .map { it.toBoolean() }
+        .getOrElse(true)
+
+if (includeFabric) {
+    include(":fabric-1_21_8")
+    project(":fabric-1_21_8").projectDir = file("fabric/1.21.8")
+}
