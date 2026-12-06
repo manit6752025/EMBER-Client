@@ -57,6 +57,7 @@ final class EmberFeatures {
         register(new Feature("dimension", "Dimension HUD", "Current world dimension identifier", "INFO", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
         register(new Feature("bedwars", "BedWars HUD", "Visible match timer, resources and bed state", "MINIGAME", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
         register(new Feature("session", "Session Stats", "Session duration and local deaths", "INFO", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
+        register(new Feature("memory", "Memory Monitor", "Java heap usage and allocation headroom", "INFO", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
     }
 
     private EmberFeatures() { }
