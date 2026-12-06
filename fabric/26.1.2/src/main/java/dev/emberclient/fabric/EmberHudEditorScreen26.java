@@ -20,7 +20,7 @@ public final class EmberHudEditorScreen26 extends Screen {
 
     private List<Element> elements() {
         return List.of(
-                new Element("direction", "DIRECTION / COMPASS", Math.max(8, width - 204), 104, 196, 34),
+                new Element("direction", "DIRECTION / COMPASS", Math.max(8, (width - 196) / 2), 104, 196, 34),
                 new Element("dimension", "DIMENSION / BIOME", Math.max(8, width - 228), 144, 220, 18),
                 new Element("memory", "JAVA HEAP MONITOR", Math.max(8, width - 184), 166, 176, 18)
         );
