@@ -35,7 +35,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             }
             rightShiftWasDown = rightShiftDown;
 
-            EmberFeatures.tick(window);
+            if (client.currentScreen == null) EmberFeatures.tick(window);
             EmberBedWars.tick(client);
         });
 
@@ -88,7 +88,7 @@ public final class EmberFabricClient implements ClientModInitializer {
                 EmberFeatures.Feature feature = EmberFeatures.get(args[2]);
                 int key = EmberFeatures.parseKey(args[3]);
                 if (feature == null || key == GLFW.GLFW_KEY_UNKNOWN) {
-                    client.player.sendMessage(Text.literal("§cUnknown module or key. Try F1-F12, SPACE, LALT, LSHIFT, LCTRL, W, A, S or D."), false);
+                    client.player.sendMessage(Text.literal("§cUnknown module or key. Use symbolic keyboard names such as A-Z, 0-9, F1-F12, SPACE, arrows, TAB, LALT, LSHIFT and LCTRL."), false);
                     return;
                 }
                 if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) {
