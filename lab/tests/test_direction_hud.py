@@ -172,7 +172,7 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('CATEGORIES = {"ALL", "HUD", "INFO", "MINIGAME", "ACCESSIBILITY"}', screen)
                 self.assertIn('selectedCategory.equals("ALL")', screen)
                 self.assertIn('feature.category.equals(selectedCategory)', screen)
-                self.assertIn('rebuildWidgets()', screen)
+                self.assertIn('rebuildCategoryWidgets()', screen)
 
 
 
