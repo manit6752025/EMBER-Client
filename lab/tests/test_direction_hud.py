@@ -156,5 +156,24 @@ class DirectionHudTests(unittest.TestCase):
         self.assertIn('"direction".equalsIgnoreCase(args[0])', command)
 
 
+
+    def test_26x_clickgui_has_category_navigation_and_descriptive_module_metadata(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            screen = (base / "EmberClickScreen26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('final String category;', features)
+                self.assertIn('final String description;', features)
+                self.assertIn('"HUD"', features)
+                self.assertIn('"INFO"', features)
+                self.assertIn('"MINIGAME"', features)
+                self.assertIn('"ACCESSIBILITY"', features)
+                self.assertIn('CATEGORIES = {"ALL", "HUD", "INFO", "MINIGAME", "ACCESSIBILITY"}', screen)
+                self.assertIn('selectedCategory.equals("ALL")', screen)
+                self.assertIn('feature.category.equals(selectedCategory)', screen)
+                self.assertIn('rebuildWidgets()', screen)
+
+
 if __name__ == "__main__":
     unittest.main()
