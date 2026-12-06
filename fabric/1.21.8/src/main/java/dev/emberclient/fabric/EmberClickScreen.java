@@ -96,11 +96,6 @@ public final class EmberClickScreen extends Screen {
         searchField.setFocused(true);
     }
 
-    private static Text featureLabel(EmberFeatures.Feature feature) {
-        String state = feature.mode == EmberFeatures.Mode.HOLD ? "HOLD" : (feature.toggled ? "ON" : "OFF");
-        return Text.literal(feature.name + "  [" + state + "]");
-    }
-
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         int left = (this.width - PANEL_WIDTH) / 2;
