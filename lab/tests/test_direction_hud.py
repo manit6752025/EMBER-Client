@@ -190,5 +190,20 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("for (String diagnostic : state.diagnostics())", source)
 
 
+    def test_compass_tick_strip_is_rendered_on_all_modern_adapters(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("CompassMath.tick(yaw, tick)", source)
+                self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
+                self.assertIn("getScaledWidth() / 2", source)
+        for version in ("26.1.2", "26.2", "26.3"):
+            source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("CompassMath.tick(yaw, tick)", source)
+                self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
+                self.assertIn("getGuiScaledWidth() / 2", source)
+
+
 if __name__ == "__main__":
     unittest.main()
