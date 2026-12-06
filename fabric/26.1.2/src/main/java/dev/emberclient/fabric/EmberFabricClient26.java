@@ -96,7 +96,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
         if (client.player == null) return;
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            reply("EMBER commands: .ember clickgui open | .ember features | .ember toggle <id> | .ember mode <id> <toggle|hold>");
+            reply("EMBER commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember toggle <id> | .ember mode <id> <toggle|hold>");
             return;
         }
         switch (args[1].toLowerCase(java.util.Locale.ROOT)) {
@@ -108,8 +108,18 @@ public final class EmberFabricClient26 implements ClientModInitializer {
             case "features", "list", "modules" -> {
                 for (EmberFeatures26.Feature feature : EmberFeatures26.all()) {
                     reply(feature.id + "  [" + (feature.active() ? "ON" : "OFF") + "]  "
+                            + EmberFeatures26.keyName(feature) + "  ·  "
                             + feature.mode.name().toLowerCase(java.util.Locale.ROOT));
                 }
+            }
+            case "bind" -> {
+                if (args.length < 4) { reply("Usage: .ember bind <module> <key>"); return; }
+                if (!EmberFeatures26.bind(args[2], args[3])) {
+                    reply("Unknown module/key or key already assigned. Use A-Z, 0-9, F1-F12, SPACE, arrows, TAB, LSHIFT, RSHIFT, LCTRL and LALT.");
+                    return;
+                }
+                client.options.save();
+                reply(args[2] + " bound to " + EmberFeatures26.keyName(EmberFeatures26.get(args[2])));
             }
             case "toggle" -> {
                 if (args.length < 3) { reply("Usage: .ember toggle <module>"); return; }
