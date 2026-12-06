@@ -1,0 +1,316 @@
+# EMBER Client — Product Roadmap
+
+> A modular, multi-version Minecraft Java client and a separate Bedrock companion. A feature is complete only after implementation, tests, documentation and a verified build.
+
+## Product rules
+- Original implementations inspired by the breadth and UX of clients such as Aoba and Wurst; do not copy their code, assets or branding.
+- Public-server scope: HUDs, accessibility, information, cosmetics, practice and ordinary client customization.
+- No anti-cheat bypass, stealth, evasion, concealed automation or undetectable public-server cheating.
+- Experimental mechanics and anti-cheat testing are isolated to private worlds/servers with permission.
+- Never advertise a Minecraft version until its adapter builds and launches on that exact version.
+- Java Fabric mod and Bedrock world/add-on are separate deliverables.
+
+Status: [ ] planned · [~] in progress · [x] implemented and verified. All items start planned.
+
+## Phase 0 — Architecture and engineering (F001–F025)
+- [ ] F001 Shared-core and adapter architecture
+- [ ] F002 Fabric client adapter for initial supported version
+- [ ] F003 Version-specific adapter modules
+- [ ] F004 Gradle wrapper and dependency locking
+- [ ] F005 Java toolchain policy
+- [ ] F006 Client bootstrap and lifecycle
+- [ ] F007 Module registry and metadata
+- [ ] F008 Typed settings model
+- [ ] F009 Setting validation and migrations
+- [ ] F010 Lifecycle-safe event bus
+- [ ] F011 Tick/render/input/world event abstractions
+- [ ] F012 Atomic config persistence
+- [ ] F013 Profile storage and switching
+- [ ] F014 Structured logging and diagnostics
+- [ ] F015 Crash recovery mode
+- [ ] F016 Unit and integration test harness
+- [ ] F017 Game launch smoke tests
+- [ ] F018 Dependency and license inventory
+- [ ] F019 Performance budgets and profiling
+- [ ] F020 Accessibility foundations
+- [ ] F021 Localization framework
+- [ ] F022 Experimental feature flags
+- [ ] F023 Build metadata and version stamping
+- [ ] F024 Reproducible artifacts
+- [ ] F025 Architecture and API documentation
+
+## Phase 1 — Premium GUI (F026–F050)
+- [ ] F026 Premium dark ClickGUI
+- [ ] F027 Animated navigation and transitions
+- [ ] F028 Reduced-motion mode
+- [ ] F029 Searchable module browser
+- [ ] F030 Category navigation
+- [ ] F031 Module cards, descriptions and tags
+- [ ] F032 Live setting controls
+- [ ] F033 Setting reset and defaults
+- [ ] F034 Keybind editor
+- [ ] F035 Keybind conflict detection
+- [ ] F036 Draggable HUD editor
+- [ ] F037 HUD resize, anchors and scaling
+- [ ] F038 HUD element visibility controls
+- [ ] F039 Theme and accent editor
+- [ ] F040 Preset themes
+- [ ] F041 In-game notification/toast system
+- [ ] F042 GUI layout persistence
+- [ ] F043 Profile manager
+- [ ] F044 Profile import/export
+- [ ] F045 Profile diff, backup and restore
+- [ ] F046 First-run onboarding
+- [ ] F047 Quick settings search
+- [ ] F048 Keyboard/controller navigation
+- [ ] F049 High-contrast UI
+- [ ] F050 UI localization and text scaling
+
+## Phase 2 — Core HUD and quality of life (F051–F085)
+- [ ] F051 FPS display
+- [ ] F052 Ping display and history
+- [ ] F053 Coordinates and facing
+- [ ] F054 Biome/dimension display
+- [ ] F055 Clock and session timer
+- [ ] F056 Frame-time and memory monitor
+- [ ] F057 Local CPS counter
+- [ ] F058 Keystrokes HUD
+- [ ] F059 Sprint/sneak indicators
+- [ ] F060 Armor and durability HUD
+- [ ] F061 Held item and cooldown HUD
+- [ ] F062 Potion/status effect tracker
+- [ ] F063 Inventory overview
+- [ ] F064 Equipment comparison
+- [ ] F065 Chat timestamps and filters
+- [ ] F066 Chat scale/readability
+- [ ] F067 Screenshot manager
+- [ ] F068 Waypoint manager
+- [ ] F069 Minimap/atlas with privacy controls
+- [ ] F070 Compass/direction HUD
+- [ ] F071 Crosshair editor
+- [ ] F072 Scoreboard styling
+- [ ] F073 Tab-list readability
+- [ ] F074 Advancement/toast history
+- [ ] F075 Session statistics
+- [ ] F076 Death-location marker where observable
+- [ ] F077 Resource-pack profile switcher
+- [ ] F078 Subtitle accessibility helpers
+- [ ] F079 UI safe-area controls
+- [ ] F080 Particle density preferences
+- [ ] F081 FOV presets
+- [ ] F082 Camera sensitivity profiles
+- [ ] F083 Colour-blind indicators
+- [ ] F084 Per-world visual profiles
+- [ ] F085 Per-server visual profiles
+
+## Phase 3 — BedWars and minigames (F086–F120)
+- [ ] F086 BedWars match HUD
+- [ ] F087 Configurable scoreboard parser
+- [ ] F088 Team roster/status from visible game data
+- [ ] F089 Bed status from explicit scoreboard/chat signals
+- [ ] F090 Match phase and timer
+- [ ] F091 Resource counter and history
+- [ ] F092 Searchable shop cost reference
+- [ ] F093 Manual purchase checklist
+- [ ] F094 Inventory/loadout overview
+- [ ] F095 Armour and tool tier indicators
+- [ ] F096 Team upgrade checklist
+- [ ] F097 Map notes and user callouts
+- [ ] F098 Party/session notes
+- [ ] F099 BedWars server profile presets
+- [ ] F100 Bridge practice course in private world
+- [ ] F101 Bridging timing and accuracy stats
+- [ ] F102 Void/death/respawn statistics
+- [ ] F103 Elimination stats from announced events
+- [ ] F104 Match history from locally observed events
+- [ ] F105 SkyWars HUD preset
+- [ ] F106 Duels HUD preset
+- [ ] F107 Build Battle HUD preset
+- [ ] F108 Arcade/minigame HUD presets
+- [ ] F109 Generic scoreboard templates
+- [ ] F110 Parser fixture suite
+- [ ] F111 Unknown-state handling and parser diagnostics
+- [ ] F112 Practice drills and goals
+- [ ] F113 Local aim trainer
+- [ ] F114 Local movement course timer
+- [ ] F115 Private-world replay ghost
+- [ ] F116 Replay annotations
+- [ ] F117 Minigame overlay performance controls
+- [ ] F118 Server-specific layout editor
+- [ ] F119 Session export
+- [ ] F120 BedWars setup/onboarding guide
+
+## Phase 4 — Visual customization and accessibility (F121–F140)
+- [ ] F121 Configurable crosshair presets
+- [ ] F122 GUI opacity and blur controls
+- [ ] F123 Motion/animation speed controls
+- [ ] F124 Scalable fonts
+- [ ] F125 High-contrast HUD palette
+- [ ] F126 Colour-independent status encoding
+- [ ] F127 Subtitle enhancements
+- [ ] F128 UI sound preferences
+- [ ] F129 Screenshot composition helpers
+- [ ] F130 Local cosmetic emblem preview
+- [ ] F131 Resource-pack compatibility diagnostics
+- [ ] F132 Shader compatibility diagnostics
+- [ ] F133 Per-dimension HUD layouts
+- [ ] F134 HUD import/export
+- [ ] F135 Config schema migration tests
+- [ ] F136 Accessibility audit checklist
+- [ ] F137 Localization contribution workflow
+- [ ] F138 Reduced visual clutter mode
+- [ ] F139 Tooltip and help overlays
+- [ ] F140 User-controlled privacy settings
+
+## Phase 5 — Private-world lab and anti-cheat validation (F141–F165)
+- [ ] F141 Explicit private-lab mode and indicator
+- [ ] F142 Local test-world setup
+- [ ] F143 Paper server template
+- [ ] F144 Permissioned anti-cheat integration harness
+- [ ] F145 Synthetic movement test scenarios
+- [ ] F146 Synthetic input test scenarios
+- [ ] F147 Server-side event/violation telemetry
+- [ ] F148 False-positive review dashboard
+- [ ] F149 Fixture replay
+- [ ] F150 Controlled latency/jitter simulation
+- [ ] F151 Controlled packet-loss simulation
+- [ ] F152 Test account and permission checklist
+- [ ] F153 Lab-only experimental module namespace
+- [ ] F154 Explicit lab server allowlist
+- [ ] F155 Experiment audit log
+- [ ] F156 Safe lab cleanup scripts
+- [ ] F157 Anti-cheat compatibility report for operators
+- [ ] F158 Detection regression suite
+- [ ] F159 Lab threat model
+- [ ] F160 Security review before enabling lab modules
+- [ ] F161 Test scenario catalogue
+- [ ] F162 Server config snapshots
+- [ ] F163 Reproducible bug reports
+- [ ] F164 Lab metrics export
+- [ ] F165 Lab isolation verification
+
+## Phase 6 — Minecraft version support (F166–F185)
+- [ ] F166 Verify 1.21.8 baseline build and launch
+- [ ] F167 Verify 1.21.9 adapter
+- [ ] F168 Verify remaining 1.21.x versions individually
+- [ ] F169 Verify 26.1 adapter when official tooling is available
+- [ ] F170 Verify 26.2 adapter when official tooling is available
+- [ ] F171 Verify 26.3 adapter when official tooling is available
+- [ ] F172 Per-version dependency/mapping locks
+- [ ] F173 Per-version compile matrix
+- [ ] F174 Per-version unit tests
+- [ ] F175 Per-version launch smoke tests
+- [ ] F176 Per-version GUI screenshot tests
+- [ ] F177 Protocol/server compatibility notes
+- [ ] F178 Adapter contract tests
+- [ ] F179 Runtime version detection
+- [ ] F180 Clear unsupported-version errors
+- [ ] F181 Feature capability flags per version
+- [ ] F182 Compatibility report generation
+- [ ] F183 Version-specific artifact naming
+- [ ] F184 Version-specific changelog entries
+- [ ] F185 Retired-version support policy
+
+## Phase 7 — Bedrock companion (F186–F200)
+- [ ] F186 Bedrock feature parity/scope matrix
+- [ ] F187 Validated Bedrock world template
+- [ ] F188 Bedrock resource pack
+- [ ] F189 Bedrock behaviour pack where appropriate
+- [ ] F190 Supported custom UI assets
+- [ ] F191 Bedrock companion documentation
+- [ ] F192 Automated world packaging validation
+- [ ] F193 LevelDB/world integrity checks
+- [ ] F194 Manifest UUID/version generation
+- [ ] F195 Bedrock version compatibility matrix
+- [ ] F196 Clean import test
+- [ ] F197 Separate .mcworld artifact
+- [ ] F198 Bedrock resource-pack artifact
+- [ ] F199 Bedrock release notes
+- [ ] F200 Bedrock release validation
+
+## Phase 8 — Distribution and publishing (F201–F225)
+- [ ] F201 Modrinth project metadata
+- [ ] F202 CurseForge project metadata
+- [ ] F203 Modrinth token configuration
+- [ ] F204 CurseForge token configuration
+- [ ] F205 Stable/beta/alpha channels
+- [ ] F206 Tag-triggered release pipeline
+- [ ] F207 Existing tag/release skip handling
+- [ ] F208 Artifact metadata validation
+- [ ] F209 SHA-256 checksums
+- [ ] F210 Build provenance
+- [ ] F211 SBOM generation
+- [ ] F212 Signed checksum manifest
+- [ ] F213 Automated release notes
+- [ ] F214 GitHub Release publishing
+- [ ] F215 Modrinth publishing
+- [ ] F216 CurseForge publishing
+- [ ] F217 Publishing dry-run mode
+- [ ] F218 Missing-secret diagnostics
+- [ ] F219 Retry-safe uploads
+- [ ] F220 Duplicate upload handling
+- [ ] F221 In-client update checker
+- [ ] F222 Release notes in client
+- [ ] F223 Safe update/rollback guidance
+- [ ] F224 Artifact retention policy
+- [ ] F225 Publish only tested artifacts
+
+## Phase 9 — Quality and security (F226–F250)
+- [ ] F226 Java 21 CI build/test
+- [ ] F227 Java 22 CI build/test
+- [ ] F228 Java 23 CI build/test
+- [ ] F229 Java 24 CI build/test
+- [ ] F230 Java 25 CI build/test
+- [ ] F231 Formatting/static analysis
+- [ ] F232 Dependency vulnerability scanning
+- [ ] F233 CodeQL/static security analysis
+- [ ] F234 Secret scanning
+- [ ] F235 License compliance checks
+- [ ] F236 Unit-test coverage reporting
+- [ ] F237 Integration test reporting
+- [ ] F238 GUI interaction tests
+- [ ] F239 Config migration regression tests
+- [ ] F240 Listener/memory leak tests
+- [ ] F241 Frame-time/allocation benchmarks
+- [ ] F242 Crash report privacy review
+- [ ] F243 Security policy
+- [ ] F244 Responsible disclosure workflow
+- [ ] F245 Release readiness dashboard
+- [ ] F246 Compatibility test evidence
+- [ ] F247 Performance regression gate
+- [ ] F248 Artifact integrity validation
+- [ ] F249 Release checklist automation
+- [ ] F250 Quality dashboard
+
+## Phase 10 — Extensibility and community (F251–F270)
+- [ ] F251 Plugin API with explicit permissions
+- [ ] F252 Plugin metadata validation
+- [ ] F253 Plugin compatibility checks
+- [ ] F254 Plugin trust warnings
+- [ ] F255 Plugin isolation boundaries
+- [ ] F256 Module SDK
+- [ ] F257 Sample plugin
+- [ ] F258 Public API documentation
+- [ ] F259 In-client searchable help
+- [ ] F260 Community preset gallery
+- [ ] F261 Preset schema validation
+- [ ] F262 Untrusted import warnings
+- [ ] F263 Consent-based diagnostic bundles
+- [ ] F264 Feedback workflow
+- [ ] F265 Accessibility reporting
+- [ ] F266 Contribution guide
+- [ ] F267 Release support policy
+- [ ] F268 Maintainer security checklist
+- [ ] F269 Deprecation policy
+- [ ] F270 Long-term maintenance plan
+
+## Delivery gates
+1. Foundation: tests pass and a real Fabric client launches.
+2. GUI: ClickGUI, settings, profiles and HUD editor work in-game and persist.
+3. BedWars: parsers pass fixtures and handle unknown formats safely.
+4. Version support: every advertised version has its own successful build and launch evidence.
+5. Publishing: only tested artifacts are uploaded to configured Modrinth/CurseForge projects.
+6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
+
+## Current verified baseline
+The repository has a shared Java core scaffold, module registry, session statistics, initial tests, CI workflow, compatibility notes and a Bedrock packaging helper. It does not yet contain a launchable Fabric client, working ClickGUI, published JAR or .mcworld artifact.
