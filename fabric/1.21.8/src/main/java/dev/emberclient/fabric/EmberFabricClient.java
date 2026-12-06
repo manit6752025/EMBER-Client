@@ -39,7 +39,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
-            if (!message.startsWith(".ember")) {
+            if (!message.equalsIgnoreCase(".ember") && !message.toLowerCase(java.util.Locale.ROOT).startsWith(".ember ")) {
                 return true;
             }
             handleCommand(message);
@@ -82,6 +82,15 @@ public final class EmberFabricClient implements ClientModInitializer {
                 int key = EmberFeatures.parseKey(args[3]);
                 if (feature == null || key == GLFW.GLFW_KEY_UNKNOWN) {
                     client.player.sendMessage(Text.literal("§cUnknown module or key. Try F1-F12, SPACE, LALT, LSHIFT, LCTRL, W, A, S or D."), false);
+                    return;
+                }
+                if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+                    client.player.sendMessage(Text.literal("§cRight Shift is reserved for opening the ClickGUI."), false);
+                    return;
+                }
+                EmberFeatures.Feature conflict = EmberFeatures.keyConflict(key, feature.id);
+                if (conflict != null) {
+                    client.player.sendMessage(Text.literal("§cKey already assigned to " + conflict.id + ". Rebind that module first."), false);
                     return;
                 }
                 feature.key = key;
