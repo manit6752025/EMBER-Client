@@ -50,7 +50,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F033 Setting reset and defaults
 - [x] F034 Keybind editor
 - [x] F035 Keybind conflict detection
-- [ ] F036 Draggable HUD editor
+- [~] F036 Draggable HUD editor
 - [ ] F037 HUD resize, anchors and scaling
 - [ ] F038 HUD element visibility controls
 - [ ] F039 Theme and accent editor
@@ -313,4 +313,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository now has a Java shared core, validated settings, module registry, lifecycle-safe event bus, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and now has per-version build jobs for 1.21.8–1.21.11 plus 26.1.2, 26.2 and 26.3; these new adapter builds are pending validation. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
+The repository now has a Java shared core, validated settings, module registry, lifecycle-safe event bus, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs with saved drag-and-drop layout editor, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and now has per-version build jobs for 1.21.8–1.21.11 plus 26.1.2, 26.2 and 26.3; these new adapter builds are pending validation. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
