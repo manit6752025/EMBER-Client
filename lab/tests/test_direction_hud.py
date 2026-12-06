@@ -88,6 +88,25 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("getAttackStrengthScale(0.0F)", source)
                 self.assertIn('"HELD  " + heldName', source)
 
+
+    def test_dimension_hud_is_registered_and_rendered_on_all_modern_adapters(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures.java").read_text()
+            client = (base / "EmberFabricClient.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"dimension", "Dimension HUD"', features)
+                self.assertIn('enabled("dimension", window)', client)
+                self.assertIn('getRegistryKey().getValue().toString()', client)
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"dimension", "Dimension HUD"', features)
+                self.assertIn('enabled("dimension")', client)
+                self.assertIn('dimension().location().toString()', client)
+
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
         client = (base / "EmberLegacy189.java").read_text()
