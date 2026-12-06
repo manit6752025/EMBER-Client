@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Java
+*.class
+
+# Local game instances and credentials
+run/
+logs/
+*.log
+.env
+.env.*
+
+# Generated Bedrock exports
+dist/
+*.mcworld
+bedrock/world/
