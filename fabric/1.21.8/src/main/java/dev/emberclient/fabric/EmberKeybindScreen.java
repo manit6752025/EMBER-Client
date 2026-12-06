@@ -11,6 +11,7 @@ public final class EmberKeybindScreen extends Screen {
     private static final int WIDTH = 520;
     private static final int HEIGHT = 360;
     private String capturingId;
+    private String captureError;
 
     public EmberKeybindScreen() {
         super(Text.literal("EMBER Keybinds"));
@@ -56,17 +57,23 @@ public final class EmberKeybindScreen extends Screen {
         if (capturingId != null) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
                 capturingId = null;
+                captureError = null;
                 init();
                 return true;
             }
             EmberFeatures.Feature feature = EmberFeatures.get(capturingId);
             EmberFeatures.Feature conflict = EmberFeatures.keyConflict(keyCode, capturingId);
-            if (feature != null && keyCode != GLFW.GLFW_KEY_UNKNOWN
+            if (feature != null && EmberFeatures.supportedKey(keyCode)
                     && keyCode != GLFW.GLFW_KEY_RIGHT_SHIFT && conflict == null) {
                 feature.key = keyCode;
                 EmberFeatures.save(MinecraftConfig.path());
                 capturingId = null;
+                captureError = null;
                 init();
+            } else {
+                captureError = keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT
+                        ? "Right Shift is reserved for the ClickGUI."
+                        : conflict != null ? "Already used by " + conflict.id : "Unsupported key. Choose a keyboard key.";
             }
             return true;
         }
@@ -84,6 +91,7 @@ public final class EmberKeybindScreen extends Screen {
         context.drawTextWithShadow(textRenderer, "Choose a binding, press a key, then choose TOGGLE or HOLD.", left + 18, top + 42, 0xFF91A0B8);
         if (capturingId != null) {
             context.drawTextWithShadow(textRenderer, "WAITING FOR KEY  ·  " + capturingId.toUpperCase(java.util.Locale.ROOT), left + 18, top + 56, 0xFFB69BFF);
+            if (captureError != null) context.drawTextWithShadow(textRenderer, captureError, left + 280, top + 56, 0xFFFF9A9A);
         }
         super.render(context, mouseX, mouseY, delta);
     }
