@@ -32,7 +32,7 @@ public final class EmberHudEditorScreen extends Screen {
                 new Element("keystrokes", "KEYSTROKES", 8, 226, 94, 72),
                 new Element("bedwars", "BEDWARS HUD", right, 8, 164, 82),
                 new Element("inventory", "HOTBAR INVENTORY", Math.max(8, (width - 222) / 2), Math.max(8, height - 86), 222, 42),
-                new Element("direction", "DIRECTION HUD", Math.max(8, width - 204), 104, 196, 34),
+                new Element("direction", "DIRECTION HUD", Math.max(8, (width - 196) / 2), 104, 196, 34),
                 new Element("dimension", "DIMENSION / BIOME", Math.max(8, width - 228), 144, 220, 18),
                 new Element("memory", "JAVA HEAP MONITOR", Math.max(8, width - 184), 166, 176, 18)
         );
