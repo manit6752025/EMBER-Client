@@ -52,6 +52,8 @@ class ClientYamlConfigTests(unittest.TestCase):
         self.assertIn('resolve("config/ember/client.yml")', source)
         self.assertIn("StandardCopyOption.ATOMIC_MOVE", source)
         self.assertIn("lastConfigState", source)
+        self.assertIn('"  fps:\\n    enabled: "', source)
+        self.assertIn('"  direction:\\n    enabled: "', source)
         self.assertIn("persistSettings()", command)
         self.assertIn("persistSettings()", gui)
 
