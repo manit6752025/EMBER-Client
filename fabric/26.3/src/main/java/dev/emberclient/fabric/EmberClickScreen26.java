@@ -6,38 +6,59 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Compact extracted-render-state control panel for the 26.x adapter. */
+/** Native 26.x module dashboard with toggle and hold-mode controls. */
 public final class EmberClickScreen26 extends Screen {
     public EmberClickScreen26() {
         super(Component.literal("EMBER Client"));
     }
 
+    private static Component featureLabel(String id) {
+        EmberFeatures26.Feature feature = EmberFeatures26.get(id);
+        return Component.literal(feature.name + "  [" + (feature.active() ? "ON" : "OFF") + "]");
+    }
+
+    private void addFeatureButton(String id, int x, int y) {
+        addRenderableWidget(Button.builder(featureLabel(id), button -> {
+            EmberFeatures26.toggle(id);
+            button.setMessage(featureLabel(id));
+        }).bounds(x, y, 174, 28).build());
+    }
+
     @Override
     protected void init() {
-        int left = (width - 360) / 2;
-        int top = (height - 190) / 2;
+        int left = (width - 420) / 2;
+        int top = (height - 250) / 2;
+        addFeatureButton("fps", left + 24, top + 82);
+        addFeatureButton("coords", left + 222, top + 82);
+        addFeatureButton("keystrokes", left + 24, top + 118);
         addRenderableWidget(Button.builder(
-                Component.literal("Toggle HUD"),
-                button -> EmberFabricClient26.toggleHud()
-        ).bounds(left + 24, top + 78, 150, 28).build());
-        addRenderableWidget(Button.builder(
-                Component.literal("Close"),
-                button -> Minecraft.getInstance().gui.setScreen(null)
-        ).bounds(left + 186, top + 78, 150, 28).build());
+                Component.literal("Focus mode: " + EmberFeatures26.get("focus").mode.name()),
+                button -> {
+                    EmberFeatures26.Feature focus = EmberFeatures26.get("focus");
+                    EmberFeatures26.setMode("focus", focus.mode == EmberFeatures26.Mode.HOLD
+                            ? EmberFeatures26.Mode.TOGGLE : EmberFeatures26.Mode.HOLD);
+                    button.setMessage(Component.literal("Focus mode: " + focus.mode.name()));
+                }
+        ).bounds(left + 222, top + 118, 174, 28).build());
+        addRenderableWidget(Button.builder(Component.literal("Close"), button ->
+                Minecraft.getInstance().gui.setScreen(null)
+        ).bounds(left + 160, top + 198, 100, 26).build());
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        int left = (width - 360) / 2;
-        int top = (height - 190) / 2;
+        int left = (width - 420) / 2;
+        int top = (height - 250) / 2;
         graphics.fill(0, 0, width, height, 0xA8050810);
-        graphics.fill(left, top, left + 360, top + 190, 0xF0101725);
-        graphics.fill(left, top, left + 360, top + 3, 0xFF9B7BFF);
+        graphics.fill(left, top, left + 420, top + 250, 0xF0101725);
+        graphics.fill(left, top, left + 420, top + 3, 0xFF9B7BFF);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.text(Minecraft.getInstance().font, "EMBER  /  CONTROL CENTRE",
                 left + 24, top + 24, 0xFFF7F4FF, true);
-        graphics.text(Minecraft.getInstance().font, "26.x SDL input adapter · F6 toggles HUD · F7 opens this panel",
+        graphics.text(Minecraft.getInstance().font, "F6 master HUD  ·  F7 ClickGUI  ·  .ember features",
                 left + 24, top + 48, 0xFF91A0B8, true);
+        graphics.text(Minecraft.getInstance().font, "F8 FPS  ·  F9 coordinates  ·  F10 keystrokes  ·  R focus hold",
+                left + 24, top + 64, 0xFFB69BFF, true);
     }
 
     @Override
