@@ -6,64 +6,64 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Native 26.x module dashboard with toggle and hold-mode controls. */
+/** Native 26.x module dashboard; every registered feature is reachable from the GUI. */
 public final class EmberClickScreen26 extends Screen {
+    private static final int PANEL_WIDTH = 540;
+    private static final int PANEL_HEIGHT = 350;
+
     public EmberClickScreen26() {
         super(Component.literal("EMBER Client"));
     }
 
-    private static Component featureLabel(String id) {
-        EmberFeatures26.Feature feature = EmberFeatures26.get(id);
-        return Component.literal(feature.name + "  [" + (feature.active() ? "ON" : "OFF") + "]  ·  " + EmberFeatures26.keyName(feature));
+    private static Component featureLabel(EmberFeatures26.Feature feature) {
+        String state = feature.mode == EmberFeatures26.Mode.HOLD
+                ? "HOLD" : (feature.toggled ? "ON" : "OFF");
+        return Component.literal(feature.name + "  [" + state + "]  ·  " + EmberFeatures26.keyName(feature));
     }
 
-    private void addFeatureButton(String id, int x, int y) {
-        addRenderableWidget(Button.builder(featureLabel(id), button -> {
-            EmberFeatures26.toggle(id);
-            button.setMessage(featureLabel(id));
-        }).bounds(x, y, 174, 28).build());
+    private void addFeatureButton(EmberFeatures26.Feature feature, int x, int y) {
+        addRenderableWidget(Button.builder(featureLabel(feature), button -> {
+            if (feature.mode == EmberFeatures26.Mode.HOLD) {
+                EmberFeatures26.setMode(feature.id, EmberFeatures26.Mode.TOGGLE);
+            } else {
+                EmberFeatures26.toggle(feature.id);
+            }
+            button.setMessage(featureLabel(feature));
+        }).bounds(x, y, 158, 30).build());
     }
 
     @Override
     protected void init() {
-        int left = (width - 420) / 2;
-        int top = (height - 310) / 2;
-        addFeatureButton("fps", left + 24, top + 82);
-        addFeatureButton("coords", left + 222, top + 82);
-        addFeatureButton("keystrokes", left + 24, top + 118);
-        addRenderableWidget(Button.builder(
-                Component.literal("Focus " + EmberFeatures26.keyName(EmberFeatures26.get("focus")) + " mode: " + EmberFeatures26.get("focus").mode.name()),
-                button -> {
-                    EmberFeatures26.Feature focus = EmberFeatures26.get("focus");
-                    EmberFeatures26.setMode("focus", focus.mode == EmberFeatures26.Mode.HOLD
-                            ? EmberFeatures26.Mode.TOGGLE : EmberFeatures26.Mode.HOLD);
-                    button.setMessage(Component.literal("Focus " + EmberFeatures26.keyName(focus) + " mode: " + focus.mode.name()));
-                }
-        ).bounds(left + 222, top + 118, 174, 28).build());
-        addFeatureButton("cps", left + 24, top + 154);
-        addFeatureButton("effects", left + 222, top + 154);
-        addFeatureButton("inventory", left + 24, top + 190);
-        addFeatureButton("direction", left + 222, top + 190);
-        addFeatureButton("armor", left + 24, top + 226);
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
+        int index = 0;
+        for (EmberFeatures26.Feature feature : EmberFeatures26.all()) {
+            int column = index % 3;
+            int row = index / 3;
+            addFeatureButton(feature, left + 18 + column * 168, top + 92 + row * 35);
+            index++;
+        }
         addRenderableWidget(Button.builder(Component.literal("Close"), button ->
                 Minecraft.getInstance().setScreen(null)
-        ).bounds(left + 160, top + 270, 100, 26).build());
+        ).bounds(left + 220, top + 310, 100, 26).build());
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        int left = (width - 420) / 2;
-        int top = (height - 290) / 2;
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
         graphics.fill(0, 0, width, height, 0xA8050810);
-        graphics.fill(left, top, left + 420, top + 310, 0xF0101725);
-        graphics.fill(left, top, left + 420, top + 3, 0xFF9B7BFF);
+        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xF0101725);
+        graphics.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF9B7BFF);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.text(Minecraft.getInstance().font, "EMBER  /  CONTROL CENTRE",
-                left + 24, top + 24, 0xFFF7F4FF, true);
-        graphics.text(Minecraft.getInstance().font, "F6 master HUD  ·  F7 ClickGUI  ·  .ember features",
-                left + 24, top + 48, 0xFF91A0B8, true);
-        graphics.text(Minecraft.getInstance().font, "P effects  ·  O CPS  ·  F8 FPS  ·  F9 coordinates  ·  F10 keystrokes  ·  R focus hold",
-                left + 24, top + 64, 0xFFB69BFF, true);
+                left + 18, top + 22, 0xFFF7F4FF, true);
+        graphics.text(Minecraft.getInstance().font,
+                "Every installed module · click a toggle to enable or disable · HOLD modules switch to toggle mode",
+                left + 18, top + 43, 0xFF91A0B8, true);
+        graphics.text(Minecraft.getInstance().font,
+                "F6 master HUD  ·  F7 ClickGUI  ·  .ember help for commands and keybinds",
+                left + 18, top + 62, 0xFFB69BFF, true);
     }
 
     @Override
