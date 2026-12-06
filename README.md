@@ -84,10 +84,14 @@ Type these in the Minecraft chat:
 .ember clickgui open
 .ember features
 .ember toggle fps
+.ember bind fps F9
+.ember bind focus SPACE
+.ember mode fps hold
+.ember mode fps toggle
 .ember on coords
 .ember off keystrokes
 ```
 
 These are client-side chat commands and are not sent to the server. The command layer is intentionally limited to local client settings and HUD controls.
 
-Current controls are an initial implementation: key rebinding, saved profiles, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
+Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Supported symbolic keys currently include F1–F12, SPACE, LALT/RALT, LSHIFT/RSHIFT, LCTRL/RCTRL and W/A/S/D. Current controls are an initial implementation: GUI-based key capture, full profile management, draggable HUD elements, module search, and per-module settings are still being built. The initial 1.21.8 adapter must pass CI and an actual in-game launch test before being called release-ready.
