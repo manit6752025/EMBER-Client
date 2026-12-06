@@ -79,6 +79,7 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | F11 | Toggle sprint indicator |
 | F12 | Toggle armour status |
 | F4 | Toggle live hotbar inventory overview |
+| F5 | Toggle cardinal direction and yaw HUD |
 | Hold Left Alt | Show the temporary Focus indicator |
 
 The ClickGUI is non-pausing and uses the EMBER dark interface. Toggle modules remain enabled until switched off; hold modules are active only while the key is physically held.
@@ -123,7 +124,7 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 - **1.21.9–1.21.11:** separate adapters; CI builds verified after the 1.21.9 rendering API adjustment.
 - **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; all three CI builds pass, but launch smoke tests and full feature parity remain outstanding.
 
-The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes, F11 inventory overview and an R hold-mode focus module. The 1.21.x adapters additionally include a draggable live hotbar inventory overview (F4). Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
+The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes, F11 inventory overview, F12 cardinal direction/yaw HUD and an R hold-mode focus module. The 1.21.x adapters additionally include a draggable live hotbar inventory overview (F4) and cardinal direction/yaw HUD (F5). Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
 
