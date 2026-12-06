@@ -326,7 +326,7 @@ These are the next product priorities. They are planned until implemented and ve
 - [~] F294 Versioned YAML client configuration implemented across 1.21.x, 26.x and Forge 1.8.9; atomic writes and 1.21.x properties migration implemented; broader schema/parser regression and live-edit tests remain
 - [ ] F295 User-controlled proxy profiles using supported Java networking APIs and clear connection status
 - [ ] F296 Addon API with explicit permissions, compatibility metadata and untrusted-addon warnings
-- [ ] F297 Module library expansion for HUD, accessibility, information and private-world practice
+- [~] F297 HUD/accessibility/information module expansion; 26.x armor durability HUD added, broader parity and private-world practice coverage remain
 - [ ] F298 Rebindable keybinds with conflict resolution and import/export
 - [ ] F299 Per-version release ZIPs containing the matching client JAR, install notes and original resource pack
 - [ ] F300 Bedrock companion export, import validation and `.mcworld` release gate using a genuine world
