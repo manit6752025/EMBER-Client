@@ -72,7 +72,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [x] F053 Coordinates and facing
 - [~] F054 Dimension and biome identifiers integrated on all seven Fabric adapters and Forge 1.8.9; build/runtime verification pending
 - [x] F055 Clock and session timer
-- [ ] F056 Frame-time and memory monitor
+- [~] F056 Java heap usage monitor implemented across all seven modern Fabric adapters; frame-time sampling and live build verification pending
 - [x] F057 Local CPS counter
 - [x] F058 Keystrokes HUD
 - [ ] F059 Sprint/sneak indicators
