@@ -31,7 +31,8 @@ public final class EmberHudEditorScreen extends Screen {
                 new Element("effects", "POTION EFFECTS", 8, 344, 160, 84),
                 new Element("keystrokes", "KEYSTROKES", 8, 226, 94, 72),
                 new Element("bedwars", "BEDWARS HUD", right, 8, 164, 82),
-                new Element("inventory", "HOTBAR INVENTORY", Math.max(8, (width - 222) / 2), Math.max(8, height - 86), 222, 42)
+                new Element("inventory", "HOTBAR INVENTORY", Math.max(8, (width - 222) / 2), Math.max(8, height - 86), 222, 42),
+                new Element("direction", "DIRECTION HUD", 8, 94, 142, 18)
         );
     }
 
