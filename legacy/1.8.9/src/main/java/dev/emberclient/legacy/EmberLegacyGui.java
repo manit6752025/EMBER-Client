@@ -14,14 +14,17 @@ public final class EmberLegacyGui extends GuiScreen {
                 "FPS HUD: " + (EmberLegacy189.fpsEnabled ? "ON" : "OFF")));
         buttonList.add(new GuiButton(1, center - 100, height / 2, 200, 20,
                 "Coordinates: " + (EmberLegacy189.coordinatesEnabled ? "ON" : "OFF")));
-        buttonList.add(new GuiButton(2, center - 100, height / 2 + 30, 200, 20, "Done"));
+        buttonList.add(new GuiButton(2, center - 100, height / 2 + 30, 200, 20,
+                "Direction: " + (EmberLegacy189.directionEnabled ? "ON" : "OFF")));
+        buttonList.add(new GuiButton(3, center - 100, height / 2 + 60, 200, 20, "Done"));
     }
 
     @Override
     protected void actionPerformed(GuiButton button) throws IOException {
         if (button.id == 0) EmberLegacy189.fpsEnabled = !EmberLegacy189.fpsEnabled;
         if (button.id == 1) EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
-        if (button.id == 2) {
+        if (button.id == 2) EmberLegacy189.directionEnabled = !EmberLegacy189.directionEnabled;
+        if (button.id == 3) {
             mc.displayGuiScreen(null);
             return;
         }
