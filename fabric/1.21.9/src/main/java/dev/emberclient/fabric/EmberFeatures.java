@@ -42,6 +42,7 @@ final class EmberFeatures {
 
     static {
         register(new Feature("fps", "FPS Counter", "Live frame-rate display", "HUD", GLFW.GLFW_KEY_F6, Mode.TOGGLE));
+        register(new Feature("effects", "Effect Tracker", "Active potion effects and remaining duration", "HUD", GLFW.GLFW_KEY_F4, Mode.TOGGLE));
         register(new Feature("cps", "Click Speed", "Local left and right clicks per second", "INFO", GLFW.GLFW_KEY_F5, Mode.TOGGLE));
         register(new Feature("coords", "Coordinates", "Player block position", "HUD", GLFW.GLFW_KEY_F7, Mode.TOGGLE));
         register(new Feature("keystrokes", "Keystrokes", "WASD and mouse-button display", "HUD", GLFW.GLFW_KEY_F8, Mode.TOGGLE));
