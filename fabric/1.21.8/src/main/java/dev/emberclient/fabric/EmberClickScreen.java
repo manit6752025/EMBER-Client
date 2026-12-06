@@ -80,6 +80,8 @@ public final class EmberClickScreen extends Screen {
 
         addDrawableChild(ButtonWidget.builder(Text.literal("Keybinds"), button -> client.setScreen(new EmberKeybindScreen()))
                 .dimensions(contentLeft + 120, top + PANEL_HEIGHT - 34, 96, 22).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Profiles"), button -> client.setScreen(new EmberProfileScreen()))
+                .dimensions(contentLeft + 222, top + PANEL_HEIGHT - 34, 80, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Done"), button -> close())
                 .dimensions(left + PANEL_WIDTH - 96, top + PANEL_HEIGHT - 34, 80, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Reset toggles"), button -> {
