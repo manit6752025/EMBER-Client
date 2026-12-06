@@ -107,6 +107,21 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                                 8, y, 0xFFB69BFF, true);
                         y += 13;
                     }
+                    if (EmberFeatures26.enabled("armor")) {
+                        StringBuilder armor = new StringBuilder("ARMOR  ");
+                        int slot = 0;
+                        for (var stack : client.player.getArmorSlots()) {
+                            if (!stack.isEmpty()) {
+                                if (armor.length() > 8) armor.append("  ");
+                                armor.append(stack.getMaxDamage() > 0
+                                        ? Math.max(0, stack.getMaxDamage() - stack.getDamageValue()) + "/" + stack.getMaxDamage()
+                                        : stack.getHoverName().getString());
+                            }
+                            slot++;
+                        }
+                        graphics.text(client.font, armor.toString(), 8, y, 0xFFB8C4D8, true);
+                        y += 13;
+                    }
                     if (EmberFeatures26.enabled("focus")) {
                         graphics.text(client.font, "FOCUS  ·  HOLD R", 8, y, 0xFF8FE3B0, true);
                     }
