@@ -92,6 +92,44 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  build-legacy-forge:
+    name: Forge 1.8.9 / Java 8
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+      - name: Set up Gradle 2.14.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "2.14.1"
+      - name: Build Forge 1.8.9 client
+        run: gradle --no-daemon -p legacy/1.8.9 -Pmod_version="${GITHUB_REF_NAME#v}" build
+      - name: Verify and collect Forge mod
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          mapfile -t JARS < <(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | sort)
+          if [[ "${#JARS[@]}" -ne 1 ]]; then
+            printf 'Expected exactly one Forge 1.8.9 JAR, found %s\n' "${#JARS[@]}"
+            exit 1
+          fi
+          unzip -p "${JARS[0]}" mcmod.info | grep -q '"mcversion"[[:space:]]*:[[:space:]]*"1.8.9"'
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then VERSION="${{ inputs.version }}"; fi
+          cp "${JARS[0]}" "release-assets/ember-client-forge-1.8.9-${VERSION}.jar"
+      - name: Upload legacy client artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-forge-1.8.9
+          path: release-assets/*.jar
+          if-no-files-found: error
+          retention-days: 14
+
   build-packs:
     name: Generate and test original resource packs
     runs-on: ubuntu-latest
@@ -143,7 +181,7 @@ jobs:
   publish:
     name: Publish complete tested release
     runs-on: ubuntu-latest
-    needs: [build-fabric, build-packs, build-bedrock]
+    needs: [build-fabric, build-legacy-forge, build-packs, build-bedrock]
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
@@ -170,6 +208,7 @@ jobs:
           for version in 1.21.8 1.21.9 1.21.10 1.21.11 26.1.2 26.2 26.3; do
             test -s "release-assets/ember-client-fabric-${version}-${{ steps.version.outputs.value }}.jar"
           done
+          test -s "release-assets/ember-client-forge-1.8.9-${{ steps.version.outputs.value }}.jar"
           compgen -G 'release-assets/EMBER-BedWars-16x-*.zip' >/dev/null
           (
             cd release-assets
