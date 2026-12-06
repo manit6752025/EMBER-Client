@@ -265,7 +265,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-      - name: Run telemetry tests
+      - name: Install lab test dependencies
+        run: python3 -m pip install -r lab/requirements.txt
+      - name: Run telemetry and YAML config tests
         run: python3 -m unittest discover -s lab/tests -v
       - name: Validate shell script
         run: bash -n lab/scripts/check-isolation.sh
