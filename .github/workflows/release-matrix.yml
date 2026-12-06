@@ -171,7 +171,12 @@ jobs:
             test -s "release-assets/ember-client-fabric-${version}-${{ steps.version.outputs.value }}.jar"
           done
           compgen -G 'release-assets/EMBER-BedWars-16x-*.zip' >/dev/null
-          (cd release-assets && sha256sum *.jar *.zip *.mcworld 2>/dev/null > SHA256SUMS.txt)
+          (
+            cd release-assets
+            assets=( *.jar *.zip )
+            if compgen -G '*.mcworld' >/dev/null; then assets+=( *.mcworld ); fi
+            sha256sum "${assets[@]}" > SHA256SUMS.txt
+          )
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
