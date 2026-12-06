@@ -4,6 +4,10 @@ EMBER is a modular Minecraft client project with a premium dark interface, minig
 
 > **Compatibility note:** Java Edition Fabric mods and Bedrock Edition worlds are different products. The `.mcworld` download is a Bedrock companion experience (maps, tutorials, settings demonstrations and supported resource/behavior-pack content); it does not install or run the Java Fabric client or Java client modules.
 
+## Roadmap
+
+The active product plan is tracked in [ROADMAP.md](ROADMAP.md), covering 270 implementation items across the client core, GUI, BedWars, accessibility, private testing, Minecraft version adapters, Bedrock companion, publishing and quality gates. Roadmap checkboxes are only marked complete after verification.
+
 ## Project goals
 
 - Client-side Fabric mod for Minecraft Java Edition.
