@@ -34,7 +34,7 @@ public final class EmberHudEditorScreen26 extends Screen {
             draggingId = null;
         }).bounds(width / 2 - 104, y, 100, 22).build());
         addRenderableWidget(Button.builder(Component.literal("Done"),
-                button -> Minecraft.getInstance().setScreen(null))
+                button -> Minecraft.getInstance().gui.setScreen(null))
                 .bounds(width / 2 + 4, y, 100, 22).build());
     }
 
