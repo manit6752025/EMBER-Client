@@ -116,8 +116,8 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 ### Version adapter status
 
 - **1.21.8:** feature-rich baseline; CI build verified.
-- **1.21.9–1.21.11:** separate adapter source and build targets; CI verification pending.
-- **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; full feature parity pending because 26.x uses new rendering and SDL input APIs.
+- **1.21.9–1.21.11:** separate adapter source/build targets; input API migration applied after CI caught the 1.21.9 changes, recheck pending.
+- **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; all three CI builds pass, but launch smoke tests and full feature parity remain outstanding.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
 
