@@ -1,13 +1,33 @@
 # Private server and anti-cheat lab
 
-The lab is for private, permissioned testing only.
+The lab is a private, permissioned Paper server for compatibility validation, detection telemetry, synthetic movement scenarios and false-positive analysis. It is not a public evasion environment.
 
-Planned components:
-- Paper server pinned to an explicit Minecraft version;
-- isolated test network and disposable worlds;
-- BedWars-style arena and test accounts;
-- GrimAC or another compatible anti-cheat, pinned to a reviewed release;
-- server-side event and performance telemetry;
-- scripted legitimate movement/combat scenarios and false-positive reports.
+## Start the isolated Paper server
 
-Never expose the test server publicly with operator credentials or debug endpoints. Do not use this lab to develop public-server evasion or conceal prohibited automation.
+Requirements: Docker Engine and the Docker Compose plugin.
+
+```bash
+cd lab
+cp .env.example .env
+# Edit .env and set EMBER_LAB_WHITELIST to your own test account.
+bash scripts/check-isolation.sh
+docker compose up -d
+docker compose logs -f ember-paper
+```
+
+The server port is explicitly bound to `127.0.0.1:25565`, online authentication and the whitelist are enabled, RCON is disabled, and only four test players are allowed. The server data is stored under `lab/data/` and should not be committed. Stop the lab with `docker compose down`; use `docker compose down -v` only when you intentionally want to discard the lab data volume.
+
+## Anti-cheat plugins
+
+Place trusted, operator-approved plugin JARs in `lab/plugins/` before starting the server. The directory is mounted read-only. Plugin binaries are not downloaded or committed automatically: verify source, release signatures, permissions and exact Paper compatibility before use.
+
+## Test workflow
+
+1. Create a disposable world and take a server configuration snapshot.
+2. Use dedicated whitelisted test accounts only.
+3. Run documented, legitimate movement/input scenarios.
+4. Collect server-side event and performance telemetry.
+5. Review detections for false positives and produce a reproducible report.
+6. Reset the disposable world between test runs.
+
+Never expose this server publicly with operator credentials or debug endpoints. Do not use the lab to develop public-server anti-cheat bypasses, stealth or concealed automation.
