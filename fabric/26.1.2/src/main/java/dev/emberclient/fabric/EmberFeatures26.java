@@ -3,6 +3,7 @@ package dev.emberclient.fabric;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.client.KeyMapping;
 
 /** Small 26.x feature registry with native key mappings and hold/toggle state. */
@@ -29,6 +30,7 @@ final class EmberFeatures26 {
 
     private static final List<Feature> FEATURES = new ArrayList<>();
     private static InputConstants.Type inputType;
+    private static String lastSavedState = "";
     private EmberFeatures26() { }
 
     static void initialize(KeyMapping.Category category, InputConstants.Type inputType) {
@@ -56,6 +58,7 @@ final class EmberFeatures26 {
             if (feature.mode != Mode.TOGGLE) continue;
             while (feature.key.consumeClick()) feature.toggled = !feature.toggled;
         }
+        saveIfChanged();
     }
 
     static List<Feature> all() { return List.copyOf(FEATURES); }
@@ -71,13 +74,17 @@ final class EmberFeatures26 {
 
     static void toggle(String id) {
         Feature feature = get(id);
-        if (feature != null && feature.mode == Mode.TOGGLE) feature.toggled = !feature.toggled;
+        if (feature != null && feature.mode == Mode.TOGGLE) {
+            feature.toggled = !feature.toggled;
+            saveIfChanged();
+        }
     }
 
     static boolean setMode(String id, Mode mode) {
         Feature feature = get(id);
         if (feature == null) return false;
         feature.mode = mode;
+        saveIfChanged();
         return true;
     }
 
@@ -92,6 +99,7 @@ final class EmberFeatures26 {
             if (other != feature && keyName(other).equals(key.getDisplayName().getString())) return false;
         }
         feature.key.setKey(key);
+        saveIfChanged();
         return true;
     }
 
@@ -131,6 +139,90 @@ final class EmberFeatures26 {
     static void set(String id, boolean enabled) {
         Feature feature = get(id);
         if (feature != null && feature.mode == Mode.TOGGLE) feature.toggled = enabled;
+    }
+
+
+    static void load(java.nio.file.Path path) {
+        if (!java.nio.file.Files.isRegularFile(path)) {
+            save(path);
+            return;
+        }
+        try {
+            int schema = 0;
+            String section = null;
+            java.util.Map<String, java.util.Map<String, String>> values = new java.util.LinkedHashMap<>();
+            for (String raw : java.nio.file.Files.readAllLines(path, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (raw.isBlank() || raw.stripLeading().startsWith("#")) continue;
+                if (raw.startsWith("version:")) schema = Integer.parseInt(raw.substring(8).trim());
+                else if (raw.startsWith("  ") && !raw.startsWith("    ") && raw.trim().endsWith(":")) {
+                    section = raw.trim().substring(0, raw.trim().length() - 1);
+                    values.put(section, new java.util.LinkedHashMap<>());
+                } else if (raw.startsWith("    ") && section != null) {
+                    int split = raw.indexOf(':', 4);
+                    if (split > 4) values.get(section).put(raw.substring(4, split).trim(), raw.substring(split + 1).trim());
+                }
+            }
+            if (schema != 1) {
+                System.err.println("EMBER client.yml has an unsupported schema; defaults retained.");
+                return;
+            }
+            for (Feature feature : FEATURES) {
+                var settings = values.get(feature.id);
+                if (settings == null) continue;
+                String key = settings.get("key");
+                String mode = settings.get("mode");
+                String enabled = settings.get("enabled");
+                if (key != null) bind(feature.id, key);
+                if (mode != null) {
+                    try { feature.mode = Mode.valueOf(mode.toUpperCase(Locale.ROOT)); }
+                    catch (IllegalArgumentException ignored) { }
+                }
+                if ("true".equals(enabled) || "false".equals(enabled)) feature.toggled = Boolean.parseBoolean(enabled);
+            }
+            lastSavedState = snapshot();
+        } catch (java.io.IOException | NumberFormatException exception) {
+            System.err.println("EMBER could not load client.yml: " + exception.getMessage());
+        }
+    }
+
+    private static String snapshot() {
+        StringBuilder state = new StringBuilder();
+        for (Feature feature : FEATURES) state.append(feature.id).append('|')
+                .append(keyName(feature)).append('|').append(feature.mode).append('|')
+                .append(feature.toggled).append(';');
+        return state.toString();
+    }
+
+    private static void saveIfChanged() {
+        String state = snapshot();
+        if (state.equals(lastSavedState)) return;
+        save(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
+    }
+
+    private static void save(java.nio.file.Path path) {
+        StringBuilder yaml = new StringBuilder("# EMBER client settings.\nversion: 1\nfeatures:\n");
+        for (Feature feature : FEATURES) yaml.append("  ").append(feature.id).append(":\n")
+                .append("    key: ").append(keyName(feature)).append("\n")
+                .append("    mode: ").append(feature.mode.name().toLowerCase(Locale.ROOT)).append("\n")
+                .append("    enabled: ").append(feature.toggled).append("\n");
+        java.nio.file.Path temporary = null;
+        try {
+            java.nio.file.Files.createDirectories(path.getParent());
+            temporary = java.nio.file.Files.createTempFile(path.getParent(), "ember-", ".tmp");
+            java.nio.file.Files.writeString(temporary, yaml, java.nio.charset.StandardCharsets.UTF_8);
+            try {
+                java.nio.file.Files.move(temporary, path, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                java.nio.file.Files.move(temporary, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            lastSavedState = snapshot();
+        } catch (java.io.IOException exception) {
+            System.err.println("EMBER could not save client.yml: " + exception.getMessage());
+        } finally {
+            if (temporary != null) try { java.nio.file.Files.deleteIfExists(temporary); }
+            catch (java.io.IOException ignored) { }
+        }
     }
 
     /** Bridge keeps Fabric's helper in the version adapter's dependency surface. */
