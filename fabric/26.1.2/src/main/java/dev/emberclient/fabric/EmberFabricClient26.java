@@ -117,6 +117,11 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                                 8, y, 0xFFB69BFF, true);
                         y += 13;
                     }
+                    if (EmberFeatures26.enabled("dimension")) {
+                        String dimension = client.level == null ? "unknown" : client.level.dimension().location().toString();
+                        graphics.text(client.font, "DIMENSION  " + dimension, 8, y, 0xFFB8C4D8, true);
+                        y += 13;
+                    }
                     if (EmberFeatures26.enabled("armor")) {
                         StringBuilder armor = new StringBuilder("ARMOR  ");
                         for (var equipmentSlot : new net.minecraft.world.entity.EquipmentSlot[]{
