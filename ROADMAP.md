@@ -333,12 +333,12 @@ These are the next product priorities. They are planned until implemented and ve
 
 ## Phase 12 — Navigation and orientation (F281–F290)
 - [~] F281 Cardinal direction HUD with live yaw across modern and Forge 1.8.9 adapters (implementation integrated; latest CI pending)
-- [ ] F282 Compass ring with configurable cardinal/intercardinal labels
+- [~] F282 Shared compass tick and heading calculations now drive the direction HUD across all seven modern Fabric adapters; on-screen ring rendering and user settings remain
 - [ ] F283 Direction HUD colour and precision settings
 - [ ] F284 World-relative versus camera-relative orientation option
 - [ ] F285 Direction layout persistence and scaling
 - [ ] F286 Direction indicator accessibility palette
-- [ ] F287 Compass regression tests for all eight headings
+- [~] F287 Shared compass tests cover all eight headings, wraparound, circular ticks and non-finite yaw; adapter-level visual tests remain
 - [ ] F288 Coordinate and direction combined layout preset
 - [ ] F289 BedWars map callout compass markers (manual user-defined markers only)
 - [ ] F290 Orientation HUD performance and visibility tests
