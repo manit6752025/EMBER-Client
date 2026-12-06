@@ -16,7 +16,7 @@ if [[ -z "${EMBER_LAB_WHITELIST:-}" || "$EMBER_LAB_WHITELIST" == "YourMinecraftU
 fi
 
 rendered="$(docker compose config)"
-if ! grep -q '127.0.0.1:25565:25565' <<<"$rendered"; then
+if ! grep -Eq '127\\.0\\.0\\.1:25565:25565|host_ip: 127\\.0\\.0\\.1' <<<"$rendered"; then
   echo "Isolation check failed: server port is not loopback-only." >&2
   exit 1
 fi
