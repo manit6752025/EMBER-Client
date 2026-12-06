@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "emberclient",
+    "name": "EMBER Client",
+    "description": "Client-side HUD and accessibility utilities for Minecraft 1.8.9.",
+    "version": "${version}",
+    "mcversion": "1.8.9",
+    "url": "https://github.com/manit6752025/EMBER-Client",
+    "authorList": ["EMBER Contributors"],
+    "credits": "EMBER Client",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
