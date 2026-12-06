@@ -57,7 +57,8 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"direction", "Direction HUD"', features)
                 self.assertIn('EmberFeatures26.enabled("direction")', client)
                 self.assertIn('"FACING  "', client)
-                self.assertIn('addFeatureButton("direction"', screen)
+                self.assertIn('for (EmberFeatures26.Feature feature : EmberFeatures26.all())', screen)
+                self.assertIn('addFeatureButton(feature,', screen)
 
 
     def test_26x_armor_hud_is_registered_rendered_and_in_clickgui(self):
@@ -71,7 +72,7 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('EmberFeatures26.enabled("armor")', client)
                 self.assertIn('getItemBySlot(equipmentSlot)', client)
                 self.assertIn('EquipmentSlot.HEAD', client)
-                self.assertIn('addFeatureButton("armor"', screen)
+                self.assertIn('for (EmberFeatures26.Feature feature : EmberFeatures26.all())', screen)
 
 
     def test_held_item_and_attack_cooldown_hud_is_integrated(self):
@@ -141,6 +142,8 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"memory", "Memory Monitor"', features)
                 self.assertIn('enabled("memory")', client)
                 self.assertIn('runtime.maxMemory()', client)
+                self.assertIn('"memory", "Memory Monitor", 0,', features)
+                self.assertIn('for (EmberFeatures26.Feature feature : EmberFeatures26.all())', screen)
 
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
