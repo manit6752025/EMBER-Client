@@ -1,0 +1,22 @@
+# EMBER private test lab configuration. Safe defaults: no live-server integration.
+version: 1
+lab:
+  enabled: false
+  mode: observe
+  allowlisted_hosts:
+    - localhost
+    - 127.0.0.1
+  anti_cheat:
+    integration: disabled
+    capture_violation_events: true
+    bypass: false
+  simulation:
+    synthetic_movement: false
+    synthetic_input: false
+    latency_ms: 0
+    jitter_ms: 0
+    packet_loss_percent: 0
+  telemetry:
+    directory: telemetry
+    include_player_names: false
+    include_chat: false
