@@ -32,7 +32,7 @@ final class EmberHudLayout {
         Properties properties = new Properties();
         try (var input = Files.newInputStream(path)) {
             properties.load(input);
-            for (String id : new String[]{"fps", "cps", "effects", "coords", "ping", "clock", "focus", "sprint", "armor", "session", "keystrokes", "bedwars", "inventory"}) {
+            for (String id : new String[]{"fps", "cps", "effects", "coords", "ping", "clock", "focus", "sprint", "armor", "session", "keystrokes", "bedwars", "inventory", "direction", "dimension", "memory"}) {
                 String x = properties.getProperty(id + ".x");
                 String y = properties.getProperty(id + ".y");
                 if (x == null || y == null) continue;
