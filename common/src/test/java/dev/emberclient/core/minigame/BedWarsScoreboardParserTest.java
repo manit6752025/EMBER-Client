@@ -38,6 +38,8 @@ class BedWarsScoreboardParserTest {
         assertTrue(snapshot.secondsRemaining().isEmpty());
         assertTrue(snapshot.resources().isEmpty());
         assertTrue(snapshot.bedAlive().isEmpty());
+        assertEquals(4, snapshot.diagnostics().size());
+        assertTrue(snapshot.diagnostics().get(0).contains("phase is unknown"));
     }
 
     @Test
@@ -45,5 +47,6 @@ class BedWarsScoreboardParserTest {
         var snapshot = parser.parse(java.util.Arrays.asList(null, " ", "§aWaiting for players"));
         assertEquals(BedWarsScoreboardParser.Phase.WAITING, snapshot.phase());
         assertEquals(List.of("Waiting for players"), snapshot.normalizedLines());
+        assertTrue(snapshot.diagnostics().contains("No valid match timer was detected."));
     }
 }
