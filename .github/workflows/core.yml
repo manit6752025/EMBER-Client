@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ember-main-ci-${{ github.ref }}
+  group: ember-main-ci-v2-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
