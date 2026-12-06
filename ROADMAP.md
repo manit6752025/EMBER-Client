@@ -309,7 +309,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F272 Legacy FPS/coordinate/direction HUD, F5/F6/F7 toggles and local control GUI (compile verified; launch test pending)
 - [x] F273 Java 8 / Gradle 2.14.1 legacy build verification
 - [ ] F274 Forge 1.8.9 clean-instance launch and interaction smoke test
-- [~] F275 Multi-version release pipeline for Forge 1.8.9 and Fabric 1.21.8–26.3
+- [~] F275 Multi-version release pipeline configured for Forge 1.8.9 and Fabric 1.21.8–26.3; full tagged release still needs execution
 - [ ] F276 Create and export a genuine Bedrock practice world
 - [ ] F277 Validate .mcworld import on supported Bedrock versions
 - [~] F278 Live hotbar inventory overview across modern adapters
@@ -328,7 +328,7 @@ These are the next product priorities. They are planned until implemented and ve
 - [ ] F296 Addon API with explicit permissions, compatibility metadata and untrusted-addon warnings
 - [~] F297 HUD/accessibility/information module expansion; 26.x armor durability HUD is registered, rendered and exposed in ClickGUI; broader parity and private-world practice coverage remain
 - [~] F298 Rebindable keybinds with conflict resolution and YAML/profile import-export on modern Fabric; Forge 1.8.9 keybind customization remains
-- [ ] F299 Per-version release ZIPs containing the matching client JAR, install notes and original resource pack
+- [~] F299 Per-version release ZIPs configured to bundle the matching JAR, install notes and original resource pack; full release execution and artifact inspection remain
 - [ ] F300 Bedrock companion export, import validation and `.mcworld` release gate using a genuine world
 
 ## Phase 12 — Navigation and orientation (F281–F290)
