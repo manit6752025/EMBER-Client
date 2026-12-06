@@ -1,5 +1,6 @@
 package dev.emberclient.fabric;
 
+import java.io.IOException;
 import java.nio.file.Path;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -60,7 +61,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember toggle <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember toggle <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
@@ -69,6 +70,7 @@ public final class EmberFabricClient implements ClientModInitializer {
                 if (args.length > 2 && "open".equalsIgnoreCase(args[2])) client.setScreen(new EmberClickScreen());
                 else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
             }
+            case "profile" -> handleProfileCommand(client, args);
             case "bind" -> {
                 if (args.length < 4) {
                     client.player.sendMessage(Text.literal("§cUsage: .ember bind <module> <key>"), false);
@@ -129,6 +131,33 @@ public final class EmberFabricClient implements ClientModInitializer {
                 client.player.sendMessage(Text.literal("§dEMBER §f" + feature.name + " §7" + (feature.toggled ? "enabled" : "disabled")), false);
             }
             default -> client.player.sendMessage(Text.literal("§cUnknown command. Try .ember help"), false);
+        }
+    }
+
+    private static void handleProfileCommand(MinecraftClient client, String[] args) {
+        if (args.length < 3) {
+            client.player.sendMessage(Text.literal("§cUsage: .ember profile <save|load|list> [name]"), false);
+            return;
+        }
+        EmberProfiles profiles = new EmberProfiles(client.runDirectory.toPath().resolve("config").resolve("ember").resolve("profiles"));
+        try {
+            switch (args[2].toLowerCase()) {
+                case "save" -> {
+                    if (args.length < 4) throw new IllegalArgumentException("Usage: .ember profile save <name>");
+                    profiles.save(args[3]);
+                    client.player.sendMessage(Text.literal("§dEMBER §7Saved profile §f" + args[3]), false);
+                }
+                case "load" -> {
+                    if (args.length < 4) throw new IllegalArgumentException("Usage: .ember profile load <name>");
+                    profiles.load(args[3]);
+                    EmberFeatures.save(configPath());
+                    client.player.sendMessage(Text.literal("§dEMBER §7Loaded profile §f" + args[3]), false);
+                }
+                case "list" -> client.player.sendMessage(Text.literal("§dEMBER §7Profiles: §f" + profiles.list()), false);
+                default -> throw new IllegalArgumentException("Usage: .ember profile <save|load|list> [name]");
+            }
+        } catch (IOException | IllegalArgumentException exception) {
+            client.player.sendMessage(Text.literal("§cEMBER: " + exception.getMessage()), false);
         }
     }
 
