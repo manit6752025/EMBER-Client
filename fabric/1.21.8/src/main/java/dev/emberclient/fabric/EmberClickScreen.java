@@ -15,7 +15,7 @@ public final class EmberClickScreen extends Screen {
     private static final int PANEL_HEIGHT = 390;
     private static final int ACCENT = 0xFF9B7BFF;
     private static final int MUTED = 0xFF91A0B8;
-    private static final List<String> CATEGORIES = List.of("ALL", "HUD", "INFO", "ACCESSIBILITY");
+    private static final List<String> CATEGORIES = List.of("ALL", "HUD", "INFO", "MINIGAME", "ACCESSIBILITY");
     private String selectedCategory = "ALL";
     private String searchQuery = "";
     private TextFieldWidget searchField;
@@ -59,14 +59,14 @@ public final class EmberClickScreen extends Screen {
             if (categoryMatch && searchMatch) visible.add(feature);
         }
 
-        int cardWidth = 178;
+        int cardWidth = 116;
         int cardHeight = 48;
-        int gapX = 12;
+        int gapX = 8;
         int gapY = 9;
         for (int i = 0; i < visible.size() && i < 8; i++) {
             EmberFeatures.Feature feature = visible.get(i);
-            int column = i % 2;
-            int row = i / 2;
+            int column = i % 3;
+            int row = i / 3;
             int x = contentLeft + column * (cardWidth + gapX);
             int y = top + 108 + row * (cardHeight + gapY);
             addDrawableChild(ButtonWidget.builder(featureLabel(feature), button -> {
