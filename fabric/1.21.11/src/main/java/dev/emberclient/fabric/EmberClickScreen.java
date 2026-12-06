@@ -69,11 +69,11 @@ public final class EmberClickScreen extends Screen {
             int row = i / 2;
             int x = contentLeft + column * (cardWidth + gapX);
             int y = top + 108 + row * (cardHeight + gapY);
-            addDrawableChild(ButtonWidget.builder(featureLabel(feature), button -> {
+            addDrawableChild(ButtonWidget.builder(Text.literal(""), button -> {
                 if (feature.mode == EmberFeatures.Mode.TOGGLE) {
                     EmberFeatures.toggle(feature.id);
                     EmberFeatures.save(MinecraftConfig.path());
-                    button.setMessage(featureLabel(feature));
+
                 }
             }).dimensions(x, y, cardWidth, cardHeight).build());
         }
@@ -98,7 +98,7 @@ public final class EmberClickScreen extends Screen {
 
     private static Text featureLabel(EmberFeatures.Feature feature) {
         String state = feature.mode == EmberFeatures.Mode.HOLD ? "HOLD" : (feature.toggled ? "ON" : "OFF");
-        return Text.literal(feature.name + "  [" + state + "]\\n" + feature.category + "  ·  " + EmberFeatures.keyName(feature));
+        return Text.literal(feature.name + "  [" + state + "]");
     }
 
     @Override
@@ -122,6 +122,32 @@ public final class EmberClickScreen extends Screen {
         context.drawTextWithShadow(textRenderer, "Select a card to toggle it. Configure keybinds with .ember bind.", left + 158, top + 98, MUTED);
         context.drawTextWithShadow(textRenderer, "Right Shift  ·  Open ClickGUI", left + 14, bottom - 54, MUTED);
         super.render(context, mouseX, mouseY, delta);
+
+        List<EmberFeatures.Feature> visible = new ArrayList<>();
+        String normalized = searchQuery.toLowerCase(Locale.ROOT);
+        for (EmberFeatures.Feature feature : EmberFeatures.all()) {
+            boolean categoryMatch = selectedCategory.equals("ALL") || feature.category.equals(selectedCategory);
+            boolean searchMatch = normalized.isBlank()
+                    || feature.id.toLowerCase(Locale.ROOT).contains(normalized)
+                    || feature.name.toLowerCase(Locale.ROOT).contains(normalized)
+                    || feature.description.toLowerCase(Locale.ROOT).contains(normalized);
+            if (categoryMatch && searchMatch) visible.add(feature);
+        }
+        int cardWidth = 210;
+        int cardHeight = 48;
+        int gapX = 12;
+        int gapY = 9;
+        int contentLeft = left + 158;
+        for (int i = 0; i < visible.size() && i < 12; i++) {
+            EmberFeatures.Feature feature = visible.get(i);
+            int x = contentLeft + (i % 2) * (cardWidth + gapX);
+            int y = top + 108 + (i / 2) * (cardHeight + gapY);
+            String state = feature.mode == EmberFeatures.Mode.HOLD ? "HOLD" : (feature.toggled ? "ON" : "OFF");
+            context.drawTextWithShadow(textRenderer, feature.name, x + 9, y + 6, 0xFFF4F2FF);
+            context.drawTextWithShadow(textRenderer, state + "  ·  " + feature.category + "  ·  " + EmberFeatures.keyName(feature),
+                    x + 9, y + 20, ACCENT);
+            context.drawTextWithShadow(textRenderer, feature.description, x + 9, y + 33, MUTED);
+        }
     }
 
     @Override
