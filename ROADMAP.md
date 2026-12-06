@@ -316,6 +316,21 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F279 Inventory HUD position persistence and editor integration
 - [ ] F280 Automated inventory HUD render/interaction regression tests
 
+
+## Phase 13 — Client platform expansion (F291–F300)
+These are the next product priorities. They are planned until implemented and verified; this phase explicitly excludes bypasses, stealth and concealed automation.
+
+- [ ] F291 Unified account/profile manager with safe local session handling and no credential logging
+- [ ] F292 In-game command registry with help, completion, argument validation and aliases
+- [ ] F293 ClickGUI window docking, pinning, resizing and persisted layout
+- [ ] F294 Versioned YAML client configuration with schema validation, atomic writes and properties migration
+- [ ] F295 User-controlled proxy profiles using supported Java networking APIs and clear connection status
+- [ ] F296 Addon API with explicit permissions, compatibility metadata and untrusted-addon warnings
+- [ ] F297 Module library expansion for HUD, accessibility, information and private-world practice
+- [ ] F298 Rebindable keybinds with conflict resolution and import/export
+- [ ] F299 Per-version release ZIPs containing the matching client JAR, install notes and original resource pack
+- [ ] F300 Bedrock companion export, import validation and `.mcworld` release gate using a genuine world
+
 ## Phase 12 — Navigation and orientation (F281–F290)
 - [~] F281 Cardinal direction HUD with live yaw across modern and Forge 1.8.9 adapters (implementation integrated; latest CI pending)
 - [ ] F282 Compass ring with configurable cardinal/intercardinal labels
