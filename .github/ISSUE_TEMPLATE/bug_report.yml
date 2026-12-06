@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible EMBER issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: game-version
+    attributes:
+      label: Minecraft version
+      placeholder: "1.21.8"
+    validations:
+      required: true
+  - type: input
+    id: ember-version
+    attributes:
+      label: EMBER version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (remove tokens and private information)
+      render: text
