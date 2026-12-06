@@ -207,6 +207,50 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
+      - name: Create one install ZIP for every Java target
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.version.outputs.value }}"
+          mkdir -p release-assets/distribution-staging
+          declare -A PACKS=(
+            ["1.21.8"]="1.21.8"
+            ["1.21.9"]="1.21.9-1.21.10"
+            ["1.21.10"]="1.21.9-1.21.10"
+            ["1.21.11"]="1.21.11"
+            ["26.1.2"]="26.1"
+            ["26.2"]="26.2"
+            ["26.3"]="26.3"
+          )
+          for mc in 1.21.8 1.21.9 1.21.10 1.21.11 26.1.2 26.2 26.3; do
+            stage="release-assets/distribution-staging/$mc"
+            mkdir -p "$stage/resource-pack"
+            cp "release-assets/ember-client-fabric-$mc-$VERSION.jar" "$stage/"
+            pack="${PACKS[$mc]}"
+            unzip -q "release-assets/EMBER-BedWars-16x-$pack.zip" -d "$stage/resource-pack"
+            cat > "$stage/INSTALL.txt" <<EOF
+EMBER Client $VERSION — Minecraft Java $mc
+
+1. Install Fabric Loader for Minecraft $mc and the required Fabric API.
+2. Copy the JAR in this folder into your Minecraft mods folder.
+3. The matching original EMBER BedWars resource pack is in resource-pack/.
+4. In Minecraft, open Options > Resource Packs and enable the EMBER pack.
+5. Do not use a JAR built for a different Minecraft version.
+EOF
+            (cd "$stage" && zip -qr "../../ember-client-fabric-$mc-$VERSION.zip" .)
+          done
+          # Forge 1.8.9 has its own Java 8 distribution and no modern BedWars pack.
+          stage="release-assets/distribution-staging/1.8.9"
+          mkdir -p "$stage"
+          cp "release-assets/ember-client-forge-1.8.9-$VERSION.jar" "$stage/"
+          cat > "$stage/INSTALL.txt" <<EOF
+EMBER Client $VERSION — Minecraft Java 1.8.9
+
+Install the matching Forge 1.8.9 client and copy the JAR into the mods folder.
+This legacy adapter is separate from the modern Fabric builds.
+EOF
+          (cd "$stage" && zip -qr "../../ember-client-forge-1.8.9-$VERSION.zip" .)
+          rm -rf release-assets/distribution-staging
       - name: Create SHA-256 manifest and verify asset coverage
         shell: bash
         run: |
@@ -215,6 +259,10 @@ jobs:
             test -s "release-assets/ember-client-fabric-${version}-${{ steps.version.outputs.value }}.jar"
           done
           test -s "release-assets/ember-client-forge-1.8.9-${{ steps.version.outputs.value }}.jar"
+          for version in 1.21.8 1.21.9 1.21.10 1.21.11 26.1.2 26.2 26.3; do
+            test -s "release-assets/ember-client-fabric-$version-${{ steps.version.outputs.value }}.zip"
+          done
+          test -s "release-assets/ember-client-forge-1.8.9-${{ steps.version.outputs.value }}.zip"
           compgen -G 'release-assets/EMBER-BedWars-16x-*.zip' >/dev/null
           (
             cd release-assets
