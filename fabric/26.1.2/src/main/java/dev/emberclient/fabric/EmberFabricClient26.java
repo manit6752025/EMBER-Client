@@ -34,6 +34,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
             while (toggleHud.consumeClick()) hudEnabled = !hudEnabled;
             while (openGui.consumeClick()) client.setScreen(new EmberClickScreen26());
             EmberFeatures26.tick();
+            EmberClickStats26.tick(client);
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
@@ -68,6 +69,20 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                                 + " " + (client.options.keyRight.isDown() ? "[D]" : " D ");
                         graphics.text(client.font, keys, 8, y, 0xFFB69BFF, true);
                         y += 13;
+                    }
+                    if (EmberFeatures26.enabled("cps")) {
+                        graphics.text(client.font, EmberClickStats26.label(), 8, y, 0xFFB8C4D8, true);
+                        y += 13;
+                    }
+                    if (EmberFeatures26.enabled("effects")) {
+                        for (var effect : client.player.getActiveEffects()) {
+                            String effectName = effect.getEffect().value().getDisplayName().getString();
+                            int seconds = Math.max(0, effect.getDuration() / 20);
+                            int amplifier = effect.getAmplifier() + 1;
+                            graphics.text(client.font, effectName + " " + amplifier + "  ·  " + seconds + "s",
+                                    8, y, 0xFFD5DDF0, true);
+                            y += 12;
+                        }
                     }
                     if (EmberFeatures26.enabled("focus")) {
                         graphics.text(client.font, "FOCUS  ·  HOLD R", 8, y, 0xFF8FE3B0, true);
