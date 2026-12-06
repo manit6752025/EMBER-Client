@@ -142,7 +142,7 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"memory", "Memory Monitor"', features)
                 self.assertIn('enabled("memory")', client)
                 self.assertIn('runtime.maxMemory()', client)
-                self.assertIn('"memory", "Memory Monitor", 0,', features)
+                self.assertIn('"memory", "Memory Monitor", "INFO", "Shows Java heap usage.", 0,', features)
                 self.assertIn('for (EmberFeatures26.Feature feature : EmberFeatures26.all())', screen)
 
     def test_legacy_adapter_registers_and_renders_direction(self):
