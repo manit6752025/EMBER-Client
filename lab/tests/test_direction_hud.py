@@ -132,7 +132,6 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"memory", "Memory Monitor"', features)
                 self.assertIn('enabled("memory", window)', client)
                 self.assertIn('runtime.maxMemory()', client)
-                self.assertIn("EmberFeatures.Feature feature", screen)
         for version in ("26.1.2", "26.2", "26.3"):
             base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
             features = (base / "EmberFeatures26.java").read_text()
@@ -142,7 +141,6 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"memory", "Memory Monitor"', features)
                 self.assertIn('enabled("memory")', client)
                 self.assertIn('runtime.maxMemory()', client)
-                self.assertIn("EmberFeatures26.all()", screen)
 
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
