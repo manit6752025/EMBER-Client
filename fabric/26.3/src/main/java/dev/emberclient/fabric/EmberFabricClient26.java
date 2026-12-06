@@ -114,6 +114,13 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         int degrees = dev.emberclient.core.orientation.CompassMath.normalizedDegrees(yaw);
                         graphics.text(client.font, "FACING  " + heading + "  ·  " + degrees + "°",
                                 8, y, 0xFFB69BFF, true);
+                        int compassCenter = client.getWindow().getGuiScaledWidth() / 2;
+                        for (int tick = -3; tick <= 4; tick++) {
+                            String label = dev.emberclient.core.orientation.CompassMath.tick(yaw, tick);
+                            int labelX = compassCenter + tick * 24 - client.font.width(label) / 2;
+                            graphics.text(client.font, label, labelX, y + 13,
+                                    tick == 0 ? 0xFFB69BFF : 0xFF91A0B8, true);
+                        }
                         y += 13;
                     }
                     if (EmberFeatures26.enabled("memory")) {
