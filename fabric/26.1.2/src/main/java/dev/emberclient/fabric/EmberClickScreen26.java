@@ -23,7 +23,7 @@ public final class EmberClickScreen26 extends Screen {
         return Component.literal(feature.name + "  [" + state + "]  ·  " + EmberFeatures26.keyName(feature));
     }
 
-    private void rebuildWidgets() { clearWidgets(); init(); }
+    private void rebuildCategoryWidgets() { clearWidgets(); init(); }
 
     private void addFeatureButton(EmberFeatures26.Feature feature, int x, int y) {
         addRenderableWidget(Button.builder(featureLabel(feature), button -> {
@@ -44,7 +44,7 @@ public final class EmberClickScreen26 extends Screen {
             String category = CATEGORIES[i];
             final String selected = category;
             addRenderableWidget(Button.builder(Component.literal((selectedCategory.equals(category) ? "◆ " : "") + category),
-                    button -> { selectedCategory = selected; rebuildWidgets(); })
+                    button -> { selectedCategory = selected; rebuildCategoryWidgets(); })
                     .bounds(left + 16 + i * 102, top + 78, 96, 22).build());
         }
         int index = 0;
