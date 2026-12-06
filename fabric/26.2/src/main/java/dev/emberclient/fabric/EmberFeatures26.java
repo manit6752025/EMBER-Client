@@ -87,7 +87,7 @@ final class EmberFeatures26 {
         }
         InputConstants.Key key = inputType.getOrCreate(keyCode);
         for (Feature other : FEATURES) {
-            if (other != feature && other.key.getKey().equals(key)) return false;
+            if (other != feature && keyName(other).equals(key.getDisplayName().getString())) return false;
         }
         feature.key.setKey(key);
         return true;
