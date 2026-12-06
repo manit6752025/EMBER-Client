@@ -68,8 +68,8 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | Input | Action |
 |---|---|
 | Right Shift | Open the EMBER ClickGUI |
-| F4 | Toggle active potion-effect tracker |
-| F5 | Toggle left/right clicks-per-second HUD |
+| P | Toggle active potion-effect tracker |
+| O | Toggle left/right clicks-per-second HUD |
 | F6 | Toggle FPS counter |
 | F7 | Toggle coordinates |
 | F8 | Toggle keystrokes HUD |
@@ -121,7 +121,7 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 - **1.21.9–1.21.11:** separate adapter source/build targets; input API migration applied after CI caught the 1.21.9 changes, recheck pending.
 - **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; all three CI builds pass, but launch smoke tests and full feature parity remain outstanding.
 
-The 26.x control adapter now includes native F4 effect tracking, F5 CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes and an R hold-mode focus module. Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
+The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes and an R hold-mode focus module. Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
 
