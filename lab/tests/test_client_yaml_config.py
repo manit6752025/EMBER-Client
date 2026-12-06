@@ -25,6 +25,19 @@ class ClientYamlConfigTests(unittest.TestCase):
                 self.assertIn("ATOMIC_MOVE", source)
                 self.assertIn("loadYaml(path)", source)
 
+
+    def test_all_26x_adapters_load_and_persist_yaml(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("static void load(java.nio.file.Path path)", features)
+                self.assertIn("ATOMIC_MOVE", features)
+                self.assertIn("saveIfChanged()", features)
+                self.assertIn('resolve("config/ember/client.yml")', client)
+                self.assertIn("EmberFeatures26.load(", client)
+
     def test_properties_are_imported_once_for_backwards_compatibility(self):
         source = (ROOT / "fabric/1.21.8/src/main/java/dev/emberclient/fabric/EmberFeatures.java").read_text()
         self.assertIn('resolveSibling("keybinds.properties")', source)
