@@ -39,6 +39,7 @@ final class EmberFeatures26 {
         register(category, inputType, "keystrokes", "Keystrokes", InputConstants.KEY_F10, Mode.TOGGLE, false);
         register(category, inputType, "cps", "Click Speed", InputConstants.KEY_O, Mode.TOGGLE, false);
         register(category, inputType, "effects", "Effect Tracker", InputConstants.KEY_P, Mode.TOGGLE, false);
+        register(category, inputType, "inventory", "Inventory Overview", InputConstants.KEY_F11, Mode.TOGGLE, false);
         register(category, inputType, "focus", "Focus Hold", InputConstants.KEY_R, Mode.HOLD, false);
     }
 
