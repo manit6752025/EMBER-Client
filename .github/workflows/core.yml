@@ -54,3 +54,23 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_8:build
+
+  fabric-1-21-9:
+    name: Fabric client build (Minecraft 1.21.9 / Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Java 21 and 25 (Loom runtime)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.1"
+      - name: Build remapped Fabric mod
+        run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_9:build
