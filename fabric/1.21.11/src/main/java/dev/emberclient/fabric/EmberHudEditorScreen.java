@@ -68,8 +68,8 @@ public final class EmberHudEditorScreen extends Screen {
             for (int i = items.size() - 1; i >= 0; i--) {
                 Element element = items.get(i);
                 EmberHudLayout.Position position = EmberHudLayout.get(element.id(), element.defaultX(), element.defaultY());
-                int x = position.x();
-                int y = position.y();
+                int x = Math.min(Math.max(0, position.x()), Math.max(0, width - element.width()));
+                int y = Math.min(Math.max(0, position.y()), Math.max(0, height - element.height() - 36));
                 if (mouseX >= x && mouseX <= x + element.width()
                         && mouseY >= y && mouseY <= y + element.height()) {
                     draggingId = element.id();
