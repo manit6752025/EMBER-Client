@@ -205,6 +205,20 @@ public final class EmberFabricClient implements ClientModInitializer {
                     "EMBER  |  " + client.getCurrentFps() + " FPS", position.x(), position.y(), 0xFFF2F5FA);
             y += 12;
         }
+        if (EmberFeatures.enabled("effects", window)) {
+            var layout = EmberHudLayout.get("effects", 8, y);
+            int effectY = layout.y();
+            for (var effect : client.player.getStatusEffects()) {
+                String name = effect.getEffectType().value().getName().getString();
+                int seconds = Math.max(0, effect.getDuration() / 20);
+                int amplifier = effect.getAmplifier() + 1;
+                context.drawTextWithShadow(client.textRenderer,
+                        name + " " + amplifier + "  ·  " + seconds + "s",
+                        layout.x(), effectY, 0xFFD5DDF0);
+                effectY += 11;
+            }
+            y = effectY;
+        }
         if (EmberFeatures.enabled("cps", window)) {
             var layout = EmberHudLayout.get("cps", 8, y);
             context.drawTextWithShadow(client.textRenderer, EmberClickStats.label(), layout.x(), layout.y(), 0xFFB8C4D8);
