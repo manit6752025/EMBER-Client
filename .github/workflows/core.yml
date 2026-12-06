@@ -132,3 +132,43 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build unobfuscated Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-26_2:build
+
+  fabric-1-21-10:
+    name: Fabric client build (Minecraft 1.21.10 / Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Java 21 and 25 (Loom runtime)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.1"
+      - name: Build remapped Fabric mod
+        run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_10:build
+
+  fabric-1-21-11:
+    name: Fabric client build (Minecraft 1.21.11 / Java 21)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Java 21 and 25 (Loom runtime)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.1"
+      - name: Build remapped Fabric mod
+        run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_11:build
