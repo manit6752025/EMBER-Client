@@ -1,2 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = "https://maven.fabricmc.net/" }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "EMBER-Client"
-include(":common")
+include(":common", ":fabric-1_21_8")
+project(":fabric-1_21_8").projectDir = file("fabric/1.21.8")
