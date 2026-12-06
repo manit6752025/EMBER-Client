@@ -121,7 +121,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                             graphics.text(client.font, label, labelX, y + 13,
                                     tick == 0 ? 0xFFB69BFF : 0xFF91A0B8, true);
                         }
-                        y += 13;
+                        y += 25;
                     }
                     if (EmberFeatures26.enabled("memory")) {
                         Runtime runtime = Runtime.getRuntime();
