@@ -216,5 +216,19 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('new Element("'+element+'"', editor)
 
 
+    def test_information_hud_editor_parity_and_position_allowlist_on_121x(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            layout = (base / "EmberHudLayout.java").read_text()
+            editor = (base / "EmberHudEditorScreen.java").read_text()
+            for element in ("direction", "dimension", "memory"):
+                with self.subTest(version=version, element=element):
+                    self.assertIn('"'+element+'"', layout)
+                    self.assertIn('new Element("'+element+'"', editor)
+            self.assertIn("width - 204", editor)
+            self.assertIn("width - 228", editor)
+            self.assertIn("width - 184", editor)
+
+
 if __name__ == "__main__":
     unittest.main()
