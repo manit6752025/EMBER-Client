@@ -79,12 +79,16 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember gui | .ember list | .ember toggle <id> | .ember on <id> | .ember off <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember toggle <id> | .ember on <id> | .ember off <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
             case "gui" -> client.setScreen(new EmberClickScreen());
-            case "list" -> {
+            case "clickgui" -> {
+                if (args.length > 2 && "open".equalsIgnoreCase(args[2])) client.setScreen(new EmberClickScreen());
+                else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
+            }
+            case "features", "list", "modules" -> {
                 StringBuilder names = new StringBuilder("§dEMBER §7modules: ");
                 for (EmberFeatures.Feature feature : EmberFeatures.all()) {
                     if (names.length() > 24) names.append("§7, ");
