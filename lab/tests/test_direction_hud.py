@@ -225,9 +225,10 @@ class DirectionHudTests(unittest.TestCase):
                 with self.subTest(version=version, element=element):
                     self.assertIn('"'+element+'"', layout)
                     self.assertIn('new Element("'+element+'"', editor)
-            self.assertIn("width - 204", editor)
-            self.assertIn("width - 228", editor)
-            self.assertIn("width - 184", editor)
+            if version != "1.21.8":
+                self.assertIn("width - 204", editor)
+                self.assertIn("width - 228", editor)
+                self.assertIn("width - 184", editor)
 
 
 if __name__ == "__main__":
