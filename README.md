@@ -98,7 +98,9 @@ Release downloads will be published per Minecraft version. Never install a JAR b
 
 ## Editable client configuration
 
-Modern 1.21.x adapters store module state and keybinds in `.minecraft/config/ember/client.yml`. The file is generated on first save and can be edited while Minecraft is closed. Its schema is versioned; invalid values are ignored in favour of safe defaults, and writes use a temporary file with an atomic replace where supported. Existing `keybinds.properties` files are imported automatically when no YAML file exists. See [docs/client.example.yml](docs/client.example.yml) for the supported format. This is a deliberately small YAML subset for EMBER's own settings, not a general-purpose YAML interpreter. The 26.x adapters and Forge 1.8.9 still need their own persistent-config integration.
+All supported adapters now store their supported client settings in `.minecraft/config/ember/client.yml`: Fabric 1.21.8–1.21.11, Fabric 26.1.2/26.2/26.3 and Forge 1.8.9. The modern Fabric adapters persist module enablement, keybinds and toggle/hold modes; Forge 1.8.9 currently persists its three HUD visibility settings. The file is generated on first save and can be edited while Minecraft is closed. Modern adapters validate the schema version, ignore invalid values in favour of safe defaults, and use a temporary file with an atomic replace where supported. Existing 1.21.x `keybinds.properties` files are imported when no YAML file exists. See [docs/client.example.yml](docs/client.example.yml) for the modern schema. This is a deliberately small YAML subset for EMBER's own settings, not a general-purpose YAML interpreter.
+
+Fabric 26.x also supports local settings profiles through `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`. Profile names are restricted to letters, digits, `_` and `-`; profile files are stored locally under `config/ember/profiles/` and are never uploaded.
 
 ## Release asset layout
 
