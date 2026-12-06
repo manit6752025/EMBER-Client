@@ -108,7 +108,10 @@ jobs:
         with:
           gradle-version: "2.14.1"
       - name: Build Forge 1.8.9 client
-        run: gradle --no-daemon -p legacy/1.8.9 -Pmod_version="${GITHUB_REF_NAME#v}" build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then VERSION="${{ inputs.version }}"; fi
+          gradle --no-daemon -p legacy/1.8.9 -Pmod_version="$VERSION" build
       - name: Verify and collect Forge mod
         shell: bash
         run: |
