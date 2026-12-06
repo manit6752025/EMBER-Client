@@ -58,6 +58,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_8:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-1.21.8
+          path: |
+            fabric/1.21.8/build/libs/*.jar
+            !fabric/1.21.8/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-1-21-9:
     name: Fabric client build (Minecraft 1.21.9 / Java 21)
@@ -78,6 +86,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_9:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-1.21.9
+          path: |
+            fabric/1.21.9/build/libs/*.jar
+            !fabric/1.21.9/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-26-3:
     name: Fabric client build (Minecraft 26.3 / Java 25)
@@ -96,6 +112,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build unobfuscated Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-26_3:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-26.3
+          path: |
+            fabric/26.3/build/libs/*.jar
+            !fabric/26.3/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-26-1-2:
     name: Fabric client build (Minecraft 26.1.2 / Java 25)
@@ -114,6 +138,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build unobfuscated Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-26_1_2:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-26.1.2
+          path: |
+            fabric/26.1.2/build/libs/*.jar
+            !fabric/26.1.2/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-26-2:
     name: Fabric client build (Minecraft 26.2 / Java 25)
@@ -132,6 +164,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build unobfuscated Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-26_2:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-26.2
+          path: |
+            fabric/26.2/build/libs/*.jar
+            !fabric/26.2/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-1-21-10:
     name: Fabric client build (Minecraft 1.21.10 / Java 21)
@@ -152,6 +192,14 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_10:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-1.21.10
+          path: |
+            fabric/1.21.10/build/libs/*.jar
+            !fabric/1.21.10/build/libs/*-sources.jar
+          if-no-files-found: error
 
   fabric-1-21-11:
     name: Fabric client build (Minecraft 1.21.11 / Java 21)
@@ -172,3 +220,11 @@ jobs:
           gradle-version: "9.9.1"
       - name: Build remapped Fabric mod
         run: gradle --no-daemon -Pinclude_fabric=true :fabric-1_21_11:build
+      - name: Upload verified adapter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-1.21.11
+          path: |
+            fabric/1.21.11/build/libs/*.jar
+            !fabric/1.21.11/build/libs/*-sources.jar
+          if-no-files-found: error
