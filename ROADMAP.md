@@ -78,7 +78,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F059 Sprint/sneak indicators
 - [~] F060 Armor and durability HUD
 - [ ] F061 Held item and cooldown HUD
-- [ ] F062 Potion/status effect tracker
+- [x] F062 Potion/status effect tracker
 - [ ] F063 Inventory overview
 - [ ] F064 Equipment comparison
 - [ ] F065 Chat timestamps and filters
