@@ -129,7 +129,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F108 Arcade/minigame HUD presets
 - [ ] F109 Generic scoreboard templates
 - [x] F110 Parser fixture suite
-- [ ] F111 Unknown-state handling and parser diagnostics
+- [~] F111 Unknown-state handling and parser diagnostics added to the shared visible-scoreboard parser; CI verification pending
 - [ ] F112 Practice drills and goals
 - [ ] F113 Local aim trainer
 - [ ] F114 Local movement course timer
