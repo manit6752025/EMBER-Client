@@ -26,7 +26,9 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: |
+            21
+            25
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -34,7 +36,7 @@ jobs:
       - name: Build
         run: |
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then VERSION="${GITHUB_REF_NAME#v}"; else VERSION="0.1.0-SNAPSHOT"; fi
-          gradle --no-daemon -Pmod_version="$VERSION" build
+          gradle --no-daemon -Pinclude_fabric=true -Pmod_version="$VERSION" build
       - name: Collect Fabric mod JARs
         shell: bash
         run: |
