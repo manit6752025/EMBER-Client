@@ -25,16 +25,19 @@ public final class EmberLegacyCommand extends CommandBase {
         }
         if ("fps".equalsIgnoreCase(args[0])) {
             EmberLegacy189.fpsEnabled = !EmberLegacy189.fpsEnabled;
+            EmberLegacy189.persistSettings();
             notifyOperators(sender, this, "EMBER FPS HUD: %s", EmberLegacy189.fpsEnabled ? "ON" : "OFF");
             return;
         }
         if ("coords".equalsIgnoreCase(args[0])) {
             EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
+            EmberLegacy189.persistSettings();
             notifyOperators(sender, this, "EMBER coordinate HUD: %s", EmberLegacy189.coordinatesEnabled ? "ON" : "OFF");
             return;
         }
         if ("direction".equalsIgnoreCase(args[0])) {
             EmberLegacy189.directionEnabled = !EmberLegacy189.directionEnabled;
+            EmberLegacy189.persistSettings();
             notifyOperators(sender, this, "EMBER direction HUD: %s", EmberLegacy189.directionEnabled ? "ON" : "OFF");
             return;
         }
