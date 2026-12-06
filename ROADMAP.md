@@ -73,7 +73,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F054 Biome/dimension display
 - [x] F055 Clock and session timer
 - [ ] F056 Frame-time and memory monitor
-- [ ] F057 Local CPS counter
+- [x] F057 Local CPS counter
 - [x] F058 Keystrokes HUD
 - [ ] F059 Sprint/sneak indicators
 - [~] F060 Armor and durability HUD
