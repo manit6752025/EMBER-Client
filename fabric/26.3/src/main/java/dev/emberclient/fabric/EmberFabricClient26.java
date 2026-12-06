@@ -109,8 +109,12 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                     }
                     if (EmberFeatures26.enabled("armor")) {
                         StringBuilder armor = new StringBuilder("ARMOR  ");
-                        for (int armorSlot = 0; armorSlot < client.player.getInventory().armor.size(); armorSlot++) {
-                            var stack = client.player.getInventory().armor.get(armorSlot);
+                        for (var equipmentSlot : new net.minecraft.world.entity.EquipmentSlot[]{
+                                net.minecraft.world.entity.EquipmentSlot.HEAD,
+                                net.minecraft.world.entity.EquipmentSlot.CHEST,
+                                net.minecraft.world.entity.EquipmentSlot.LEGS,
+                                net.minecraft.world.entity.EquipmentSlot.FEET}) {
+                            var stack = client.player.getItemBySlot(equipmentSlot);
                             if (!stack.isEmpty()) {
                                 if (armor.length() > 8) armor.append("  ");
                                 String durability = stack.getMaxDamage() > 0
