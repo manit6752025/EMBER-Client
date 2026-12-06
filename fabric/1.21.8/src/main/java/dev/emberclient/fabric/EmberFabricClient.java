@@ -240,6 +240,11 @@ public final class EmberFabricClient implements ClientModInitializer {
         if (EmberFeatures.enabled("bedwars", window)) {
             renderBedWars(context, client);
         }
+        if (EmberFeatures.enabled("session", window)) {
+            long elapsed = EmberSessionTracker.elapsedSeconds();
+            String duration = String.format(java.util.Locale.ROOT, "%02d:%02d:%02d", elapsed / 3600, (elapsed / 60) % 60, elapsed % 60);
+            context.drawTextWithShadow(client.textRenderer, "SESSION " + duration + "  ·  DEATHS " + EmberSessionTracker.snapshot().deaths(), 8, y, 0xFFB8C4D8);
+        }
     }
 
     private static void renderBedWars(DrawContext context, MinecraftClient client) {
