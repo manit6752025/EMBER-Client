@@ -109,12 +109,14 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                     }
                     if (EmberFeatures26.enabled("armor")) {
                         StringBuilder armor = new StringBuilder("ARMOR  ");
-                        for (var stack : client.player.getArmorSlots()) {
+                        for (int armorSlot = 0; armorSlot < client.player.getInventory().armor.size(); armorSlot++) {
+                            var stack = client.player.getInventory().armor.get(armorSlot);
                             if (!stack.isEmpty()) {
                                 if (armor.length() > 8) armor.append("  ");
-                                armor.append(stack.getMaxDamage() > 0
-                                        ? Math.max(0, stack.getMaxDamage() - stack.getDamageValue()) + "/" + stack.getMaxDamage()
-                                        : stack.getHoverName().getString());
+                                String durability = stack.getMaxDamage() > 0
+                                        ? Integer.toString(Math.max(0, stack.getMaxDamage() - stack.getDamageValue())) + "/" + stack.getMaxDamage()
+                                        : stack.getHoverName().getString();
+                                armor.append(durability);
                             }
                         }
                         graphics.text(client.font, armor.toString(), 8, y, 0xFFB8C4D8, true);
