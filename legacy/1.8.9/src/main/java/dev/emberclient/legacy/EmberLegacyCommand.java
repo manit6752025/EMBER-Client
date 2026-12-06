@@ -1,0 +1,43 @@
+package dev.emberclient.legacy;
+
+import net.minecraft.command.CommandBase;
+import net.minecraft.command.CommandException;
+import net.minecraft.command.ICommandSender;
+import net.minecraft.command.WrongUsageException;
+import net.minecraft.client.Minecraft;
+
+public final class EmberLegacyCommand extends CommandBase {
+    @Override
+    public String getCommandName() {
+        return "ember";
+    }
+
+    @Override
+    public String getCommandUsage(ICommandSender sender) {
+        return "/ember <gui|fps|coords>";
+    }
+
+    @Override
+    public void processCommand(ICommandSender sender, String[] args) throws CommandException {
+        if (args.length == 0 || "gui".equalsIgnoreCase(args[0])) {
+            Minecraft.getMinecraft().displayGuiScreen(new EmberLegacyGui());
+            return;
+        }
+        if ("fps".equalsIgnoreCase(args[0])) {
+            EmberLegacy189.fpsEnabled = !EmberLegacy189.fpsEnabled;
+            notifyOperators(sender, this, "EMBER FPS HUD: %s", EmberLegacy189.fpsEnabled ? "ON" : "OFF");
+            return;
+        }
+        if ("coords".equalsIgnoreCase(args[0])) {
+            EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
+            notifyOperators(sender, this, "EMBER coordinate HUD: %s", EmberLegacy189.coordinatesEnabled ? "ON" : "OFF");
+            return;
+        }
+        throw new WrongUsageException(getCommandUsage(sender));
+    }
+
+    @Override
+    public int getRequiredPermissionLevel() {
+        return 0;
+    }
+}
