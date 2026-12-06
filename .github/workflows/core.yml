@@ -248,6 +248,10 @@ jobs:
         run: bash -n lab/scripts/check-isolation.sh
       - name: Validate telemetry script syntax
         run: python3 -m py_compile lab/scripts/summarize-telemetry.py
+      - name: Validate lab JSON assets
+        run: |
+          python3 -m json.tool lab/scenarios/scenarios.json > /dev/null
+          python3 -m json.tool lab/telemetry/movement-sample.schema.json > /dev/null
       - name: Validate loopback-only Paper configuration
         run: |
           cp lab/.env.example lab/.env
