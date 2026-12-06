@@ -316,6 +316,18 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F279 Inventory HUD position persistence and editor integration
 - [ ] F280 Automated inventory HUD render/interaction regression tests
 
+## Phase 12 — Navigation and orientation (F281–F290)
+- [~] F281 Cardinal direction HUD with live yaw (implementation integrated across modern adapters; CI pending)
+- [ ] F282 Compass ring with configurable cardinal/intercardinal labels
+- [ ] F283 Direction HUD colour and precision settings
+- [ ] F284 World-relative versus camera-relative orientation option
+- [ ] F285 Direction layout persistence and scaling
+- [ ] F286 Direction indicator accessibility palette
+- [ ] F287 Compass regression tests for all eight headings
+- [ ] F288 Coordinate and direction combined layout preset
+- [ ] F289 BedWars map callout compass markers (manual user-defined markers only)
+- [ ] F290 Orientation HUD performance and visibility tests
+
 ## Delivery gates
 1. Foundation: tests pass and a real Fabric client launches.
 2. GUI: ClickGUI, settings, profiles and HUD editor work in-game and persist.
@@ -325,4 +337,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository has a Java shared core, lifecycle-safe event bus, module registry, validated settings, session statistics, searchable dark ClickGUI, local .ember commands, toggle/hold keybinds, atomic profiles, draggable HUD layouts, visible-scoreboard BedWars parsing and HUDs for FPS, coordinates, keystrokes, ping, clock, sprint, armour, effects, CPS, session stats and a live hotbar inventory overview. CI passed on Java 21–25, all seven modern Fabric adapters (1.21.8–1.21.11, 26.1.2, 26.2 and 26.3), the new Forge 1.8.9 adapter on Java 8, resource-pack generation and private-lab isolation/YAML tests. The separate full-release workflow is being prepared; the historical v0.0.1 GitHub prerelease already exists. A real Minecraft launch/interaction smoke test is still required, and no genuine Bedrock world or .mcworld has been supplied yet.
+The repository has a Java shared core, lifecycle-safe event bus, module registry, validated settings, session statistics, searchable dark ClickGUI, local .ember commands, toggle/hold keybinds, atomic profiles, draggable HUD layouts, visible-scoreboard BedWars parsing and HUDs for FPS, coordinates, keystrokes, ping, clock, sprint, armour, effects, CPS, session stats and a live hotbar inventory overview, and a cardinal direction/yaw HUD (F5 on 1.21.x, F12 on 26.x). CI passed on Java 21–25, all seven modern Fabric adapters (1.21.8–1.21.11, 26.1.2, 26.2 and 26.3), the new Forge 1.8.9 adapter on Java 8, resource-pack generation and private-lab isolation/YAML tests. The separate full-release workflow is being prepared; the historical v0.0.1 GitHub prerelease already exists. A real Minecraft launch/interaction smoke test is still required, and no genuine Bedrock world or .mcworld has been supplied yet.
