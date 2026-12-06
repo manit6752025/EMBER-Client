@@ -2,14 +2,18 @@
 
 EMBER's shared Java core is deliberately independent of Minecraft classes. Each Fabric adapter owns all game-version-specific integration.
 
-| Target | Status | Java toolchain | Release policy |
+| Target | Status | Java toolchain | Fabric baseline |
 |---|---|---:|---|
-| Java 1.21.8 | Initial baseline | 21 | Build and launch-test before release |
-| Java 1.21.9–1.21.x | Planned adapters | Verify per target | Separate artifact per target |
-| Java 26.1 | Planned adapter | 25-series toolchain expected; verify exact Fabric setup | Separate artifact |
-| Java 26.2 | Planned adapter | Verify per target | Separate artifact |
-| Java 26.3 | Requested target; unverified | Verify per target | Do not claim support until CI and launch test pass |
+| Java 1.21.8 | Adapter scaffold committed; build/launch verification pending | 21 | Loader 0.16.14, Fabric API 0.136.1+1.21.8, Yarn 1.21.8+build.1, Loom 1.19-SNAPSHOT |
+| Java 1.21.9–1.21.x | Planned adapters | Verify per target | Resolve exact versions per target |
+| Java 26.1 | Planned adapter | Verify official toolchain | Uses non-obfuscated Loom plugin family |
+| Java 26.2 | Planned adapter | Verify official toolchain | Uses non-obfuscated Loom plugin family |
+| Java 26.3 | Requested target; unverified | Verify official toolchain | Uses non-obfuscated Loom plugin family |
+
+The 1.21.8 toolchain follows Fabric's versioned setup guidance: JDK 21 is required, and the 1.21.6–1.21.8 release notes specify the 1.21.8-era loader baseline. The repository uses the current Loom remap plugin family for obfuscated game versions and pins the selected API/mappings coordinates in the adapter build.
 
 Do not infer compatibility from a shared major/minor label. For every target, record the exact Minecraft version, Fabric Loader, Fabric API, mappings, Loom version and required JDK.
 
-The common module is compiled independently. Fabric adapters may be added as separate Gradle subprojects after their toolchain coordinates are checked against the official Fabric documentation and metadata.
+Minecraft 26.1 and newer use the non-obfuscated game distribution and the `net.fabricmc.fabric-loom` plugin ID. Minecraft 1.21.11 and older use `net.fabricmc.fabric-loom-remap`. Keep these as separate adapters because mappings and build conventions differ.
+
+The 1.21.8 adapter currently contains the Fabric entrypoint, a basic in-game ClickGUI, an FPS/coordinates HUD and a right-Shift hotkey. These are initial implementation details, not a verified release: the Gradle build and an actual client launch must pass before 1.21.8 is advertised as supported.
