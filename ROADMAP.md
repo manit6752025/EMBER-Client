@@ -86,7 +86,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F067 Screenshot manager
 - [ ] F068 Waypoint manager
 - [ ] F069 Minimap/atlas with privacy controls
-- [ ] F070 Compass/direction HUD
+- [~] F070 Direction HUD with shared eight-way heading math and a live, centered eight-tick compass strip across all seven modern Fabric adapters; movable HUD position and legacy parity remain
 - [ ] F071 Crosshair editor
 - [ ] F072 Scoreboard styling
 - [ ] F073 Tab-list readability
