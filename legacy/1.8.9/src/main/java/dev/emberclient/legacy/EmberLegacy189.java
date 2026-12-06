@@ -95,10 +95,10 @@ public final class EmberLegacy189 {
         try {
             Files.createDirectories(configPath.getParent());
             temporary = Files.createTempFile(configPath.getParent(), "ember-legacy-", ".tmp");
-            String yaml = "# EMBER Forge 1.8.9 settings\\nversion: 1\\nfeatures:\\n"
-                    + "  fps:\\n    enabled: " + fpsEnabled + "\\n"
-                    + "  coords:\\n    enabled: " + coordinatesEnabled + "\\n"
-                    + "  direction:\\n    enabled: " + directionEnabled + "\\n";
+            String yaml = "# EMBER Forge 1.8.9 settings\nversion: 1\nfeatures:\n"
+                    + "  fps:\n    enabled: " + fpsEnabled + "\n"
+                    + "  coords:\n    enabled: " + coordinatesEnabled + "\n"
+                    + "  direction:\n    enabled: " + directionEnabled + "\n";
             Files.write(temporary, yaml.getBytes(StandardCharsets.UTF_8));
             try {
                 Files.move(temporary, configPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
