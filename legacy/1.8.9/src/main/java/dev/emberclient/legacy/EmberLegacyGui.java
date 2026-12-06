@@ -16,7 +16,9 @@ public final class EmberLegacyGui extends GuiScreen {
                 "Coordinates: " + (EmberLegacy189.coordinatesEnabled ? "ON" : "OFF")));
         buttonList.add(new GuiButton(2, center - 100, height / 2 + 30, 200, 20,
                 "Direction: " + (EmberLegacy189.directionEnabled ? "ON" : "OFF")));
-        buttonList.add(new GuiButton(3, center - 100, height / 2 + 60, 200, 20, "Done"));
+        buttonList.add(new GuiButton(3, center - 100, height / 2 + 60, 200, 20,
+                "World Info: " + (EmberLegacy189.worldInfoEnabled ? "ON" : "OFF")));
+        buttonList.add(new GuiButton(4, center - 100, height / 2 + 90, 200, 20, "Done"));
     }
 
     @Override
@@ -24,8 +26,9 @@ public final class EmberLegacyGui extends GuiScreen {
         if (button.id == 0) EmberLegacy189.fpsEnabled = !EmberLegacy189.fpsEnabled;
         if (button.id == 1) EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
         if (button.id == 2) EmberLegacy189.directionEnabled = !EmberLegacy189.directionEnabled;
+        if (button.id == 3) EmberLegacy189.worldInfoEnabled = !EmberLegacy189.worldInfoEnabled;
         EmberLegacy189.persistSettings();
-        if (button.id == 3) {
+        if (button.id == 4) {
             mc.displayGuiScreen(null);
             return;
         }
