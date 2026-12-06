@@ -267,6 +267,9 @@ public final class EmberFabricClient implements ClientModInitializer {
                 }
             }
         }
+        if (EmberFeatures.enabled("inventory", window)) {
+            renderInventory(context, client);
+        }
         if (EmberFeatures.enabled("keystrokes", window)) {
             renderKeystrokes(context, client, window);
         }
@@ -278,6 +281,32 @@ public final class EmberFabricClient implements ClientModInitializer {
             String duration = String.format(java.util.Locale.ROOT, "%02d:%02d:%02d", elapsed / 3600, (elapsed / 60) % 60, elapsed % 60);
             var layout = EmberHudLayout.get("session", 8, y);
             context.drawTextWithShadow(client.textRenderer, "SESSION " + duration + "  ·  DEATHS " + EmberSessionTracker.snapshot().deaths(), layout.x(), layout.y(), 0xFFB8C4D8);
+        }
+    }
+
+    private static void renderInventory(DrawContext context, MinecraftClient client) {
+        var inventory = client.player.getInventory();
+        int slotSize = 22;
+        int gap = 3;
+        int totalWidth = 9 * slotSize + 8 * gap;
+        int defaultX = Math.max(4, (client.getWindow().getScaledWidth() - totalWidth) / 2);
+        int defaultY = Math.max(4, client.getWindow().getScaledHeight() - 86);
+        var layout = EmberHudLayout.get("inventory", defaultX, defaultY);
+        int x = layout.x();
+        int y = layout.y();
+        context.fill(x - 5, y - 5, x + totalWidth + 5, y + 39, 0xAA101725);
+        context.fill(x - 5, y - 5, x + totalWidth + 5, y - 3, 0xFF9B7BFF);
+        context.drawTextWithShadow(client.textRenderer, "HOTBAR  /  INVENTORY", x, y - 17, 0xFFF0EAFE);
+        for (int slot = 0; slot < 9; slot++) {
+            int slotX = x + slot * (slotSize + gap);
+            var stack = inventory.getStack(slot);
+            context.fill(slotX, y, slotX + slotSize, y + slotSize, 0xCC1A2639);
+            if (!stack.isEmpty()) {
+                context.drawItem(stack, slotX + 3, y + 3);
+                context.drawItemInSlot(client.textRenderer, stack, slotX + 3, y + 3);
+            }
+            context.drawCenteredTextWithShadow(client.textRenderer, Integer.toString(slot + 1),
+                    slotX + slotSize / 2, y + 25, 0xFF91A0B8);
         }
     }
 
