@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "isolated-whitelisted-paper-lab-only",
+  "scenarios": [
+    {
+      "id": "ground-walk",
+      "category": "movement",
+      "steps": ["Walk in a straight line on flat ground", "Repeat in the opposite direction"],
+      "expected": "Stable ground movement without false-positive alerts"
+    },
+    {
+      "id": "ground-sprint",
+      "category": "movement",
+      "steps": ["Sprint on flat ground", "Repeat with ordinary turns"],
+      "expected": "Normal sprint movement is accepted"
+    },
+    {
+      "id": "jump-and-land",
+      "category": "movement",
+      "steps": ["Perform a standing jump", "Repeat while moving", "Allow a complete landing"],
+      "expected": "Jump and landing transitions are classified consistently"
+    },
+    {
+      "id": "sprint-jump",
+      "category": "movement",
+      "steps": ["Sprint and jump across a clear test lane", "Repeat with a shorter run-up"],
+      "expected": "Legitimate sprint-jump movement is not incorrectly cancelled"
+    },
+    {
+      "id": "sneak-edge",
+      "category": "movement",
+      "steps": ["Sneak toward a platform edge", "Stop before leaving the platform", "Repeat while turning"],
+      "expected": "Sneaking and edge movement are handled without spurious alerts"
+    },
+    {
+      "id": "ladder-climb",
+      "category": "movement",
+      "steps": ["Climb a ladder", "Pause midway", "Descend normally"],
+      "expected": "Ladder movement is recognized as a distinct movement context"
+    },
+    {
+      "id": "water-swim",
+      "category": "movement",
+      "steps": ["Enter water", "Swim horizontally", "Surface and exit"],
+      "expected": "Swimming and water exit transitions are not treated as ordinary ground movement"
+    },
+    {
+      "id": "vehicle-travel",
+      "category": "movement",
+      "steps": ["Enter a boat or minecart", "Travel along a prepared track or water lane", "Exit normally"],
+      "expected": "Vehicle movement is separated from player-controlled walking"
+    },
+    {
+      "id": "ordinary-block-use",
+      "category": "input",
+      "steps": ["Place a block in the test arena", "Break a designated test block", "Repeat while moving normally"],
+      "expected": "Ordinary interaction timing and movement are recorded accurately"
+    },
+    {
+      "id": "latency-baseline",
+      "category": "network",
+      "steps": ["Record a baseline run", "Repeat with a documented, modest network delay", "Compare alert and cancellation counts"],
+      "expected": "Network variance is documented and false positives are distinguishable from reproducible behavior"
+    }
+  ]
+}
