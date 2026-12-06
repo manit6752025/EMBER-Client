@@ -69,7 +69,8 @@ class DirectionHudTests(unittest.TestCase):
             with self.subTest(version=version):
                 self.assertIn('"armor", "Armor Status"', features)
                 self.assertIn('EmberFeatures26.enabled("armor")', client)
-                self.assertIn('getArmorSlots()', client)
+                self.assertIn('getItemBySlot(equipmentSlot)', client)
+                self.assertIn('EquipmentSlot.HEAD', client)
                 self.assertIn('addFeatureButton("armor"', screen)
 
     def test_legacy_adapter_registers_and_renders_direction(self):
