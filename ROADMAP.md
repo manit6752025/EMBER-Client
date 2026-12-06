@@ -48,7 +48,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F031 Module cards, descriptions and tags
 - [ ] F032 Live setting controls
 - [ ] F033 Setting reset and defaults
-- [~] F034 Keybind editor
+- [x] F034 Keybind editor
 - [x] F035 Keybind conflict detection
 - [ ] F036 Draggable HUD editor
 - [ ] F037 HUD resize, anchors and scaling
@@ -71,7 +71,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F052 Ping display and history
 - [x] F053 Coordinates and facing
 - [ ] F054 Biome/dimension display
-- [~] F055 Clock and session timer
+- [x] F055 Clock and session timer
 - [ ] F056 Frame-time and memory monitor
 - [ ] F057 Local CPS counter
 - [x] F058 Keystrokes HUD
@@ -313,4 +313,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor HUDs, and a visible-sidebar BedWars parser plus HUD and status command. CI covers Java 21–25 and the Fabric 1.21.8 adapter. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
+The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and the Fabric 1.21.8 adapter. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
