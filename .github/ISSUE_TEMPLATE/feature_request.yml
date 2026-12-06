@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose an EMBER feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Minecraft versions affected
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: Ordinary client UX, accessibility, practice, or authorised private testing
+          required: true
