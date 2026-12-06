@@ -63,7 +63,7 @@ public final class EmberLegacy189 {
             int version = 0;
             String feature = null;
             for (String line : Files.readAllLines(configPath, StandardCharsets.UTF_8)) {
-                if (line.isBlank() || line.trim().startsWith("#")) continue;
+                if (line.trim().isEmpty() || line.trim().startsWith("#")) continue;
                 if (line.startsWith("version:")) version = Integer.parseInt(line.substring(8).trim());
                 else if (line.startsWith("  ") && !line.startsWith("    ") && line.trim().endsWith(":")) {
                     feature = line.trim().substring(0, line.trim().length() - 1);
