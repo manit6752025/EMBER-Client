@@ -81,15 +81,21 @@ jobs:
             exit 1
           fi
       - name: Publish through mc-publish
-        uses: Kir-Antipov/mc-publish@v3
+        uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           files: release-artifacts/*.jar
           name: EMBER Client ${{ github.ref_name }}
           version: ${{ github.ref_name }}
           version-type: beta
           changelog: "See the GitHub release notes for this build."
           loaders: fabric
+          environment: client
+          game-versions: |
+            1.21.8
+          java: |
+            21
