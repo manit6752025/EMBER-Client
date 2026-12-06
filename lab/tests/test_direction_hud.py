@@ -196,14 +196,14 @@ class DirectionHudTests(unittest.TestCase):
             with self.subTest(version=version):
                 self.assertIn("CompassMath.tick(yaw, tick)", source)
                 self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
-                self.assertIn("getScaledWidth() / 2", source)
+                self.assertIn("directionPosition.x() + 98", source)
                 self.assertIn("y += 25;", source)
         for version in ("26.1.2", "26.2", "26.3"):
             source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient26.java").read_text()
             with self.subTest(version=version):
                 self.assertIn("CompassMath.tick(yaw, tick)", source)
                 self.assertIn("for (int tick = -3; tick <= 4; tick++)", source)
-                self.assertIn("getGuiScaledWidth() / 2", source)
+                self.assertIn("position.x() + 98", source)
                 self.assertIn("y += 25;", source)
 
 
@@ -226,7 +226,7 @@ class DirectionHudTests(unittest.TestCase):
                     self.assertIn('"'+element+'"', layout)
                     self.assertIn('new Element("'+element+'"', editor)
             if version != "1.21.8":
-                self.assertIn("width - 204", editor)
+                self.assertIn("(width - 196) / 2", editor)
                 self.assertIn("width - 228", editor)
                 self.assertIn("width - 184", editor)
 
@@ -249,6 +249,7 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("mouseDragged(double mouseX, double mouseY", editor)
                 self.assertIn("mouseReleased(double mouseX, double mouseY, int button)", editor)
                 self.assertIn("EmberHudLayout26.save()", editor)
+                self.assertIn("(width - 196) / 2", editor)
                 self.assertIn('case "hud" ->', client)
                 self.assertIn("new EmberHudEditorScreen26()", client)
                 self.assertIn("EmberHudLayout26.load()", client)
