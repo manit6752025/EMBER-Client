@@ -206,15 +206,82 @@ final class EmberFeatures {
     }
 
     static void load(Path path) {
-        if (!Files.isRegularFile(path)) return;
+        if (Files.isRegularFile(path)) {
+            loadYaml(path);
+            return;
+        }
+        // One-time backwards-compatible import from the previous Properties format.
+        Path legacy = path.resolveSibling("keybinds.properties");
+        if (Files.isRegularFile(legacy)) {
+            loadLegacyProperties(legacy);
+            save(path);
+        }
+    }
+
+    private static void loadYaml(Path path) {
+        try {
+            int schema = 0;
+            String currentFeature = null;
+            Map<String, Map<String, String>> values = new LinkedHashMap<>();
+            for (String raw : Files.readAllLines(path, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (raw.isBlank() || raw.stripLeading().startsWith("#")) continue;
+                if (!raw.startsWith(" ") && raw.startsWith("version:")) {
+                    schema = Integer.parseInt(raw.substring("version:".length()).trim());
+                } else if (raw.startsWith("  ") && !raw.startsWith("    ") && raw.trim().endsWith(":")) {
+                    currentFeature = raw.trim().substring(0, raw.trim().length() - 1);
+                    values.put(currentFeature, new LinkedHashMap<>());
+                } else if (raw.startsWith("    ") && currentFeature != null) {
+                    int separator = raw.indexOf(':', 4);
+                    if (separator > 4) {
+                        String key = raw.substring(4, separator).trim();
+                        String value = raw.substring(separator + 1).trim();
+                        values.get(currentFeature).put(key, unquote(value));
+                    }
+                }
+            }
+            if (schema != 1) {
+                System.err.println("EMBER YAML config has an unsupported schema version; keeping defaults.");
+                return;
+            }
+            for (Feature feature : FEATURES.values()) {
+                Map<String, String> settings = values.get(feature.id);
+                if (settings == null) continue;
+                String key = settings.get("key");
+                String mode = settings.get("mode");
+                String enabled = settings.get("enabled");
+                if (key != null) {
+                    int parsed = parseKey(key);
+                    if (parsed != GLFW.GLFW_KEY_UNKNOWN) feature.key = parsed;
+                }
+                if (mode != null) {
+                    try { feature.mode = Mode.valueOf(mode.toUpperCase(java.util.Locale.ROOT)); }
+                    catch (IllegalArgumentException ignored) { /* Keep safe default. */ }
+                }
+                if (enabled != null && (enabled.equals("true") || enabled.equals("false"))) {
+                    feature.toggled = Boolean.parseBoolean(enabled);
+                }
+            }
+        } catch (IOException | NumberFormatException exception) {
+            System.err.println("EMBER could not load YAML config: " + exception.getMessage());
+        }
+    }
+
+    private static String unquote(String value) {
+        if (value.length() >= 2 && value.startsWith("\"") && value.endsWith("\"")) {
+            return value.substring(1, value.length() - 1);
+        }
+        return value;
+    }
+
+    private static void loadLegacyProperties(Path path) {
         Properties properties = new Properties();
         try (var input = Files.newInputStream(path)) {
             properties.load(input);
-            int schemaVersion;
-            try { schemaVersion = Integer.parseInt(properties.getProperty("config.version", "0")); }
-            catch (NumberFormatException exception) { schemaVersion = 0; }
-            if (schemaVersion > 1) {
-                System.err.println("EMBER config was created by a newer version; keeping defaults.");
+            int schema;
+            try { schema = Integer.parseInt(properties.getProperty("config.version", "0")); }
+            catch (NumberFormatException exception) { schema = 0; }
+            if (schema > 1) {
+                System.err.println("EMBER legacy config is newer than this client; keeping defaults.");
                 return;
             }
             for (Feature feature : FEATURES.values()) {
@@ -226,31 +293,30 @@ final class EmberFeatures {
                     if (parsed != GLFW.GLFW_KEY_UNKNOWN) feature.key = parsed;
                 }
                 if (mode != null) {
-                    try { feature.mode = Mode.valueOf(mode.toUpperCase()); }
+                    try { feature.mode = Mode.valueOf(mode.toUpperCase(java.util.Locale.ROOT)); }
                     catch (IllegalArgumentException ignored) { /* Keep safe default. */ }
                 }
                 if (enabled != null) feature.toggled = Boolean.parseBoolean(enabled);
             }
         } catch (IOException exception) {
-            System.err.println("EMBER could not load keybinds: " + exception.getMessage());
+            System.err.println("EMBER could not import legacy config: " + exception.getMessage());
         }
     }
 
     static void save(Path path) {
-        Properties properties = new Properties();
-        properties.setProperty("config.version", "1");
+        StringBuilder yaml = new StringBuilder("# EMBER client settings. Edit values carefully; unknown keys are ignored.\n");
+        yaml.append("version: 1\nfeatures:\n");
         for (Feature feature : FEATURES.values()) {
-            properties.setProperty(feature.id + ".key", keyName(feature));
-            properties.setProperty(feature.id + ".mode", feature.mode.name().toLowerCase());
-            properties.setProperty(feature.id + ".enabled", Boolean.toString(feature.toggled));
+            yaml.append("  ").append(feature.id).append(":\n")
+                    .append("    key: ").append(keyName(feature)).append("\n")
+                    .append("    mode: ").append(feature.mode.name().toLowerCase(java.util.Locale.ROOT)).append("\n")
+                    .append("    enabled: ").append(feature.toggled).append("\n");
         }
         Path temporary = null;
         try {
             Files.createDirectories(path.getParent());
             temporary = Files.createTempFile(path.getParent(), "ember-config-", ".tmp");
-            try (var output = Files.newOutputStream(temporary)) {
-                properties.store(output, "EMBER client feature configuration");
-            }
+            Files.writeString(temporary, yaml, java.nio.charset.StandardCharsets.UTF_8);
             try {
                 Files.move(temporary, path, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
                         java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -258,7 +324,7 @@ final class EmberFeatures {
                 Files.move(temporary, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException exception) {
-            System.err.println("EMBER could not save keybinds: " + exception.getMessage());
+            System.err.println("EMBER could not save YAML config: " + exception.getMessage());
         } finally {
             if (temporary != null) {
                 try { Files.deleteIfExists(temporary); }
@@ -266,4 +332,5 @@ final class EmberFeatures {
             }
         }
     }
+}
 }
