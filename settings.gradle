@@ -20,6 +20,10 @@ if (includeFabric) {
     project(":fabric-1_21_8").projectDir = file("fabric/1.21.8")
     include(":fabric-1_21_9")
     project(":fabric-1_21_9").projectDir = file("fabric/1.21.9")
+    include(":fabric-26_1_2")
+    project(":fabric-26_1_2").projectDir = file("fabric/26.1.2")
+    include(":fabric-26_2")
+    project(":fabric-26_2").projectDir = file("fabric/26.2")
     include(":fabric-26_3")
     project(":fabric-26_3").projectDir = file("fabric/26.3")
 }
