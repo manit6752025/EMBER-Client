@@ -251,6 +251,8 @@ This legacy adapter is separate from the modern Fabric builds.
 EOF
           (cd "$stage" && zip -qr "../../ember-client-forge-1.8.9-$VERSION.zip" .)
           rm -rf release-assets/distribution-staging
+          # Resource packs ship inside the matching client ZIP, not as separate required downloads.
+          rm -f release-assets/EMBER-BedWars-16x-*.zip
       - name: Create SHA-256 manifest and verify asset coverage
         shell: bash
         run: |
@@ -263,7 +265,10 @@ EOF
             test -s "release-assets/ember-client-fabric-$version-${{ steps.version.outputs.value }}.zip"
           done
           test -s "release-assets/ember-client-forge-1.8.9-${{ steps.version.outputs.value }}.zip"
-          compgen -G 'release-assets/EMBER-BedWars-16x-*.zip' >/dev/null
+          for version in 1.21.8 1.21.9 1.21.10 1.21.11 26.1.2 26.2 26.3; do
+            archive="release-assets/ember-client-fabric-$version-${{ steps.version.outputs.value }}.zip"
+            unzip -Z1 "$archive" | grep -qx 'resource-pack/pack.mcmeta'
+          done
           (
             cd release-assets
             assets=( *.jar *.zip )
