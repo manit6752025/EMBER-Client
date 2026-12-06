@@ -207,5 +207,14 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn("y += 25;", source)
 
 
+    def test_hud_editor_exposes_and_persists_all_added_information_elements(self):
+        layout = (ROOT / "fabric/1.21.8/src/main/java/dev/emberclient/fabric/EmberHudLayout.java").read_text()
+        editor = (ROOT / "fabric/1.21.8/src/main/java/dev/emberclient/fabric/EmberHudEditorScreen.java").read_text()
+        for element in ("direction", "dimension", "memory"):
+            with self.subTest(element=element):
+                self.assertIn('"'+element+'"', layout)
+                self.assertIn('new Element("'+element+'"', editor)
+
+
 if __name__ == "__main__":
     unittest.main()
