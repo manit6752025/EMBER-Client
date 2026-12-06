@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "emberclient",
+  "version": "${version}",
+  "name": "EMBER Client",
+  "description": "A modular Minecraft client with a configurable HUD, BedWars utilities and a premium interface.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.emberclient.fabric.EmberFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.8",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
