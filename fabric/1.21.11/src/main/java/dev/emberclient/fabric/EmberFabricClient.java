@@ -281,6 +281,13 @@ public final class EmberFabricClient implements ClientModInitializer {
                     directionPosition.x(), directionPosition.y(), 0xFFB69BFF);
             y += 12;
         }
+        if (EmberFeatures.enabled("dimension", window)) {
+            String dimension = client.world == null ? "unknown" : client.world.getRegistryKey().getValue().toString();
+            var dimensionPosition = EmberHudLayout.get("dimension", 8, y);
+            context.drawTextWithShadow(client.textRenderer, "DIMENSION  " + dimension,
+                    dimensionPosition.x(), dimensionPosition.y(), 0xFFB8C4D8);
+            y += 12;
+        }
         if (EmberFeatures.enabled("keystrokes", window)) {
             renderKeystrokes(context, client, window);
         }
