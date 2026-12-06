@@ -1,0 +1,2 @@
+rootProject.name = "EMBER-Client"
+include(":common")
