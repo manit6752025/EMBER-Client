@@ -27,7 +27,7 @@ public final class EmberLegacy189 {
     static boolean coordinatesEnabled = true;
     static boolean directionEnabled = true;
 
-    private Path configPath;
+    private static Path configPath;
     private final KeyBinding toggleFps = new KeyBinding("key.ember.fps", Keyboard.KEY_F6, "key.categories.ember");
     private final KeyBinding toggleCoordinates = new KeyBinding("key.ember.coordinates", Keyboard.KEY_F7, "key.categories.ember");
     private final KeyBinding toggleDirection = new KeyBinding("key.ember.direction", Keyboard.KEY_F5, "key.categories.ember");
@@ -77,7 +77,7 @@ public final class EmberLegacy189 {
         }
     }
 
-    private void saveConfig() {
+    private static void saveConfig() {
         if (configPath == null) return;
         Path temporary = null;
         try {
@@ -98,12 +98,7 @@ public final class EmberLegacy189 {
         }
     }
 
-    static void persistSettings() {
-        Minecraft minecraft = Minecraft.getMinecraft();
-        if (minecraft != null && minecraft.thePlayer != null) {
-            // Config is written by the owning client instance on the next tick.
-        }
-    }
+    static void persistSettings() { saveConfig(); }
 
     @SubscribeEvent
     public void onOverlay(RenderGameOverlayEvent.Post event) {
