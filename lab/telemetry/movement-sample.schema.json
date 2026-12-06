@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://emberclient.dev/schemas/movement-sample.schema.json",
+  "$id": "urn:ember-client:schemas:movement-sample:v1",
   "title": "EMBER private lab movement sample",
   "type": "object",
   "required": ["run_id", "scenario_id", "timestamp", "test_account_alias", "tick", "position", "state"],
