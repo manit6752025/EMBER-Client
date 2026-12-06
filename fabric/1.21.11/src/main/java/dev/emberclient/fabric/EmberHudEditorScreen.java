@@ -28,6 +28,7 @@ public final class EmberHudEditorScreen extends Screen {
                 new Element("armor", "ARMOUR STATUS", 8, 140, 142, 56),
                 new Element("session", "SESSION STATS", 8, 202, 178, 18),
                 new Element("cps", "CLICK SPEED", 8, 320, 126, 18),
+                new Element("effects", "POTION EFFECTS", 8, 344, 160, 84),
                 new Element("keystrokes", "KEYSTROKES", 8, 226, 94, 72),
                 new Element("bedwars", "BEDWARS HUD", right, 8, 164, 82)
         );
