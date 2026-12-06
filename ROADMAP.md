@@ -77,7 +77,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [x] F058 Keystrokes HUD
 - [ ] F059 Sprint/sneak indicators
 - [~] F060 Armor and durability HUD
-- [ ] F061 Held item and cooldown HUD
+- [~] F061 Held item, durability and attack cooldown HUD integrated with inventory overview on 1.21.x and 26.x; runtime layout verification pending
 - [x] F062 Potion/status effect tracker
 - [~] F063 Inventory overview
 - [ ] F064 Equipment comparison
