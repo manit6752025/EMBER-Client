@@ -116,7 +116,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         EmberHudLayout26.Position position = EmberHudLayout26.get("direction", 8, y);
                         graphics.text(client.font, "FACING  " + heading + "  ·  " + degrees + "°",
                                 position.x(), position.y(), 0xFFB69BFF, true);
-                        int compassCenter = client.getWindow().getGuiScaledWidth() / 2;
+                        int compassCenter = position.x() + 98;
                         for (int tick = -3; tick <= 4; tick++) {
                             String label = dev.emberclient.core.orientation.CompassMath.tick(yaw, tick);
                             int labelX = compassCenter + tick * 24 - client.font.width(label) / 2;
