@@ -288,7 +288,7 @@ public final class EmberFabricClient implements ClientModInitializer {
                 context.drawTextWithShadow(client.textRenderer, label, labelX,
                         directionPosition.y() + 13, tick == 0 ? 0xFFB69BFF : 0xFF91A0B8);
             }
-            y += 12;
+            y += 25;
         }
         if (EmberFeatures.enabled("dimension", window)) {
             String dimension = client.world == null ? "unknown" : client.world.getRegistryKey().getValue().toString();
