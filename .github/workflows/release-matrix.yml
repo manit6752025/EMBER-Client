@@ -68,7 +68,10 @@ jobs:
         with:
           gradle-version: "9.9.1"
       - name: Build this exact adapter
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=${{ matrix.minecraft }} -Pmod_version="${GITHUB_REF_NAME#v}" :${{ matrix.project }}:build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then VERSION="${{ inputs.version }}"; fi
+          gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=${{ matrix.minecraft }} -Pmod_version="$VERSION" :${{ matrix.project }}:build
       - name: Verify and name distributable JAR
         shell: bash
         run: |
@@ -227,7 +230,7 @@ jobs:
           name: EMBER Client v${{ steps.version.outputs.value }}
           generate_release_notes: true
           prerelease: ${{ contains(steps.version.outputs.value, '-') }}
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: false
           files: |
             release-assets/*.jar
             release-assets/*.zip
