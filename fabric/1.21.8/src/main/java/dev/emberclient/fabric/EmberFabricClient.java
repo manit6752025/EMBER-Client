@@ -305,7 +305,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         var layout = EmberHudLayout.get("inventory", defaultX, defaultY);
         int x = layout.x();
         int y = layout.y();
-        context.fill(x - 5, y - 5, x + totalWidth + 5, y + 39, 0xAA101725);
+        context.fill(x - 5, y - 5, x + totalWidth + 5, y + 57, 0xAA101725);
         context.fill(x - 5, y - 5, x + totalWidth + 5, y - 3, 0xFF9B7BFF);
         context.drawTextWithShadow(client.textRenderer, "HOTBAR  /  INVENTORY", x, y - 17, 0xFFF0EAFE);
         for (int slot = 0; slot < 9; slot++) {
@@ -322,6 +322,15 @@ public final class EmberFabricClient implements ClientModInitializer {
             context.drawCenteredTextWithShadow(client.textRenderer, Integer.toString(slot + 1),
                     slotX + slotSize / 2, y + 25, 0xFF91A0B8);
         }
+        var held = client.player.getMainHandStack();
+        String heldName = held.isEmpty() ? "EMPTY" : held.getName().getString() + " x" + held.getCount();
+        if (!held.isEmpty() && held.getMaxDamage() > 0) {
+            heldName += "  ·  " + Math.max(0, held.getMaxDamage() - held.getDamage()) + "/" + held.getMaxDamage();
+        }
+        int attackReady = Math.round(client.player.getAttackCooldownProgress(0.0F) * 100.0F);
+        context.drawTextWithShadow(client.textRenderer,
+                "HELD  " + heldName + "  ·  ATTACK  " + attackReady + "%",
+                x, y + 42, 0xFFB8C4D8);
     }
 
     private static void renderBedWars(DrawContext context, MinecraftClient client) {
