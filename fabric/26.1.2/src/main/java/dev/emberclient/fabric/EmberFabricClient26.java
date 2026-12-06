@@ -157,6 +157,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                 client.options.save();
                 reply(args[2] + " bound to " + EmberFeatures26.keyName(EmberFeatures26.get(args[2])));
             }
+            case "profile" -> handleProfileCommand(client, args);
             case "toggle" -> {
                 if (args.length < 3) { reply("Usage: .ember toggle <module>"); return; }
                 EmberFeatures26.Feature feature = EmberFeatures26.get(args[2]);
@@ -178,6 +179,34 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                 }
             }
             default -> reply("Unknown command. Try .ember help");
+        }
+    }
+
+
+    private static void handleProfileCommand(Minecraft client, String[] args) {
+        if (args.length < 3) {
+            reply("Usage: .ember profile <save|load|list> [name]");
+            return;
+        }
+        EmberProfiles26 profiles = new EmberProfiles26(client.gameDirectory.toPath());
+        try {
+            switch (args[2].toLowerCase(java.util.Locale.ROOT)) {
+                case "save" -> {
+                    if (args.length < 4) { reply("Usage: .ember profile save <name>"); return; }
+                    profiles.save(args[3]);
+                    reply("Saved profile " + args[3]);
+                }
+                case "load" -> {
+                    if (args.length < 4) { reply("Usage: .ember profile load <name>"); return; }
+                    profiles.load(args[3]);
+                    client.options.save();
+                    reply("Loaded profile " + args[3]);
+                }
+                case "list" -> reply("Profiles: " + profiles.list());
+                default -> reply("Usage: .ember profile <save|load|list> [name]");
+            }
+        } catch (java.io.IOException | IllegalArgumentException exception) {
+            reply("Profile error: " + exception.getMessage());
         }
     }
 
