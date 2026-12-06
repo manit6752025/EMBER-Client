@@ -59,6 +59,19 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('"FACING  "', client)
                 self.assertIn('addFeatureButton("direction"', screen)
 
+
+    def test_26x_armor_hud_is_registered_rendered_and_in_clickgui(self):
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            screen = (base / "EmberClickScreen26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"armor", "Armor Status"', features)
+                self.assertIn('EmberFeatures26.enabled("armor")', client)
+                self.assertIn('getArmorSlots()', client)
+                self.assertIn('addFeatureButton("armor"', screen)
+
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
         client = (base / "EmberLegacy189.java").read_text()
