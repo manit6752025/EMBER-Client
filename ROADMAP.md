@@ -323,11 +323,11 @@ These are the next product priorities. They are planned until implemented and ve
 - [ ] F291 Unified account/profile manager with safe local session handling and no credential logging
 - [ ] F292 In-game command registry with help, completion, argument validation and aliases
 - [ ] F293 ClickGUI window docking, pinning, resizing and persisted layout
-- [~] F294 Versioned YAML client configuration implemented across 1.21.x, 26.x and Forge 1.8.9; atomic writes and 1.21.x properties migration implemented; broader schema/parser regression and live-edit tests remain
+- [~] F294 YAML client settings implemented across 1.21.x, 26.x and Forge 1.8.9; atomic writes and 1.21.x properties migration implemented; broader parser validation and live-edit tests remain
 - [ ] F295 User-controlled proxy profiles using supported Java networking APIs and clear connection status
 - [ ] F296 Addon API with explicit permissions, compatibility metadata and untrusted-addon warnings
-- [~] F297 HUD/accessibility/information module expansion; 26.x armor durability HUD added, broader parity and private-world practice coverage remain
-- [ ] F298 Rebindable keybinds with conflict resolution and import/export
+- [~] F297 HUD/accessibility/information module expansion; 26.x armor durability HUD is registered, rendered and exposed in ClickGUI; broader parity and private-world practice coverage remain
+- [~] F298 Rebindable keybinds with conflict resolution and YAML/profile import-export on modern Fabric; Forge 1.8.9 keybind customization remains
 - [ ] F299 Per-version release ZIPs containing the matching client JAR, install notes and original resource pack
 - [ ] F300 Bedrock companion export, import validation and `.mcworld` release gate using a genuine world
 
