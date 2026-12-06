@@ -167,14 +167,14 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F142 Local test-world setup
 - [x] F143 Paper server template
 - [ ] F144 Permissioned anti-cheat integration harness
-- [ ] F145 Synthetic movement test scenarios
-- [ ] F146 Synthetic input test scenarios
-- [ ] F147 Server-side event/violation telemetry
+- [~] F145 Synthetic movement test scenarios
+- [~] F146 Synthetic input test scenarios
+- [~] F147 Server-side event/violation telemetry
 - [ ] F148 False-positive review dashboard
 - [ ] F149 Fixture replay
 - [ ] F150 Controlled latency/jitter simulation
 - [ ] F151 Controlled packet-loss simulation
-- [ ] F152 Test account and permission checklist
+- [~] F152 Test account and permission checklist
 - [ ] F153 Lab-only experimental module namespace
 - [ ] F154 Explicit lab server allowlist
 - [ ] F155 Experiment audit log
@@ -183,10 +183,10 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F158 Detection regression suite
 - [ ] F159 Lab threat model
 - [ ] F160 Security review before enabling lab modules
-- [ ] F161 Test scenario catalogue
+- [x] F161 Test scenario catalogue
 - [ ] F162 Server config snapshots
 - [ ] F163 Reproducible bug reports
-- [ ] F164 Lab metrics export
+- [~] F164 Lab metrics export
 - [~] F165 Lab isolation verification
 
 ## Phase 6 — Minecraft version support (F166–F185)
