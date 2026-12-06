@@ -11,7 +11,7 @@ The active product plan is tracked in [ROADMAP.md](ROADMAP.md), covering 270 imp
 ## Project goals
 
 - Client-side Fabric mod for Minecraft Java Edition.
-- Version-specific adapters for Java 1.21.8–1.21.11 and separate unobfuscated 26.1.2, 26.2 and 26.3 targets; CI verification is in progress.
+- Version-specific Fabric adapters for Java 1.21.8–1.21.11 and 26.1.2–26.3, plus an isolated Forge 1.8.9 adapter now entering its own Java 8 build verification.
 - Shared, version-independent module, settings, profile and HUD model.
 - Premium dark ClickGUI, searchable modules, draggable HUD editor and saved profiles.
 - Minigame packs for BedWars, SkyWars, Duels, The Bridge and practice modes.
@@ -30,6 +30,7 @@ The 1.21.8 adapter is the feature-rich baseline. 1.21.9–1.21.11 have separate 
 .
 ├── common/                 # Minecraft-independent client logic
 ├── fabric/                 # Fabric entrypoint and version adapters
+├── legacy/1.8.9/           # Isolated Forge 1.8.9 client adapter
 ├── gamemodes/              # BedWars, SkyWars, Duels, Bridge and practice
 ├── bedrock/                # Bedrock companion world and pack sources
 ├── lab/                    # Private server and anti-cheat test environment
@@ -77,6 +78,7 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | F10 | Toggle local clock |
 | F11 | Toggle sprint indicator |
 | F12 | Toggle armour status |
+| F4 | Toggle live hotbar inventory overview |
 | Hold Left Alt | Show the temporary Focus indicator |
 
 The ClickGUI is non-pausing and uses the EMBER dark interface. Toggle modules remain enabled until switched off; hold modules are active only while the key is physically held.
@@ -121,7 +123,7 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 - **1.21.9–1.21.11:** separate adapter source/build targets; input API migration applied after CI caught the 1.21.9 changes, recheck pending.
 - **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; all three CI builds pass, but launch smoke tests and full feature parity remain outstanding.
 
-The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes and an R hold-mode focus module. Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
+The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes and an R hold-mode focus module. The 1.21.x adapters additionally include a draggable live hotbar inventory overview (F4). Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
 
@@ -140,6 +142,15 @@ Compatibility notes and creator links for Tightfault Revamp Edit, Great Bedwars 
 
 ## First release
 
-The v0.0.1 workflow builds the 1.21.8 client JAR, tests and generates the resource-pack ZIPs, creates SHA-256 checksums and publishes a GitHub Early Access release. It deliberately does not upload to Modrinth or CurseForge.
+The historical v0.0.1 workflow built the 1.21.8 client JAR and original resource-pack ZIPs. New full releases use `.github/workflows/release-matrix.yml` to build version-specific JARs for 1.8.9 Forge and 1.21.8–26.3 Fabric, verify each artifact, bundle the original resource-pack variants and publish SHA-256 checksums. A `.mcworld` is only attached when a complete Bedrock world exported from Minecraft is supplied under `bedrock/world/`; the pipeline refuses to fabricate an invalid world. Modrinth and CurseForge publishing remain deferred.
 
 To create the first release, open **Actions → Build and release EMBER v0.0.1 → Run workflow**, select `main`, and keep the version at `0.0.1`. The workflow creates the v0.0.1 tag and GitHub prerelease from the selected main revision.
+
+
+## Forge 1.8.9 adapter
+
+The separate `legacy/1.8.9` project targets Forge 11.15.1.2318 with Java 8 and Gradle 2.14.1. Its initial implementation includes an FPS HUD, coordinate HUD, F6/F7 toggles, a small non-pausing control screen and the local `/ember` command. It is intentionally isolated from modern Fabric builds and is not advertised as supported until its legacy CI build and in-game launch test pass.
+
+## Private lab YAML
+
+The private test harness retains settings in `lab/ember-lab.yml`. It is disabled by default, loopback-only by default, and supports observable test scenarios and privacy-conscious telemetry. It does not contain an anti-cheat bypass; see [lab documentation](lab/README.md).
