@@ -2,6 +2,9 @@ name: Build and release EMBER v0.0.1
 
 on:
   push:
+    branches: [main]
+    paths:
+      - ".release/v0.0.1"
     tags:
       - "v0.0.1"
   workflow_dispatch:
@@ -31,8 +34,10 @@ jobs:
         run: |
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
-          else
+          elif [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             VERSION="${{ inputs.version }}"
+          else
+            VERSION="0.0.1"
           fi
           if [[ "$VERSION" != "0.0.1" ]]; then
             echo "::error::This workflow only creates the first v0.0.1 release."
