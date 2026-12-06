@@ -1,20 +1,40 @@
 package dev.emberclient.fabric;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
-/** Separate unobfuscated Minecraft adapter bootstrap. */
+/** Separate unobfuscated Minecraft 26.2 adapter bootstrap. */
 public final class EmberFabricClient26 implements ClientModInitializer {
+    private static final KeyMapping.Category CATEGORY =
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("emberclient", "main"));
+    private static KeyMapping toggleHud;
+    private static boolean hudEnabled = true;
+
     @Override
     public void onInitializeClient() {
+        toggleHud = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.toggle_hud",
+                InputConstants.Type.KEYSYM,
+                InputConstants.KEY_F6,
+                CATEGORY
+        ));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (toggleHud.consumeClick()) hudEnabled = !hudEnabled;
+        });
         HudElementRegistry.addLast(
-                Identifier.fromNamespaceAndPath("emberclient", "bootstrap_hud"),
+                Identifier.fromNamespaceAndPath("emberclient", "status_hud"),
                 (graphics, deltaTracker) -> {
                     Minecraft client = Minecraft.getInstance();
-                    if (client.player == null || client.gui.hud.isHidden()) return;
-                    graphics.text(client.font, "EMBER  /  " + client.getVersion(), 8, 8, 0xFFF2F5FA, true);
+                    if (!hudEnabled || client.player == null || client.gui.hud.isHidden()) return;
+                    graphics.text(client.font, "EMBER  /  26.2", 8, 8, 0xFFF2F5FA, true);
+                    graphics.text(client.font, "F6  ·  HUD " + (hudEnabled ? "ON" : "OFF"),
+                            8, 21, 0xFFB69BFF, true);
                 }
         );
     }
