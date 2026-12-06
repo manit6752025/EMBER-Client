@@ -39,6 +39,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             if (client.currentScreen == null) EmberFeatures.tick(window);
             EmberBedWars.tick(client);
             EmberSessionTracker.tick(client);
+            EmberClickStats.tick(client);
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
@@ -202,6 +203,11 @@ public final class EmberFabricClient implements ClientModInitializer {
             var position = EmberHudLayout.get("fps", 8, y);
             context.drawTextWithShadow(client.textRenderer,
                     "EMBER  |  " + client.getCurrentFps() + " FPS", position.x(), position.y(), 0xFFF2F5FA);
+            y += 12;
+        }
+        if (EmberFeatures.enabled("cps", window)) {
+            var layout = EmberHudLayout.get("cps", 8, y);
+            context.drawTextWithShadow(client.textRenderer, EmberClickStats.label(), layout.x(), layout.y(), 0xFFB8C4D8);
             y += 12;
         }
         if (EmberFeatures.enabled("coords", window)) {
