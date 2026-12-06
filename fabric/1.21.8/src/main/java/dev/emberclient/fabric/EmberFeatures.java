@@ -49,6 +49,7 @@ final class EmberFeatures {
         register(new Feature("clock", "World Clock", "Local clock overlay", "INFO", GLFW.GLFW_KEY_F10, Mode.TOGGLE));
         register(new Feature("sprint", "Sprint Status", "Shows when sprinting", "HUD", GLFW.GLFW_KEY_F11, Mode.TOGGLE));
         register(new Feature("armor", "Armor Status", "Armor durability overview", "HUD", GLFW.GLFW_KEY_F12, Mode.TOGGLE));
+        register(new Feature("bedwars", "BedWars HUD", "Visible match timer, resources and bed state", "MINIGAME", GLFW.GLFW_KEY_UNKNOWN, Mode.TOGGLE));
     }
 
     private EmberFeatures() { }
