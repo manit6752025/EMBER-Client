@@ -18,4 +18,6 @@ def includeFabric = providers.gradleProperty("include_fabric")
 if (includeFabric) {
     include(":fabric-1_21_8")
     project(":fabric-1_21_8").projectDir = file("fabric/1.21.8")
+    include(":fabric-1_21_9")
+    project(":fabric-1_21_9").projectDir = file("fabric/1.21.9")
 }
