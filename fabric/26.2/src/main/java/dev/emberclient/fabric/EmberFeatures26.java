@@ -14,13 +14,17 @@ final class EmberFeatures26 {
     static final class Feature {
         final String id;
         final String name;
+        final String category;
+        final String description;
         final KeyMapping key;
         Mode mode;
         boolean toggled;
 
-        Feature(String id, String name, KeyMapping key, Mode mode, boolean toggled) {
+        Feature(String id, String name, String category, String description, KeyMapping key, Mode mode, boolean toggled) {
             this.id = id;
             this.name = name;
+            this.category = category;
+            this.description = description;
             this.key = key;
             this.mode = mode;
             this.toggled = toggled;
@@ -38,24 +42,24 @@ final class EmberFeatures26 {
     static void initialize(KeyMapping.Category category, InputConstants.Type inputType) {
         FEATURES.clear();
         EmberFeatures26.inputType = inputType;
-        register(category, inputType, "fps", "FPS Counter", InputConstants.KEY_F8, Mode.TOGGLE, true);
-        register(category, inputType, "coords", "Coordinates", InputConstants.KEY_F9, Mode.TOGGLE, false);
-        register(category, inputType, "keystrokes", "Keystrokes", InputConstants.KEY_F10, Mode.TOGGLE, false);
-        register(category, inputType, "cps", "Click Speed", InputConstants.KEY_O, Mode.TOGGLE, false);
-        register(category, inputType, "effects", "Effect Tracker", InputConstants.KEY_P, Mode.TOGGLE, false);
-        register(category, inputType, "inventory", "Inventory Overview", InputConstants.KEY_F11, Mode.TOGGLE, false);
-        register(category, inputType, "direction", "Direction HUD", InputConstants.KEY_F12, Mode.TOGGLE, false);
-        register(category, inputType, "dimension", "Dimension HUD", InputConstants.KEY_B, Mode.TOGGLE, false);
-        register(category, inputType, "memory", "Memory Monitor", 0, Mode.TOGGLE, false);
-        register(category, inputType, "armor", "Armor Status", InputConstants.KEY_G, Mode.TOGGLE, false);
-        register(category, inputType, "focus", "Focus Hold", InputConstants.KEY_R, Mode.HOLD, false);
+        register(category, inputType, "fps", "FPS Counter", "HUD", "Displays the live frame rate.", InputConstants.KEY_F8, Mode.TOGGLE, true);
+        register(category, inputType, "coords", "Coordinates", "INFO", "Shows your current world coordinates.", InputConstants.KEY_F9, Mode.TOGGLE, false);
+        register(category, inputType, "keystrokes", "Keystrokes", "HUD", "Shows movement key states.", InputConstants.KEY_F10, Mode.TOGGLE, false);
+        register(category, inputType, "cps", "Click Speed", "MINIGAME", "Counts local mouse clicks per second.", InputConstants.KEY_O, Mode.TOGGLE, false);
+        register(category, inputType, "effects", "Effect Tracker", "INFO", "Lists active status effects and duration.", InputConstants.KEY_P, Mode.TOGGLE, false);
+        register(category, inputType, "inventory", "Inventory Overview", "INFO", "Summarises hotbar contents and held item.", InputConstants.KEY_F11, Mode.TOGGLE, false);
+        register(category, inputType, "direction", "Direction HUD", "HUD", "Shows cardinal direction and yaw.", InputConstants.KEY_F12, Mode.TOGGLE, false);
+        register(category, inputType, "dimension", "Dimension HUD", "INFO", "Shows dimension and current biome.", InputConstants.KEY_B, Mode.TOGGLE, false);
+        register(category, inputType, "memory", "Memory Monitor", "INFO", "Shows Java heap usage.", 0, Mode.TOGGLE, false);
+        register(category, inputType, "armor", "Armor Status", "HUD", "Shows equipped armour durability.", InputConstants.KEY_G, Mode.TOGGLE, false);
+        register(category, inputType, "focus", "Focus Hold", "ACCESSIBILITY", "Hold a key to enable focus mode.", InputConstants.KEY_R, Mode.HOLD, false);
     }
 
     private static void register(KeyMapping.Category category, InputConstants.Type inputType,
-                                 String id, String name, int defaultKey, Mode mode, boolean enabled) {
+                                 String id, String name, String categoryName, String description, int defaultKey, Mode mode, boolean enabled) {
         KeyMapping key = KeyMappingHelperBridge.register(new KeyMapping(
                 "key.emberclient." + id, inputType, defaultKey, category));
-        FEATURES.add(new Feature(id, name, key, mode, enabled));
+        FEATURES.add(new Feature(id, name, categoryName, description, key, mode, enabled));
     }
 
     static void tick() {
