@@ -16,14 +16,16 @@ final class EmberFeatures {
         final String id;
         final String name;
         final String description;
+        final String category;
         int key;
         Mode mode;
         boolean toggled;
 
-        Feature(String id, String name, String description, int key, Mode mode) {
+        Feature(String id, String name, String description, String category, int key, Mode mode) {
             this.id = id;
             this.name = name;
             this.description = description;
+            this.category = category;
             this.key = key;
             this.mode = mode;
         }
@@ -39,10 +41,14 @@ final class EmberFeatures {
     private static final Map<Integer, Boolean> KEY_STATES = new LinkedHashMap<>();
 
     static {
-        register(new Feature("fps", "FPS Counter", "Live frame-rate display", GLFW.GLFW_KEY_F6, Mode.TOGGLE));
-        register(new Feature("coords", "Coordinates", "Player block position", GLFW.GLFW_KEY_F7, Mode.TOGGLE));
-        register(new Feature("keystrokes", "Keystrokes", "WASD and mouse-button display", GLFW.GLFW_KEY_F8, Mode.TOGGLE));
-        register(new Feature("focus", "Focus Indicator", "Visible only while Left Alt is held", GLFW.GLFW_KEY_LEFT_ALT, Mode.HOLD));
+        register(new Feature("fps", "FPS Counter", "Live frame-rate display", "HUD", GLFW.GLFW_KEY_F6, Mode.TOGGLE));
+        register(new Feature("coords", "Coordinates", "Player block position", "HUD", GLFW.GLFW_KEY_F7, Mode.TOGGLE));
+        register(new Feature("keystrokes", "Keystrokes", "WASD and mouse-button display", "HUD", GLFW.GLFW_KEY_F8, Mode.TOGGLE));
+        register(new Feature("focus", "Focus Indicator", "Visible only while Left Alt is held", "ACCESSIBILITY", GLFW.GLFW_KEY_LEFT_ALT, Mode.HOLD));
+        register(new Feature("ping", "Ping", "Current connection latency", "INFO", GLFW.GLFW_KEY_F9, Mode.TOGGLE));
+        register(new Feature("clock", "World Clock", "Local clock overlay", "INFO", GLFW.GLFW_KEY_F10, Mode.TOGGLE));
+        register(new Feature("sprint", "Sprint Status", "Shows when sprinting", "HUD", GLFW.GLFW_KEY_F11, Mode.TOGGLE));
+        register(new Feature("armor", "Armor Status", "Armor durability overview", "HUD", GLFW.GLFW_KEY_F12, Mode.TOGGLE));
     }
 
     private EmberFeatures() { }
