@@ -36,6 +36,7 @@ public final class EmberFabricClient implements ClientModInitializer {
             rightShiftWasDown = rightShiftDown;
 
             EmberFeatures.tick(window);
+            EmberBedWars.tick(client);
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
@@ -224,6 +225,36 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         if (EmberFeatures.enabled("keystrokes", window)) {
             renderKeystrokes(context, client, window);
+        }
+        if (EmberFeatures.enabled("bedwars", window)) {
+            renderBedWars(context, client);
+        }
+    }
+
+    private static void renderBedWars(DrawContext context, MinecraftClient client) {
+        var snapshot = EmberBedWars.snapshot();
+        int x = Math.max(8, client.getWindow().getScaledWidth() - 164);
+        int y = 8;
+        context.fill(x - 6, y - 4, x + 158, y + 78, 0xAA101725);
+        context.fill(x - 6, y - 4, x + 158, y - 2, 0xFF9B7BFF);
+        context.drawTextWithShadow(client.textRenderer, "BEDWARS  /  " + snapshot.phase().name(), x, y, 0xFFF0EAFE);
+        y += 14;
+        String timer = snapshot.secondsRemaining().map(seconds -> String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)).orElse("--:--");
+        context.drawTextWithShadow(client.textRenderer, "TIME  " + timer, x, y, 0xFFB8C4D8);
+        y += 13;
+        context.drawTextWithShadow(client.textRenderer, "IRON " + snapshot.resources().getOrDefault("iron", 0)
+                + "   GOLD " + snapshot.resources().getOrDefault("gold", 0), x, y, 0xFFD5DDF0);
+        y += 13;
+        context.drawTextWithShadow(client.textRenderer, "DIAMOND " + snapshot.resources().getOrDefault("diamond", 0)
+                + "   EMERALD " + snapshot.resources().getOrDefault("emerald", 0), x, y, 0xFFD5DDF0);
+        y += 13;
+        if (snapshot.bedAlive().isEmpty()) {
+            context.drawTextWithShadow(client.textRenderer, "BED DATA  NOT DETECTED", x, y, 0xFF91A0B8);
+        } else {
+            String beds = snapshot.bedAlive().entrySet().stream()
+                    .map(entry -> entry.getKey().toUpperCase(java.util.Locale.ROOT) + (entry.getValue() ? " ✓" : " ×"))
+                    .collect(java.util.stream.Collectors.joining("  "));
+            context.drawTextWithShadow(client.textRenderer, beds, x, y, 0xFFB8C4D8);
         }
     }
 
