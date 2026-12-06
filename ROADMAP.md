@@ -43,8 +43,8 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F026 Premium dark ClickGUI
 - [ ] F027 Animated navigation and transitions
 - [ ] F028 Reduced-motion mode
-- [~] F029 Searchable module browser
-- [~] F030 Category navigation
+- [x] F029 Searchable module browser
+- [x] F030 Category navigation
 - [ ] F031 Module cards, descriptions and tags
 - [ ] F032 Live setting controls
 - [ ] F033 Setting reset and defaults
@@ -57,7 +57,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F040 Preset themes
 - [ ] F041 In-game notification/toast system
 - [ ] F042 GUI layout persistence
-- [~] F043 Profile manager
+- [x] F043 Profile manager
 - [ ] F044 Profile import/export
 - [ ] F045 Profile diff, backup and restore
 - [ ] F046 First-run onboarding
