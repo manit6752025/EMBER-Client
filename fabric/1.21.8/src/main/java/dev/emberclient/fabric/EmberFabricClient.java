@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
+import dev.emberclient.core.settings.Setting;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -14,8 +15,14 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class EmberFabricClient implements ClientModInitializer {
     private static boolean rightShiftWasDown;
-    private static boolean fpsHudEnabled = true;
-    private static boolean coordinatesHudEnabled = true;
+    private static final Setting<Boolean> FPS_HUD = new Setting<>(
+            "hud.fps", "FPS counter", "Show the current frame rate",
+            Boolean.class, true, value -> true
+    );
+    private static final Setting<Boolean> COORDINATES_HUD = new Setting<>(
+            "hud.coordinates", "Coordinates", "Show the player's block position",
+            Boolean.class, true, value -> true
+    );
 
     @Override
     public void onInitializeClient() {
@@ -38,19 +45,19 @@ public final class EmberFabricClient implements ClientModInitializer {
     }
 
     static boolean isFpsHudEnabled() {
-        return fpsHudEnabled;
+        return FPS_HUD.value();
     }
 
     static boolean isCoordinatesHudEnabled() {
-        return coordinatesHudEnabled;
+        return COORDINATES_HUD.value();
     }
 
     static void setFpsHudEnabled(boolean enabled) {
-        fpsHudEnabled = enabled;
+        FPS_HUD.setValue(enabled);
     }
 
     static void setCoordinatesHudEnabled(boolean enabled) {
-        coordinatesHudEnabled = enabled;
+        COORDINATES_HUD.setValue(enabled);
     }
 
     private static void renderHud(net.minecraft.client.gui.DrawContext context) {
