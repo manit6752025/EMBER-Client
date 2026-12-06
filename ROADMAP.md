@@ -70,7 +70,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [x] F051 FPS display
 - [~] F052 Ping display and history
 - [x] F053 Coordinates and facing
-- [~] F054 Dimension and biome identifiers integrated on all seven modern Fabric adapters; build/runtime verification pending
+- [~] F054 Dimension and biome identifiers integrated on all seven Fabric adapters and Forge 1.8.9; build/runtime verification pending
 - [x] F055 Clock and session timer
 - [ ] F056 Frame-time and memory monitor
 - [x] F057 Local CPS counter
