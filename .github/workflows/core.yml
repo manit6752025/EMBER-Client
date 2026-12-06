@@ -242,8 +242,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+      - name: Run telemetry tests
+        run: python3 -m unittest discover -s lab/tests -v
       - name: Validate shell script
         run: bash -n lab/scripts/check-isolation.sh
+      - name: Validate telemetry script syntax
+        run: python3 -m py_compile lab/scripts/summarize-telemetry.py
       - name: Validate loopback-only Paper configuration
         run: |
           cp lab/.env.example lab/.env
