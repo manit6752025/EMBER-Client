@@ -1,77 +1,57 @@
 package dev.emberclient.core.settings;
 
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-/**
- * A validated, typed setting that can be rendered by any game-version adapter.
- * The shared core does not depend on Minecraft GUI classes.
- */
 public final class Setting<T> {
-    private final String id;
-    private final String label;
-    private final String description;
-    private final Class<T> valueType;
+    private final String id, label;
+    private final Class<T> type;
     private final T defaultValue;
     private final Predicate<? super T> validator;
+    private final Consumer<? super T> onChange;
+    private final Double min, max;
     private T value;
 
-    public Setting(
-            String id,
-            String label,
-            String description,
-            Class<T> valueType,
-            T defaultValue,
-            Predicate<? super T> validator
-    ) {
-        this.id = requireText(id, "id");
-        this.label = requireText(label, "label");
-        this.description = requireText(description, "description");
-        this.valueType = Objects.requireNonNull(valueType, "valueType");
-        this.validator = Objects.requireNonNull(validator, "validator");
-        this.defaultValue = validate(defaultValue);
-        this.value = this.defaultValue;
+    private Setting(String id, String label, Class<T> type, T def,
+                    Predicate<? super T> validator, Consumer<? super T> onChange, Double min, Double max) {
+        this.id = id; this.label = label; this.type = type;
+        this.validator = validator; this.onChange = onChange; this.min = min; this.max = max;
+        this.defaultValue = validate(def); this.value = this.defaultValue;
+    }
+
+    public static Setting<Boolean> bool(String id, String label, boolean def) {
+        return new Setting<>(id, label, Boolean.class, def, v -> true, null, null, null);
+    }
+
+    public static Setting<Double> number(String id, String label, double def, double min, double max) {
+        return new Setting<>(id, label, Double.class, def, v -> v >= min && v <= max, null, min, max);
+    }
+
+    public static <E extends Enum<E>> Setting<E> choice(String id, String label, E def) {
+        return new Setting<>(id, label, def.getDeclaringClass(), def, v -> true, null, null, null);
     }
 
     public String id() { return id; }
     public String label() { return label; }
-    public String description() { return description; }
-    public Class<T> valueType() { return valueType; }
-    public T defaultValue() { return defaultValue; }
+    public Class<T> type() { return type; }
+    public Double min() { return min; }
+    public Double max() { return max; }
+    public synchronized T value() { return value; }
 
-    public synchronized T value() {
-        return value;
+    public synchronized void set(T next) {
+        T validated = validate(next);
+        if (Objects.equals(validated, value)) return;
+        value = validated;
+        if (onChange != null) onChange.accept(validated);
     }
 
-    public synchronized void setValue(T newValue) {
-        value = validate(newValue);
-    }
-
-    public synchronized void reset() {
-        value = defaultValue;
-    }
-
-    public synchronized boolean isDefault() {
-        return Objects.equals(value, defaultValue);
-    }
+    public synchronized void reset() { set(defaultValue); }
 
     private T validate(Object candidate) {
-        if (!valueType.isInstance(candidate)) {
-            throw new IllegalArgumentException("Setting " + id + " requires "
-                    + valueType.getSimpleName());
-        }
-        T typedValue = valueType.cast(candidate);
-        if (!validator.test(typedValue)) {
-            throw new IllegalArgumentException("Invalid value for setting " + id);
-        }
-        return typedValue;
-    }
-
-    private static String requireText(String value, String field) {
-        Objects.requireNonNull(value, field);
-        if (value.isBlank()) {
-            throw new IllegalArgumentException(field + " must not be blank");
-        }
-        return value;
+        if (!type.isInstance(candidate)) throw new IllegalArgumentException(id + " needs " + type.getSimpleName());
+        T typed = type.cast(candidate);
+        if (!validator.test(typed)) throw new IllegalArgumentException("bad value for " + id);
+        return typed;
     }
 }

@@ -1,12 +1,5 @@
 package dev.emberclient.core.module;
 
-/** Top-level groups shown in the EMBER ClickGUI. */
 public enum ModuleCategory {
-    HUD,
-    MINIGAME,
-    VISUAL,
-    ACCESSIBILITY,
-    PERFORMANCE,
-    PRACTICE,
-    GENERAL
+    COMBAT, MOVEMENT, PLAYER, WORLD, VISUAL, HUD, MINIGAME, GENERAL
 }

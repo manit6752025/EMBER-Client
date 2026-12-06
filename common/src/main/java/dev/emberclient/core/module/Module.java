@@ -1,58 +1,44 @@
 package dev.emberclient.core.module;
 
-import java.util.Objects;
+import dev.emberclient.core.settings.Setting;
+import java.util.ArrayList;
+import java.util.List;
+import org.lwjgl.glfw.GLFW;
 
-/**
- * Base class for opt-in client modules.
- *
- * Modules default to disabled. Implementations must keep their behavior within
- * the permissions and rules of the world or server being used.
- */
 public abstract class Module {
-    private final String id;
-    private final String displayName;
-    private final String description;
+    private final String id, displayName, description;
     private final ModuleCategory category;
+    private final List<Setting<?>> settings = new ArrayList<>();
+    private int key = GLFW.GLFW_KEY_UNKNOWN;
     private boolean enabled;
+    private boolean visible = true;
 
-    protected Module(
-            String id,
-            String displayName,
-            String description,
-            ModuleCategory category
-    ) {
-        this.id = requireText(id, "id");
-        this.displayName = requireText(displayName, "displayName");
-        this.description = requireText(description, "description");
-        this.category = Objects.requireNonNull(category, "category");
+    protected Module(String id, String name, String desc, ModuleCategory category) {
+        this.id = id; this.displayName = name; this.description = desc; this.category = category;
     }
+
+    public void onTick() { }
+    protected void onEnable() { }
+    protected void onDisable() { }
+
+    protected <S extends Setting<?>> S add(S setting) { settings.add(setting); return setting; }
 
     public final String id() { return id; }
     public final String displayName() { return displayName; }
     public final String description() { return description; }
     public final ModuleCategory category() { return category; }
+    public final List<Setting<?>> settings() { return settings; }
     public final boolean isEnabled() { return enabled; }
+    public final boolean isVisible() { return visible; }
+    public final void setVisible(boolean v) { visible = v; }
+    public final int key() { return key; }
+    public final void setKey(int k) { key = k; }
 
     public final void setEnabled(boolean value) {
         if (enabled == value) return;
-        if (value) {
-            onEnable();
-            enabled = true;
-        } else {
-            try {
-                onDisable();
-            } finally {
-                enabled = false;
-            }
-        }
+        if (value) { enabled = true; onEnable(); }
+        else { try { onDisable(); } finally { enabled = false; } }
     }
 
-    protected void onEnable() { }
-    protected void onDisable() { }
-
-    private static String requireText(String value, String field) {
-        Objects.requireNonNull(value, field);
-        if (value.isBlank()) throw new IllegalArgumentException(field + " must not be blank");
-        return value;
-    }
+    public final void toggle() { setEnabled(!enabled); }
 }
