@@ -64,7 +64,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember toggle <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember bedwars | .ember toggle <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
@@ -74,6 +74,12 @@ public final class EmberFabricClient implements ClientModInitializer {
                 else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
             }
             case "profile" -> handleProfileCommand(client, args);
+            case "bedwars" -> {
+                var state = EmberBedWars.snapshot();
+                String time = state.secondsRemaining().map(seconds -> String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)).orElse("unknown");
+                client.player.sendMessage(Text.literal("§dEMBER §fBedWars §7phase=" + state.phase().name().toLowerCase(java.util.Locale.ROOT)
+                        + " time=" + time + " resources=" + state.resources() + " beds=" + state.bedAlive()), false);
+            }
             case "bind" -> {
                 if (args.length < 4) {
                     client.player.sendMessage(Text.literal("§cUsage: .ember bind <module> <key>"), false);
