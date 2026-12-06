@@ -175,5 +175,20 @@ class DirectionHudTests(unittest.TestCase):
                 self.assertIn('rebuildWidgets()', screen)
 
 
+
+    def test_bedwars_unknown_scoreboard_diagnostics_are_exposed_to_users(self):
+        parser = (ROOT / "common/src/main/java/dev/emberclient/core/minigame/BedWarsScoreboardParser.java").read_text()
+        parser_test = (ROOT / "common/src/test/java/dev/emberclient/core/minigame/BedWarsScoreboardParserTest.java").read_text()
+        self.assertIn("List<String> diagnostics", parser)
+        self.assertIn("Match phase is unknown", parser)
+        self.assertIn("No valid match timer was detected.", parser)
+        self.assertIn("snapshot.diagnostics()", parser_test)
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            source = (ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric/EmberFabricClient.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn("state.diagnostics()", source)
+                self.assertIn("for (String diagnostic : state.diagnostics())", source)
+
+
 if __name__ == "__main__":
     unittest.main()
