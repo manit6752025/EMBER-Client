@@ -17,7 +17,10 @@ public final class EmberFabricClient26 implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath("emberclient", "main"));
     private static KeyMapping toggleHud;
+    private static KeyMapping openGui;
     private static boolean hudEnabled = true;
+
+    static void toggleHud() { hudEnabled = !hudEnabled; }
 
     @Override
     public void onInitializeClient() {
@@ -28,8 +31,15 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                 CATEGORY
         ));
 
+        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.open_gui",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_F7,
+                CATEGORY
+        ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleHud.consumeClick()) hudEnabled = !hudEnabled;
+            while (openGui.consumeClick()) client.gui.setScreen(new EmberClickScreen26());
         });
 
         HudElementRegistry.addLast(
