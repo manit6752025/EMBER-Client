@@ -22,7 +22,7 @@ The active product plan is tracked in [ROADMAP.md](ROADMAP.md), covering 270 imp
 
 A single Fabric JAR is not assumed to work across every Minecraft release. EMBER uses a shared core plus isolated version adapters. Each adapter is built and tested against its exact Minecraft, Fabric Loader, Fabric API, mappings and Java toolchain combination.
 
-The 1.21.8 adapter is the feature-rich baseline. 1.21.9–1.21.11 have separate source/build targets carrying the current feature implementation. 26.1.2, 26.2 and 26.3 have separate unobfuscated bootstrap adapters; their full GUI/input/HUD feature parity is still being ported. Each target must pass its own CI build and launch smoke test before it is advertised as supported.
+The 1.21.8 adapter is the feature-rich baseline. 1.21.9–1.21.11 have separate source/build targets carrying the current feature implementation. 26.1.2, 26.2 and 26.3 have separate unobfuscated adapters with native key mappings, GUI, HUD, effects, CPS and inventory overview. All seven modern Fabric targets and the Forge 1.8.9 adapter pass their compile jobs; clean-instance launch and interaction smoke tests remain outstanding.
 
 ## Repository layout
 
@@ -120,10 +120,10 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 ### Version adapter status
 
 - **1.21.8:** feature-rich baseline; CI build verified.
-- **1.21.9–1.21.11:** separate adapter source/build targets; input API migration applied after CI caught the 1.21.9 changes, recheck pending.
+- **1.21.9–1.21.11:** separate adapters; CI builds verified after the 1.21.9 rendering API adjustment.
 - **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; all three CI builds pass, but launch smoke tests and full feature parity remain outstanding.
 
-The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes and an R hold-mode focus module. The 1.21.x adapters additionally include a draggable live hotbar inventory overview (F4). Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
+The 26.x control adapter now includes native P effect tracking, O CPS, F6 master HUD, F7 ClickGUI, F8 FPS, F9 coordinates, F10 keystrokes, F11 inventory overview and an R hold-mode focus module. The 1.21.x adapters additionally include a draggable live hotbar inventory overview (F4). Its local CLI supports `.ember features`, `.ember bind <id> <key>`, `.ember toggle <id>` and `.ember mode <id> <toggle|hold>`. Symbolic key names include A–Z, 0–9, F1–F12, SPACE, arrows and common modifiers. Full parity with the 1.21.x client is still in progress.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
 
