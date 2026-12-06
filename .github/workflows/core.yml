@@ -65,6 +65,7 @@ jobs:
           path: |
             fabric/1.21.8/build/libs/*.jar
             !fabric/1.21.8/build/libs/*-sources.jar
+            !fabric/1.21.8/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-1-21-9:
@@ -93,6 +94,7 @@ jobs:
           path: |
             fabric/1.21.9/build/libs/*.jar
             !fabric/1.21.9/build/libs/*-sources.jar
+            !fabric/1.21.9/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-26-3:
@@ -119,6 +121,7 @@ jobs:
           path: |
             fabric/26.3/build/libs/*.jar
             !fabric/26.3/build/libs/*-sources.jar
+            !fabric/26.3/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-26-1-2:
@@ -145,6 +148,7 @@ jobs:
           path: |
             fabric/26.1.2/build/libs/*.jar
             !fabric/26.1.2/build/libs/*-sources.jar
+            !fabric/26.1.2/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-26-2:
@@ -171,6 +175,7 @@ jobs:
           path: |
             fabric/26.2/build/libs/*.jar
             !fabric/26.2/build/libs/*-sources.jar
+            !fabric/26.2/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-1-21-10:
@@ -199,6 +204,7 @@ jobs:
           path: |
             fabric/1.21.10/build/libs/*.jar
             !fabric/1.21.10/build/libs/*-sources.jar
+            !fabric/1.21.10/build/libs/*-dev.jar
           if-no-files-found: error
 
   fabric-1-21-11:
@@ -227,6 +233,7 @@ jobs:
           path: |
             fabric/1.21.11/build/libs/*.jar
             !fabric/1.21.11/build/libs/*-sources.jar
+            !fabric/1.21.11/build/libs/*-dev.jar
           if-no-files-found: error
 
   lab-isolation:
