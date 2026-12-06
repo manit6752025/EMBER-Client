@@ -22,7 +22,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [x] F007 Module registry and metadata
 - [x] F008 Typed settings model
 - [ ] F009 Setting validation and migrations
-- [ ] F010 Lifecycle-safe event bus
+- [x] F010 Lifecycle-safe event bus
 - [ ] F011 Tick/render/input/world event abstractions
 - [ ] F012 Atomic config persistence
 - [ ] F013 Profile storage and switching
@@ -313,4 +313,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and now has per-version build jobs for 1.21.8–1.21.11 plus 26.1.2, 26.2 and 26.3; these new adapter builds are pending validation. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
+The repository now has a Java shared core, validated settings, module registry, lifecycle-safe event bus, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and now has per-version build jobs for 1.21.8–1.21.11 plus 26.1.2, 26.2 and 26.3; these new adapter builds are pending validation. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
