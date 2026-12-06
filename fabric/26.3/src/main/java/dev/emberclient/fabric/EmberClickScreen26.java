@@ -10,6 +10,8 @@ import net.minecraft.network.chat.Component;
 public final class EmberClickScreen26 extends Screen {
     private static final int PANEL_WIDTH = 540;
     private static final int PANEL_HEIGHT = 350;
+    private static final String[] CATEGORIES = {"ALL", "HUD", "INFO", "MINIGAME", "ACCESSIBILITY"};
+    private String selectedCategory = "ALL";
 
     public EmberClickScreen26() {
         super(Component.literal("EMBER Client"));
@@ -20,6 +22,8 @@ public final class EmberClickScreen26 extends Screen {
                 ? "HOLD" : (feature.toggled ? "ON" : "OFF");
         return Component.literal(feature.name + "  [" + state + "]  ·  " + EmberFeatures26.keyName(feature));
     }
+
+    private void rebuildWidgets() { clearWidgets(); init(); }
 
     private void addFeatureButton(EmberFeatures26.Feature feature, int x, int y) {
         addRenderableWidget(Button.builder(featureLabel(feature), button -> {
@@ -36,11 +40,19 @@ public final class EmberClickScreen26 extends Screen {
     protected void init() {
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
+        for (int i = 0; i < CATEGORIES.length; i++) {
+            String category = CATEGORIES[i];
+            final String selected = category;
+            addRenderableWidget(Button.builder(Component.literal((selectedCategory.equals(category) ? "◆ " : "") + category),
+                    button -> { selectedCategory = selected; rebuildWidgets(); })
+                    .bounds(left + 16 + i * 102, top + 78, 96, 22).build());
+        }
         int index = 0;
         for (EmberFeatures26.Feature feature : EmberFeatures26.all()) {
+            if (!selectedCategory.equals("ALL") && !feature.category.equals(selectedCategory)) continue;
             int column = index % 3;
             int row = index / 3;
-            addFeatureButton(feature, left + 18 + column * 168, top + 92 + row * 35);
+            addFeatureButton(feature, left + 18 + column * 168, top + 108 + row * 35);
             index++;
         }
         addRenderableWidget(Button.builder(Component.literal("Close"), button ->
@@ -59,7 +71,7 @@ public final class EmberClickScreen26 extends Screen {
         graphics.text(Minecraft.getInstance().font, "EMBER  /  CONTROL CENTRE",
                 left + 18, top + 22, 0xFFF7F4FF, true);
         graphics.text(Minecraft.getInstance().font,
-                "Every installed module · click a toggle to enable or disable · HOLD modules switch to toggle mode",
+                "Choose a category · click a module to enable or disable · HOLD modules switch to toggle mode",
                 left + 18, top + 43, 0xFF91A0B8, true);
         graphics.text(Minecraft.getInstance().font,
                 "F6 master HUD  ·  F7 ClickGUI  ·  .ember help for commands and keybinds",
