@@ -133,12 +133,13 @@ public final class EmberFabricClient implements ClientModInitializer {
                 }
             }
             case "features", "list", "modules" -> {
-                StringBuilder names = new StringBuilder("§dEMBER §7modules: ");
+                client.player.sendMessage(Text.literal("§dEMBER §7module status:"), false);
                 for (EmberFeatures.Feature feature : EmberFeatures.all()) {
-                    if (names.length() > 24) names.append("§7, ");
-                    names.append("§f").append(feature.id);
+                    String state = feature.mode == EmberFeatures.Mode.HOLD
+                            ? "HOLD" : (feature.toggled ? "ON" : "OFF");
+                    client.player.sendMessage(Text.literal(" §f" + feature.id + " §7[" + state + "]  " 
+                            + EmberFeatures.keyName(feature) + "  ·  " + feature.category), false);
                 }
-                client.player.sendMessage(Text.literal(names.toString()), false);
             }
             case "toggle", "on", "off" -> {
                 if (args.length < 3) {
