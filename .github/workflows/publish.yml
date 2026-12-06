@@ -54,8 +54,8 @@ jobs:
           path: release-artifacts/*.jar
           if-no-files-found: error
 
-  publish:
-    name: Publish to Modrinth and CurseForge
+  publish-1-21:
+    name: Publish Java 1.21.x adapters
     needs: build
     if: startsWith(github.ref, 'refs/tags/') && (github.event_name != 'workflow_dispatch' || inputs.dry_run != true)
     runs-on: ubuntu-latest
@@ -84,7 +84,7 @@ jobs:
             echo "::error::CURSEFORGE_PROJECT_ID repository variable is required when CurseForge publishing is enabled."
             exit 1
           fi
-      - name: Publish through mc-publish
+      - name: Publish Java 1.21.x files
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
@@ -92,9 +92,9 @@ jobs:
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          files: release-artifacts/*.jar
-          name: EMBER Client ${{ github.ref_name }}
-          version: ${{ github.ref_name }}
+          files: release-artifacts/ember-client-fabric-1.21.*.jar
+          name: EMBER Client ${{ github.ref_name }} (1.21.x)
+          version: ${{ github.ref_name }}-1.21.x
           version-type: ${{ contains(github.ref_name, 'alpha') && 'alpha' || contains(github.ref_name, 'beta') && 'beta' || 'release' }}
           github-prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
           changelog: "See the GitHub release notes for this build."
@@ -102,5 +102,60 @@ jobs:
           environment: client
           game-versions: |
             1.21.8
+            1.21.9
+            1.21.10
+            1.21.11
           java: |
             21
+
+  publish-26:
+    name: Publish Java 26.x adapters
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') && (github.event_name != 'workflow_dispatch' || inputs.dry_run != true)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ember-release-artifacts
+          path: release-artifacts
+      - name: Validate publishing configuration
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+        run: |
+          if [ -z "$MODRINTH_TOKEN" ] && [ -z "$CURSEFORGE_TOKEN" ]; then
+            echo "::error::Configure MODRINTH_TOKEN and/or CURSEFORGE_TOKEN before publishing."
+            exit 1
+          fi
+          if [ -n "$MODRINTH_TOKEN" ] && [ -z "$MODRINTH_PROJECT_ID" ]; then
+            echo "::error::MODRINTH_PROJECT_ID repository variable is required when Modrinth publishing is enabled."
+            exit 1
+          fi
+          if [ -n "$CURSEFORGE_TOKEN" ] && [ -z "$CURSEFORGE_PROJECT_ID" ]; then
+            echo "::error::CURSEFORGE_PROJECT_ID repository variable is required when CurseForge publishing is enabled."
+            exit 1
+          fi
+      - name: Publish Java 26.x files
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: release-artifacts/ember-client-fabric-26.*.jar
+          name: EMBER Client ${{ github.ref_name }} (26.x)
+          version: ${{ github.ref_name }}-26.x
+          version-type: ${{ contains(github.ref_name, 'alpha') && 'alpha' || contains(github.ref_name, 'beta') && 'beta' || 'release' }}
+          github-prerelease: ${{ contains(github.ref_name, 'alpha') || contains(github.ref_name, 'beta') }}
+          changelog: "See the GitHub release notes for this build."
+          loaders: fabric
+          environment: client
+          game-versions: |
+            26.1.2
+            26.2
+            26.3
+          java: |
+            25
