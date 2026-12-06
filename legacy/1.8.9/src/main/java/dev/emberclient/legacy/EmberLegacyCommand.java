@@ -14,7 +14,7 @@ public final class EmberLegacyCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(ICommandSender sender) {
-        return "/ember <gui|fps|coords>";
+        return "/ember <gui|fps|coords|direction>";
     }
 
     @Override
@@ -31,6 +31,11 @@ public final class EmberLegacyCommand extends CommandBase {
         if ("coords".equalsIgnoreCase(args[0])) {
             EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
             notifyOperators(sender, this, "EMBER coordinate HUD: %s", EmberLegacy189.coordinatesEnabled ? "ON" : "OFF");
+            return;
+        }
+        if ("direction".equalsIgnoreCase(args[0])) {
+            EmberLegacy189.directionEnabled = !EmberLegacy189.directionEnabled;
+            notifyOperators(sender, this, "EMBER direction HUD: %s", EmberLegacy189.directionEnabled ? "ON" : "OFF");
             return;
         }
         throw new WrongUsageException(getCommandUsage(sender));
