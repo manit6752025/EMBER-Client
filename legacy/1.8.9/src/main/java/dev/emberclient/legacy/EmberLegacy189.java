@@ -61,12 +61,18 @@ public final class EmberLegacy189 {
         }
         try {
             int version = 0;
+            String feature = null;
             for (String line : Files.readAllLines(configPath, StandardCharsets.UTF_8)) {
-                String value = line.trim();
-                if (value.startsWith("version:")) version = Integer.parseInt(value.substring(8).trim());
-                else if (value.startsWith("fps:")) fpsEnabled = Boolean.parseBoolean(value.substring(4).trim());
-                else if (value.startsWith("coords:")) coordinatesEnabled = Boolean.parseBoolean(value.substring(7).trim());
-                else if (value.startsWith("direction:")) directionEnabled = Boolean.parseBoolean(value.substring(10).trim());
+                if (line.isBlank() || line.trim().startsWith("#")) continue;
+                if (line.startsWith("version:")) version = Integer.parseInt(line.substring(8).trim());
+                else if (line.startsWith("  ") && !line.startsWith("    ") && line.trim().endsWith(":")) {
+                    feature = line.trim().substring(0, line.trim().length() - 1);
+                } else if (line.startsWith("    ") && feature != null && line.trim().startsWith("enabled:")) {
+                    boolean enabled = Boolean.parseBoolean(line.trim().substring(8).trim());
+                    if ("fps".equals(feature)) fpsEnabled = enabled;
+                    if ("coords".equals(feature)) coordinatesEnabled = enabled;
+                    if ("direction".equals(feature)) directionEnabled = enabled;
+                }
             }
             if (version != 1) {
                 fpsEnabled = true;
@@ -89,8 +95,10 @@ public final class EmberLegacy189 {
         try {
             Files.createDirectories(configPath.getParent());
             temporary = Files.createTempFile(configPath.getParent(), "ember-legacy-", ".tmp");
-            String yaml = "# EMBER Forge 1.8.9 settings\\nversion: 1\\nfps: " + fpsEnabled
-                    + "\\ncoords: " + coordinatesEnabled + "\\ndirection: " + directionEnabled + "\\n";
+            String yaml = "# EMBER Forge 1.8.9 settings\\nversion: 1\\nfeatures:\\n"
+                    + "  fps:\\n    enabled: " + fpsEnabled + "\\n"
+                    + "  coords:\\n    enabled: " + coordinatesEnabled + "\\n"
+                    + "  direction:\\n    enabled: " + directionEnabled + "\\n";
             Files.write(temporary, yaml.getBytes(StandardCharsets.UTF_8));
             try {
                 Files.move(temporary, configPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
