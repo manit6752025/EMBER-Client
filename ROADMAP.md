@@ -79,7 +79,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F060 Armor and durability HUD
 - [ ] F061 Held item and cooldown HUD
 - [x] F062 Potion/status effect tracker
-- [ ] F063 Inventory overview
+- [~] F063 Inventory overview
 - [ ] F064 Equipment comparison
 - [ ] F065 Chat timestamps and filters
 - [ ] F066 Chat scale/readability
@@ -197,7 +197,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [~] F170 Verify 26.2 adapter when official tooling is available
 - [~] F171 Verify 26.3 adapter when official tooling is available
 - [ ] F172 Per-version dependency/mapping locks
-- [~] F173 Per-version compile matrix
+- [x] F173 Per-version compile matrix
 - [ ] F174 Per-version unit tests
 - [ ] F175 Per-version launch smoke tests
 - [ ] F176 Per-version GUI screenshot tests
@@ -256,11 +256,11 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F225 Publish only tested artifacts
 
 ## Phase 9 — Quality and security (F226–F250)
-- [ ] F226 Java 21 CI build/test
-- [ ] F227 Java 22 CI build/test
-- [ ] F228 Java 23 CI build/test
-- [ ] F229 Java 24 CI build/test
-- [ ] F230 Java 25 CI build/test
+- [x] F226 Java 21 CI build/test
+- [x] F227 Java 22 CI build/test
+- [x] F228 Java 23 CI build/test
+- [x] F229 Java 24 CI build/test
+- [x] F230 Java 25 CI build/test
 - [ ] F231 Formatting/static analysis
 - [ ] F232 Dependency vulnerability scanning
 - [ ] F233 CodeQL/static security analysis
@@ -304,6 +304,18 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F269 Deprecation policy
 - [ ] F270 Long-term maintenance plan
 
+## Phase 11 — Legacy compatibility and expanded in-game HUD (F271–F280)
+- [x] F271 Isolated Forge 1.8.9 adapter project and client entrypoint
+- [~] F272 Legacy FPS/coordinate HUD, key toggles and local control GUI (compile verified; launch test pending)
+- [x] F273 Java 8 / Gradle 2.14.1 legacy build verification
+- [ ] F274 Forge 1.8.9 clean-instance launch and interaction smoke test
+- [~] F275 Multi-version release pipeline for Forge 1.8.9 and Fabric 1.21.8–26.3
+- [ ] F276 Create and export a genuine Bedrock practice world
+- [ ] F277 Validate .mcworld import on supported Bedrock versions
+- [~] F278 Live hotbar inventory overview across modern adapters
+- [~] F279 Inventory HUD position persistence and editor integration
+- [ ] F280 Automated inventory HUD render/interaction regression tests
+
 ## Delivery gates
 1. Foundation: tests pass and a real Fabric client launches.
 2. GUI: ClickGUI, settings, profiles and HUD editor work in-game and persist.
@@ -313,4 +325,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository now has a Java shared core, validated settings, module registry, lifecycle-safe event bus, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor/session HUDs with saved drag-and-drop layout editor, and a visible-sidebar BedWars parser plus HUD and status command, and local session time/death tracking. CI covers Java 21–25 and now has per-version build jobs for 1.21.8–1.21.11 plus 26.1.2, 26.2 and 26.3; these new adapter builds are pending validation. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
+The repository has a Java shared core, lifecycle-safe event bus, module registry, validated settings, session statistics, searchable dark ClickGUI, local .ember commands, toggle/hold keybinds, atomic profiles, draggable HUD layouts, visible-scoreboard BedWars parsing and HUDs for FPS, coordinates, keystrokes, ping, clock, sprint, armour, effects, CPS, session stats and a live hotbar inventory overview. CI passed on Java 21–25, all seven modern Fabric adapters (1.21.8–1.21.11, 26.1.2, 26.2 and 26.3), the new Forge 1.8.9 adapter on Java 8, resource-pack generation and private-lab isolation/YAML tests. The separate full-release workflow is being prepared; the historical v0.0.1 GitHub prerelease already exists. A real Minecraft launch/interaction smoke test is still required, and no genuine Bedrock world or .mcworld has been supplied yet.
