@@ -83,6 +83,7 @@ public final class EmberLegacy189 {
                 fpsEnabled = true;
                 coordinatesEnabled = true;
                 directionEnabled = true;
+                worldInfoEnabled = false;
             }
             lastConfigState = configState();
         } catch (IOException | NumberFormatException exception) {
@@ -103,7 +104,8 @@ public final class EmberLegacy189 {
             String yaml = "# EMBER Forge 1.8.9 settings\nversion: 1\nfeatures:\n"
                     + "  fps:\n    enabled: " + fpsEnabled + "\n"
                     + "  coords:\n    enabled: " + coordinatesEnabled + "\n"
-                    + "  direction:\n    enabled: " + directionEnabled + "\n";
+                    + "  direction:\n    enabled: " + directionEnabled + "\n"
+                    + "  world_info:\n    enabled: " + worldInfoEnabled + "\n";
             Files.write(temporary, yaml.getBytes(StandardCharsets.UTF_8));
             try {
                 Files.move(temporary, configPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
