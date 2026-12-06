@@ -206,6 +206,10 @@ final class EmberFeatures26 {
         save(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
     }
 
+    static void saveNow() {
+        save(Minecraft.getInstance().gameDirectory.toPath().resolve("config/ember/client.yml"));
+    }
+
     private static void save(java.nio.file.Path path) {
         StringBuilder yaml = new StringBuilder("# EMBER client settings.\nversion: 1\nfeatures:\n");
         for (Feature feature : FEATURES) yaml.append("  ").append(feature.id).append(":\n")
