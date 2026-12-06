@@ -37,6 +37,7 @@ public final class EmberFabricClient implements ClientModInitializer {
 
             if (client.currentScreen == null) EmberFeatures.tick(window);
             EmberBedWars.tick(client);
+            EmberSessionTracker.tick(client);
         });
 
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> {
@@ -64,7 +65,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember bedwars | .ember toggle <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember bedwars | .ember stats | .ember toggle <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
@@ -74,6 +75,10 @@ public final class EmberFabricClient implements ClientModInitializer {
                 else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
             }
             case "profile" -> handleProfileCommand(client, args);
+            case "stats" -> {
+                var stats = EmberSessionTracker.snapshot();
+                client.player.sendMessage(Text.literal("§dEMBER §fSession §7time=" + EmberSessionTracker.elapsedSeconds() + "s deaths=" + stats.deaths() + " kills=" + stats.kills()), false);
+            }
             case "bedwars" -> {
                 var state = EmberBedWars.snapshot();
                 String time = state.secondsRemaining().map(seconds -> String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)).orElse("unknown");
