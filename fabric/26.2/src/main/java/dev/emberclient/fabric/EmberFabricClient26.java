@@ -138,7 +138,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
         if (client.player == null) return;
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            reply("EMBER commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember toggle <id> | .ember mode <id> <toggle|hold>");
+            reply("EMBER commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember toggle <id> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name]");
             return;
         }
         switch (args[1].toLowerCase(java.util.Locale.ROOT)) {
