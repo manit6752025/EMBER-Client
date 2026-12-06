@@ -137,6 +137,6 @@ public final class EmberFabricClient26 implements ClientModInitializer {
 
     private static void reply(String message) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player != null) client.player.displayClientMessage(Component.literal("EMBER  ·  " + message), false);
+        if (client.player != null) client.player.sendSystemMessage(Component.literal("EMBER  ·  " + message));
     }
 }
