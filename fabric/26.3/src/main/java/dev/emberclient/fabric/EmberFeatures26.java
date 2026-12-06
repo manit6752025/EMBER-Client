@@ -28,10 +28,12 @@ final class EmberFeatures26 {
     }
 
     private static final List<Feature> FEATURES = new ArrayList<>();
+    private static InputConstants.Type inputType;
     private EmberFeatures26() { }
 
     static void initialize(KeyMapping.Category category, InputConstants.Type inputType) {
         FEATURES.clear();
+        EmberFeatures26.inputType = inputType;
         register(category, inputType, "fps", "FPS Counter", InputConstants.KEY_F8, Mode.TOGGLE, true);
         register(category, inputType, "coords", "Coordinates", InputConstants.KEY_F9, Mode.TOGGLE, false);
         register(category, inputType, "keystrokes", "Keystrokes", InputConstants.KEY_F10, Mode.TOGGLE, false);
@@ -75,6 +77,53 @@ final class EmberFeatures26 {
         if (feature == null) return false;
         feature.mode = mode;
         return true;
+    }
+
+    static boolean bind(String id, String symbolicKey) {
+        Feature feature = get(id);
+        int keyCode = parseKey(symbolicKey);
+        if (feature == null || keyCode < 0 || keyCode == InputConstants.KEY_F6 || keyCode == InputConstants.KEY_F7) {
+            return false;
+        }
+        InputConstants.Key key = inputType.getOrCreate(keyCode);
+        for (Feature other : FEATURES) {
+            if (other != feature && other.key.getKey().equals(key)) return false;
+        }
+        feature.key.setKey(key);
+        return true;
+    }
+
+    static String keyName(Feature feature) {
+        return feature.key.getTranslatedKeyMessage().getString();
+    }
+
+    private static int parseKey(String value) {
+        String key = value.toUpperCase(java.util.Locale.ROOT);
+        if (key.length() == 1) {
+            char character = key.charAt(0);
+            if (character >= 'A' && character <= 'Z') return InputConstants.KEY_A + character - 'A';
+            if (character >= '0' && character <= '9') return InputConstants.KEY_0 + character - '0';
+        }
+        if (key.matches("F([1-9]|1[0-2])")) {
+            return InputConstants.KEY_F1 + Integer.parseInt(key.substring(1)) - 1;
+        }
+        return switch (key) {
+            case "SPACE" -> InputConstants.KEY_SPACE;
+            case "TAB" -> InputConstants.KEY_TAB;
+            case "ESC", "ESCAPE" -> InputConstants.KEY_ESCAPE;
+            case "ENTER" -> InputConstants.KEY_RETURN;
+            case "UP" -> InputConstants.KEY_UP;
+            case "DOWN" -> InputConstants.KEY_DOWN;
+            case "LEFT" -> InputConstants.KEY_LEFT;
+            case "RIGHT" -> InputConstants.KEY_RIGHT;
+            case "LSHIFT" -> InputConstants.KEY_LSHIFT;
+            case "RSHIFT" -> InputConstants.KEY_RSHIFT;
+            case "LCTRL", "LCONTROL" -> InputConstants.KEY_LCONTROL;
+            case "RCTRL", "RCONTROL" -> InputConstants.KEY_RCONTROL;
+            case "LALT" -> InputConstants.KEY_LALT;
+            case "RALT" -> InputConstants.KEY_RALT;
+            default -> -1;
+        };
     }
 
     static void set(String id, boolean enabled) {
