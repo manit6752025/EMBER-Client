@@ -22,6 +22,7 @@ services:
       TZ: "UTC"
     volumes:
       - ./data:/data
+      - ./server.properties:/data/server.properties
       # Put only trusted, operator-approved anti-cheat test plugins here.
       - ./plugins:/data/plugins:ro
     security_opt:
