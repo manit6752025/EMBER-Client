@@ -323,7 +323,7 @@ These are the next product priorities. They are planned until implemented and ve
 - [ ] F291 Unified account/profile manager with safe local session handling and no credential logging
 - [ ] F292 In-game command registry with help, completion, argument validation and aliases
 - [ ] F293 ClickGUI window docking, pinning, resizing and persisted layout
-- [ ] F294 Versioned YAML client configuration with schema validation, atomic writes and properties migration
+- [~] F294 Versioned YAML client configuration for modern 1.21.x adapters; schema validation, atomic writes and properties migration implemented, 26.x/1.8.9 parity pending
 - [ ] F295 User-controlled proxy profiles using supported Java networking APIs and clear connection status
 - [ ] F296 Addon API with explicit permissions, compatibility metadata and untrusted-addon warnings
 - [ ] F297 Module library expansion for HUD, accessibility, information and private-world practice
