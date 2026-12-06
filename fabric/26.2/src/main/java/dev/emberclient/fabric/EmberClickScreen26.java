@@ -44,6 +44,7 @@ public final class EmberClickScreen26 extends Screen {
         addFeatureButton("effects", left + 222, top + 154);
         addFeatureButton("inventory", left + 24, top + 190);
         addFeatureButton("direction", left + 222, top + 190);
+        addFeatureButton("armor", left + 24, top + 226);
         addRenderableWidget(Button.builder(Component.literal("Close"), button ->
                 Minecraft.getInstance().gui.setScreen(null)
         ).bounds(left + 160, top + 270, 100, 26).build());
