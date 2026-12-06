@@ -110,6 +110,6 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 
 - **1.21.8:** feature-rich baseline; CI build verified.
 - **1.21.9–1.21.11:** separate adapter source and build targets; CI verification pending.
-- **26.1.2 / 26.2 / 26.3:** separate unobfuscated HUD bootstraps; full client feature parity pending because 26.x uses new rendering and SDL input APIs.
+- **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; full feature parity pending because 26.x uses new rendering and SDL input APIs.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and verification status.
