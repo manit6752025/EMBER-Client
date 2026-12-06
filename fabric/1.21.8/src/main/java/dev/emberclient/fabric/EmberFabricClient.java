@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -203,7 +204,8 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         if (EmberFeatures.enabled("armor", window)) {
             int armorY = y;
-            for (var stack : client.player.getArmorItems()) {
+            for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                var stack = client.player.getEquippedStack(slot);
                 if (!stack.isEmpty()) {
                     int remaining = stack.getMaxDamage() - stack.getDamage();
                     context.drawTextWithShadow(client.textRenderer, stack.getName().getString() + "  " + remaining + " left", 8, armorY, 0xFFD5DDF0);
