@@ -73,6 +73,7 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | O | Toggle left/right clicks-per-second HUD |
 | F6 | Toggle FPS counter |
 | F7 | Toggle coordinates |
+| F5 | Toggle cardinal direction and yaw HUD |
 | F8 | Toggle keystrokes HUD |
 | F9 | Toggle ping HUD |
 | F10 | Toggle local clock |
@@ -150,7 +151,7 @@ To create the first release, open **Actions â†’ Build and release EMBER v0.0.1 â
 
 ## Forge 1.8.9 adapter
 
-The separate `legacy/1.8.9` project targets Forge 11.15.1.2318 with Java 8 and Gradle 2.14.1. Its initial implementation includes an FPS HUD, coordinate HUD, F6/F7 toggles, a small non-pausing control screen and the local `/ember` command. It is intentionally isolated from modern Fabric builds and is not advertised as supported until its legacy CI build and in-game launch test pass.
+The separate `legacy/1.8.9` project targets Forge 11.15.1.2318 with Java 8 and Gradle 2.14.1. It includes FPS, coordinate and cardinal direction/yaw HUDs (F6/F7/F5), a small non-pausing control screen, and `/ember gui|fps|coords|direction` commands. It still needs a real 1.8.9 launch and interaction test. It is intentionally isolated from modern Fabric builds and is not advertised as supported until its legacy CI build and in-game launch test pass.
 
 ## Private lab YAML
 
