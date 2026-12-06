@@ -39,6 +39,7 @@ final class EmberFeatures {
 
     private static final Map<String, Feature> FEATURES = new LinkedHashMap<>();
     private static final Map<Integer, Boolean> KEY_STATES = new LinkedHashMap<>();
+    private static Path activeConfigPath;
 
     static {
         register(new Feature("fps", "FPS Counter", "Live frame-rate display", "HUD", GLFW.GLFW_KEY_F6, Mode.TOGGLE));
@@ -77,13 +78,15 @@ final class EmberFeatures {
     }
 
     static void tick(long window) {
+        boolean changed = false;
         for (Feature feature : FEATURES.values()) {
             if (feature.mode != Mode.TOGGLE || feature.key == GLFW.GLFW_KEY_UNKNOWN) continue;
             boolean down = GLFW.glfwGetKey(window, feature.key) == GLFW.GLFW_PRESS;
             boolean wasDown = KEY_STATES.getOrDefault(feature.key, false);
-            if (down && !wasDown) feature.toggled = !feature.toggled;
+            if (down && !wasDown) { feature.toggled = !feature.toggled; changed = true; }
             KEY_STATES.put(feature.key, down);
         }
+        if (changed && activeConfigPath != null) save(activeConfigPath);
     }
 
     static Feature keyConflict(int key, String exceptId) {
@@ -206,6 +209,7 @@ final class EmberFeatures {
     }
 
     static void load(Path path) {
+        activeConfigPath = path;
         if (Files.isRegularFile(path)) {
             loadYaml(path);
             return;
