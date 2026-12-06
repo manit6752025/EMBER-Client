@@ -5,26 +5,26 @@
 The core test suite runs on JDK 21, 22, 23, 24 and 25 in CI.
 
 ```bash
-./gradlew -Pinclude_fabric=false :common:test
+gradle -Pinclude_fabric=false :common:test
 ```
 
 ## Fabric adapters
 
-The 1.21.x adapters compile Java 21 bytecode. Loom 1.19.7 currently runs on JDK 25, so use a JDK 25 Gradle runtime with a JDK 21 toolchain installed.
+Install Gradle 9.9.1 and a JDK 25 runtime. The 1.21.x adapters compile Java 21 bytecode. Loom 1.19.7 currently runs on JDK 25, so use a JDK 25 Gradle runtime with a JDK 21 toolchain installed.
 
 ```bash
-./gradlew :fabric-1_21_8:build
-./gradlew :fabric-1_21_9:build
-./gradlew :fabric-1_21_10:build
-./gradlew :fabric-1_21_11:build
+gradle :fabric-1_21_8:build
+gradle :fabric-1_21_9:build
+gradle :fabric-1_21_10:build
+gradle :fabric-1_21_11:build
 ```
 
 The 26.x adapters use the unobfuscated Loom plugin family and Java 25 bytecode:
 
 ```bash
-./gradlew :fabric-26_1_2:build
-./gradlew :fabric-26_2:build
-./gradlew :fabric-26_3:build
+gradle :fabric-26_1_2:build
+gradle :fabric-26_2:build
+gradle :fabric-26_3:build
 ```
 
 The 26.x targets currently have their own SDL-native key mappings, HUD toggle and small control screen. They are not yet feature-equivalent to the 1.21.x client.
@@ -34,7 +34,7 @@ The 26.x targets currently have their own SDL-native key mappings, HUD toggle an
 After building, the Loom run configuration can launch a local development client:
 
 ```bash
-./gradlew :fabric-1_21_8:runClient
+gradle :fabric-1_21_8:runClient
 ```
 
 Use a disposable game directory and test world. The development run is not a release installation. Verify ClickGUI opening, search, module toggles, hold keybinds, profile persistence, HUD dragging and BedWars sidebar parsing manually.
