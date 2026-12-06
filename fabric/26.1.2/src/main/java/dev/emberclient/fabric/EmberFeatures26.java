@@ -44,6 +44,7 @@ final class EmberFeatures26 {
         register(category, inputType, "effects", "Effect Tracker", InputConstants.KEY_P, Mode.TOGGLE, false);
         register(category, inputType, "inventory", "Inventory Overview", InputConstants.KEY_F11, Mode.TOGGLE, false);
         register(category, inputType, "direction", "Direction HUD", InputConstants.KEY_F12, Mode.TOGGLE, false);
+        register(category, inputType, "armor", "Armor Status", InputConstants.KEY_G, Mode.TOGGLE, false);
         register(category, inputType, "focus", "Focus Hold", InputConstants.KEY_R, Mode.HOLD, false);
     }
 
