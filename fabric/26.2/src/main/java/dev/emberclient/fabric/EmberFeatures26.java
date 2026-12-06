@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 
 /** Small 26.x feature registry with native key mappings and hold/toggle state. */
 final class EmberFeatures26 {
