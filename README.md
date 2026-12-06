@@ -94,11 +94,12 @@ Type these in the Minecraft chat:
 .ember profile load bedwars
 .ember profile list
 .ember bedwars
+.ember hud edit
 ```
 
 These are client-side chat commands and are not sent to the server. The command layer is intentionally limited to local client settings and HUD controls.
 
-Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Local profiles can be saved, loaded and listed with `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`; profiles are stored under `config/ember/profiles/` using atomic file replacement. The GUI keybind editor supports press-to-capture and TOGGLE/HOLD modes; conflicting bindings and the reserved Right Shift key are rejected. Symbolic keys include letters, digits, F1–F12, arrows, navigation keys, modifiers and punctuation. Profiles can be saved/loaded from the GUI or CLI. Draggable/resizable HUD editing, profile import/export, per-module settings and full BedWars server templates remain in development. The adapter has passed a CI build, but still needs an actual Minecraft launch and interaction test before release.
+Keybinds and toggle/hold modes can be changed from chat and are saved to `config/ember/keybinds.properties`. Local profiles can be saved, loaded and listed with `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`; profiles are stored under `config/ember/profiles/` using atomic file replacement. The GUI keybind editor supports press-to-capture and TOGGLE/HOLD modes; conflicting bindings and the reserved Right Shift key are rejected. Symbolic keys include letters, digits, F1–F12, arrows, navigation keys, modifiers and punctuation. Profiles can be saved/loaded from the GUI or CLI. Resizable HUD editing, profile import/export, per-module settings and full BedWars server templates remain in development. The drag-and-drop HUD editor is available from the ClickGUI or `.ember hud edit`; positions save to `config/ember/hud.properties`. The adapter has passed a CI build, but still needs an actual Minecraft launch and interaction test before release.
 
 
 ### BedWars visible-state overlay
