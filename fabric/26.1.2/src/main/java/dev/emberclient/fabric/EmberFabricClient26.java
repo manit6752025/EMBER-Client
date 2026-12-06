@@ -84,6 +84,19 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                             y += 12;
                         }
                     }
+                    if (EmberFeatures26.enabled("inventory")) {
+                        graphics.text(client.font, "HOTBAR INVENTORY", 8, y, 0xFF9B7BFF, true);
+                        y += 12;
+                        for (int slot = 0; slot < 9; slot++) {
+                            var stack = client.player.getInventory().getItem(slot);
+                            if (!stack.isEmpty()) {
+                                String item = stack.getHoverName().getString();
+                                graphics.text(client.font, (slot + 1) + ". " + item + "  x" + stack.getCount(),
+                                        8, y, 0xFFD5DDF0, true);
+                                y += 11;
+                            }
+                        }
+                    }
                     if (EmberFeatures26.enabled("focus")) {
                         graphics.text(client.font, "FOCUS  ·  HOLD R", 8, y, 0xFF8FE3B0, true);
                     }
