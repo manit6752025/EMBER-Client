@@ -24,6 +24,7 @@ public final class EmberLegacyGui extends GuiScreen {
         if (button.id == 0) EmberLegacy189.fpsEnabled = !EmberLegacy189.fpsEnabled;
         if (button.id == 1) EmberLegacy189.coordinatesEnabled = !EmberLegacy189.coordinatesEnabled;
         if (button.id == 2) EmberLegacy189.directionEnabled = !EmberLegacy189.directionEnabled;
+        EmberLegacy189.persistSettings();
         if (button.id == 3) {
             mc.displayGuiScreen(null);
             return;
