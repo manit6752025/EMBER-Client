@@ -228,3 +228,17 @@ jobs:
             fabric/1.21.11/build/libs/*.jar
             !fabric/1.21.11/build/libs/*-sources.jar
           if-no-files-found: error
+
+  lab-isolation:
+    name: Private lab isolation checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Validate shell script
+        run: bash -n lab/scripts/check-isolation.sh
+      - name: Validate loopback-only Paper configuration
+        run: |
+          cp lab/.env.example lab/.env
+          sed -i 's/YourMinecraftUsername/EMBERTestUser/' lab/.env
+          bash lab/scripts/check-isolation.sh
