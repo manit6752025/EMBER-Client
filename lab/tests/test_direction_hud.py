@@ -121,6 +121,29 @@ class DirectionHudTests(unittest.TestCase):
         self.assertIn('"  world_info:\\n    enabled: " + worldInfoEnabled', client)
         self.assertIn("World Info:", gui)
 
+
+    def test_memory_monitor_is_registered_and_rendered_on_all_fabric_versions(self):
+        for version in ("1.21.8", "1.21.9", "1.21.10", "1.21.11"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures.java").read_text()
+            client = (base / "EmberFabricClient.java").read_text()
+            screen = (base / "EmberClickScreen.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"memory", "Memory Monitor"', features)
+                self.assertIn('enabled("memory", window)', client)
+                self.assertIn('runtime.maxMemory()', client)
+                self.assertIn('addFeatureButton("memory"', screen)
+        for version in ("26.1.2", "26.2", "26.3"):
+            base = ROOT / "fabric" / version / "src/main/java/dev/emberclient/fabric"
+            features = (base / "EmberFeatures26.java").read_text()
+            client = (base / "EmberFabricClient26.java").read_text()
+            screen = (base / "EmberClickScreen26.java").read_text()
+            with self.subTest(version=version):
+                self.assertIn('"memory", "Memory Monitor"', features)
+                self.assertIn('enabled("memory")', client)
+                self.assertIn('runtime.maxMemory()', client)
+                self.assertIn('addFeatureButton("memory"', screen)
+
     def test_legacy_adapter_registers_and_renders_direction(self):
         base = ROOT / "legacy/1.8.9/src/main/java/dev/emberclient/legacy"
         client = (base / "EmberLegacy189.java").read_text()
