@@ -21,6 +21,7 @@ public final class EmberFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EmberFeatures.load(configPath());
+        EmberHudLayout.load();
 
         HudElementRegistry.addLast(
                 Identifier.of("emberclient", "status_hud"),
@@ -65,11 +66,15 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         String[] args = raw.trim().split("\\s+");
         if (args.length == 1 || "help".equalsIgnoreCase(args[1])) {
-            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember bedwars | .ember stats | .ember toggle <id>"), false);
+            client.player.sendMessage(Text.literal("§dEMBER §7commands: .ember clickgui open | .ember features | .ember bind <id> <key> | .ember mode <id> <toggle|hold> | .ember profile <save|load|list> [name] | .ember bedwars | .ember stats | .ember hud edit | .ember toggle <id>"), false);
             return;
         }
         switch (args[1].toLowerCase()) {
             case "gui" -> client.setScreen(new EmberClickScreen());
+            case "hud" -> {
+                if (args.length > 2 && "edit".equalsIgnoreCase(args[2])) client.setScreen(new EmberHudEditorScreen());
+                else client.player.sendMessage(Text.literal("§cUsage: .ember hud edit"), false);
+            }
             case "clickgui" -> {
                 if (args.length > 2 && "open".equalsIgnoreCase(args[2])) client.setScreen(new EmberClickScreen());
                 else client.player.sendMessage(Text.literal("§cUsage: .ember clickgui open"), false);
@@ -193,43 +198,50 @@ public final class EmberFabricClient implements ClientModInitializer {
         long window = client.getWindow().getHandle();
         int y = 8;
         if (EmberFeatures.enabled("fps", window)) {
+            var position = EmberHudLayout.get("fps", 8, y);
             context.drawTextWithShadow(client.textRenderer,
-                    "EMBER  |  " + client.getCurrentFps() + " FPS", 8, y, 0xFFF2F5FA);
+                    "EMBER  |  " + client.getCurrentFps() + " FPS", position.x(), position.y(), 0xFFF2F5FA);
             y += 12;
         }
         if (EmberFeatures.enabled("coords", window)) {
             var position = client.player.getBlockPos();
+            var layout = EmberHudLayout.get("coords", 8, y);
             context.drawTextWithShadow(client.textRenderer,
                     "XYZ  " + position.getX() + " / " + position.getY() + " / " + position.getZ(),
-                    8, y, 0xFFB8C4D8);
+                    layout.x(), layout.y(), 0xFFB8C4D8);
             y += 12;
         }
         if (EmberFeatures.enabled("focus", window)) {
-            context.drawTextWithShadow(client.textRenderer, "FOCUS", 8, y, 0xFFB69BFF);
+            var layout = EmberHudLayout.get("focus", 8, y);
+            context.drawTextWithShadow(client.textRenderer, "FOCUS", layout.x(), layout.y(), 0xFFB69BFF);
             y += 12;
         }
         if (EmberFeatures.enabled("ping", window)) {
             var network = client.getNetworkHandler();
             var entry = network == null ? null : network.getPlayerListEntry(client.player.getUuid());
             String ping = entry == null ? "Ping: --" : "Ping: " + entry.getLatency() + " ms";
-            context.drawTextWithShadow(client.textRenderer, ping, 8, y, 0xFFB8C4D8);
+            var layout = EmberHudLayout.get("ping", 8, y);
+            context.drawTextWithShadow(client.textRenderer, ping, layout.x(), layout.y(), 0xFFB8C4D8);
             y += 12;
         }
         if (EmberFeatures.enabled("clock", window)) {
-            context.drawTextWithShadow(client.textRenderer, "LOCAL  " + LocalTime.now().withNano(0), 8, y, 0xFFB8C4D8);
+            var layout = EmberHudLayout.get("clock", 8, y);
+            context.drawTextWithShadow(client.textRenderer, "LOCAL  " + LocalTime.now().withNano(0), layout.x(), layout.y(), 0xFFB8C4D8);
             y += 12;
         }
         if (EmberFeatures.enabled("sprint", window) && client.player.isSprinting()) {
-            context.drawTextWithShadow(client.textRenderer, "SPRINT", 8, y, 0xFF8FE3B0);
+            var layout = EmberHudLayout.get("sprint", 8, y);
+            context.drawTextWithShadow(client.textRenderer, "SPRINT", layout.x(), layout.y(), 0xFF8FE3B0);
             y += 12;
         }
         if (EmberFeatures.enabled("armor", window)) {
-            int armorY = y;
+            var armorPosition = EmberHudLayout.get("armor", 8, y);
+            int armorY = armorPosition.y();
             for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                 var stack = client.player.getEquippedStack(slot);
                 if (!stack.isEmpty()) {
                     int remaining = stack.getMaxDamage() - stack.getDamage();
-                    context.drawTextWithShadow(client.textRenderer, stack.getName().getString() + "  " + remaining + " left", 8, armorY, 0xFFD5DDF0);
+                    context.drawTextWithShadow(client.textRenderer, stack.getName().getString() + "  " + remaining + " left", armorPosition.x(), armorY, 0xFFD5DDF0);
                     armorY += 11;
                 }
             }
@@ -243,14 +255,16 @@ public final class EmberFabricClient implements ClientModInitializer {
         if (EmberFeatures.enabled("session", window)) {
             long elapsed = EmberSessionTracker.elapsedSeconds();
             String duration = String.format(java.util.Locale.ROOT, "%02d:%02d:%02d", elapsed / 3600, (elapsed / 60) % 60, elapsed % 60);
-            context.drawTextWithShadow(client.textRenderer, "SESSION " + duration + "  ·  DEATHS " + EmberSessionTracker.snapshot().deaths(), 8, y, 0xFFB8C4D8);
+            var layout = EmberHudLayout.get("session", 8, y);
+            context.drawTextWithShadow(client.textRenderer, "SESSION " + duration + "  ·  DEATHS " + EmberSessionTracker.snapshot().deaths(), layout.x(), layout.y(), 0xFFB8C4D8);
         }
     }
 
     private static void renderBedWars(DrawContext context, MinecraftClient client) {
         var snapshot = EmberBedWars.snapshot();
-        int x = Math.max(8, client.getWindow().getScaledWidth() - 164);
-        int y = 8;
+        var layout = EmberHudLayout.get("bedwars", Math.max(8, client.getWindow().getScaledWidth() - 164), 8);
+        int x = layout.x();
+        int y = layout.y();
         context.fill(x - 6, y - 4, x + 158, y + 78, 0xAA101725);
         context.fill(x - 6, y - 4, x + 158, y - 2, 0xFF9B7BFF);
         context.drawTextWithShadow(client.textRenderer, "BEDWARS  /  " + snapshot.phase().name(), x, y, 0xFFF0EAFE);
@@ -275,8 +289,9 @@ public final class EmberFabricClient implements ClientModInitializer {
     }
 
     private static void renderKeystrokes(DrawContext context, MinecraftClient client, long window) {
-        int x = 8;
-        int y = client.getWindow().getScaledHeight() - 62;
+        var layout = EmberHudLayout.get("keystrokes", 8, client.getWindow().getScaledHeight() - 62);
+        int x = layout.x();
+        int y = layout.y();
         drawKey(context, client, x + 24, y, "W", keyDown(window, GLFW.GLFW_KEY_W));
         drawKey(context, client, x, y + 22, "A", keyDown(window, GLFW.GLFW_KEY_A));
         drawKey(context, client, x + 24, y + 22, "S", keyDown(window, GLFW.GLFW_KEY_S));
