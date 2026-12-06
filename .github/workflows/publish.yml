@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p release-artifacts
-          find . -type f -path '*/build/libs/*' -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} release-artifacts/ \;
+          find . -type f -path '*/build/libs/*' -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-dev.jar' -exec cp {} release-artifacts/ \;
           if ! find release-artifacts -maxdepth 1 -type f -name '*.jar' | grep -q .; then
             echo "::error::No distributable JAR found. A real Fabric adapter must be implemented before publishing."
             exit 1
