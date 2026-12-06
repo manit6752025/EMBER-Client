@@ -27,7 +27,7 @@ public final class EmberClickScreen26 extends Screen {
     @Override
     protected void init() {
         int left = (width - 420) / 2;
-        int top = (height - 290) / 2;
+        int top = (height - 310) / 2;
         addFeatureButton("fps", left + 24, top + 82);
         addFeatureButton("coords", left + 222, top + 82);
         addFeatureButton("keystrokes", left + 24, top + 118);
@@ -43,9 +43,10 @@ public final class EmberClickScreen26 extends Screen {
         addFeatureButton("cps", left + 24, top + 154);
         addFeatureButton("effects", left + 222, top + 154);
         addFeatureButton("inventory", left + 24, top + 190);
+        addFeatureButton("direction", left + 222, top + 190);
         addRenderableWidget(Button.builder(Component.literal("Close"), button ->
                 Minecraft.getInstance().setScreen(null)
-        ).bounds(left + 160, top + 250, 100, 26).build());
+        ).bounds(left + 160, top + 270, 100, 26).build());
     }
 
     @Override
@@ -53,7 +54,7 @@ public final class EmberClickScreen26 extends Screen {
         int left = (width - 420) / 2;
         int top = (height - 290) / 2;
         graphics.fill(0, 0, width, height, 0xA8050810);
-        graphics.fill(left, top, left + 420, top + 290, 0xF0101725);
+        graphics.fill(left, top, left + 420, top + 310, 0xF0101725);
         graphics.fill(left, top, left + 420, top + 3, 0xFF9B7BFF);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.text(Minecraft.getInstance().font, "EMBER  /  CONTROL CENTRE",
