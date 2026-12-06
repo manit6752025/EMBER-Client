@@ -40,16 +40,16 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F025 Architecture and API documentation
 
 ## Phase 1 — Premium GUI (F026–F050)
-- [ ] F026 Premium dark ClickGUI
+- [~] F026 Premium dark ClickGUI
 - [ ] F027 Animated navigation and transitions
 - [ ] F028 Reduced-motion mode
-- [ ] F029 Searchable module browser
-- [ ] F030 Category navigation
+- [~] F029 Searchable module browser
+- [~] F030 Category navigation
 - [ ] F031 Module cards, descriptions and tags
 - [ ] F032 Live setting controls
 - [ ] F033 Setting reset and defaults
-- [ ] F034 Keybind editor
-- [ ] F035 Keybind conflict detection
+- [~] F034 Keybind editor
+- [x] F035 Keybind conflict detection
 - [ ] F036 Draggable HUD editor
 - [ ] F037 HUD resize, anchors and scaling
 - [ ] F038 HUD element visibility controls
@@ -57,7 +57,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F040 Preset themes
 - [ ] F041 In-game notification/toast system
 - [ ] F042 GUI layout persistence
-- [ ] F043 Profile manager
+- [~] F043 Profile manager
 - [ ] F044 Profile import/export
 - [ ] F045 Profile diff, backup and restore
 - [ ] F046 First-run onboarding
@@ -68,15 +68,15 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 
 ## Phase 2 — Core HUD and quality of life (F051–F085)
 - [x] F051 FPS display
-- [ ] F052 Ping display and history
+- [~] F052 Ping display and history
 - [x] F053 Coordinates and facing
 - [ ] F054 Biome/dimension display
-- [ ] F055 Clock and session timer
+- [~] F055 Clock and session timer
 - [ ] F056 Frame-time and memory monitor
 - [ ] F057 Local CPS counter
 - [x] F058 Keystrokes HUD
 - [ ] F059 Sprint/sneak indicators
-- [ ] F060 Armor and durability HUD
+- [~] F060 Armor and durability HUD
 - [ ] F061 Held item and cooldown HUD
 - [ ] F062 Potion/status effect tracker
 - [ ] F063 Inventory overview
@@ -104,8 +104,8 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F085 Per-server visual profiles
 
 ## Phase 3 — BedWars and minigames (F086–F120)
-- [ ] F086 BedWars match HUD
-- [ ] F087 Configurable scoreboard parser
+- [~] F086 BedWars match HUD
+- [~] F087 Configurable scoreboard parser
 - [ ] F088 Team roster/status from visible game data
 - [ ] F089 Bed status from explicit scoreboard/chat signals
 - [ ] F090 Match phase and timer
@@ -128,7 +128,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F107 Build Battle HUD preset
 - [ ] F108 Arcade/minigame HUD presets
 - [ ] F109 Generic scoreboard templates
-- [ ] F110 Parser fixture suite
+- [x] F110 Parser fixture suite
 - [ ] F111 Unknown-state handling and parser diagnostics
 - [ ] F112 Practice drills and goals
 - [ ] F113 Local aim trainer
@@ -313,4 +313,4 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 6. Bedrock: a valid world imports successfully; Java code is never presented as a Bedrock mod.
 
 ## Current verified baseline
-The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable ClickGUI in active development, local .ember commands, persistent toggle/hold keybinds, local profiles, a visible-state BedWars scoreboard parser with fixtures, CI and a Bedrock packaging helper. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
+The repository now has a Java shared core, validated settings, module registry, session statistics, a Fabric 1.21.8 client adapter, a dark searchable categorized ClickGUI, local .ember commands, persistent toggle/hold keybinds with conflict checks, atomic local profiles, FPS/coordinates/keystrokes/ping/clock/sprint/armor HUDs, and a visible-sidebar BedWars parser plus HUD and status command. CI covers Java 21–25 and the Fabric 1.21.8 adapter. The Fabric build is CI-checked, but a real Minecraft launch and in-game interaction test are still required. No release has been published and no .mcworld exists yet.
