@@ -117,6 +117,14 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                                 8, y, 0xFFB69BFF, true);
                         y += 13;
                     }
+                    if (EmberFeatures26.enabled("memory")) {
+                        Runtime runtime = Runtime.getRuntime();
+                        long usedMiB = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L);
+                        long maxMiB = runtime.maxMemory() / (1024L * 1024L);
+                        graphics.text(client.font, "JAVA HEAP  " + usedMiB + " / " + maxMiB + " MiB",
+                                8, y, 0xFFB8C4D8, true);
+                        y += 13;
+                    }
                     if (EmberFeatures26.enabled("dimension")) {
                         String dimension = client.level == null ? "unknown" : client.level.dimension().toString();
                         String biome = client.level == null ? "unknown" : client.level.getBiome(client.player.blockPosition())
