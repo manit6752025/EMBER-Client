@@ -60,9 +60,9 @@ public final class EmberClickScreen extends Screen {
         }
 
         int cardWidth = 210;
-        int cardHeight = 42;
+        int cardHeight = 38;
         int gapX = 12;
-        int gapY = 6;
+        int gapY = 4;
         for (int i = 0; i < visible.size() && i < 14; i++) {
             EmberFeatures.Feature feature = visible.get(i);
             int column = i % 2;
