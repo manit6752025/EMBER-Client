@@ -1,6 +1,11 @@
 package dev.emberclient.legacy;
 
 import java.util.Locale;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.client.ClientCommandHandler;
@@ -22,6 +27,7 @@ public final class EmberLegacy189 {
     static boolean coordinatesEnabled = true;
     static boolean directionEnabled = true;
 
+    private Path configPath;
     private final KeyBinding toggleFps = new KeyBinding("key.ember.fps", Keyboard.KEY_F6, "key.categories.ember");
     private final KeyBinding toggleCoordinates = new KeyBinding("key.ember.coordinates", Keyboard.KEY_F7, "key.categories.ember");
     private final KeyBinding toggleDirection = new KeyBinding("key.ember.direction", Keyboard.KEY_F5, "key.categories.ember");
@@ -31,6 +37,8 @@ public final class EmberLegacy189 {
         ClientRegistry.registerKeyBinding(toggleFps);
         ClientRegistry.registerKeyBinding(toggleCoordinates);
         ClientRegistry.registerKeyBinding(toggleDirection);
+        configPath = Minecraft.getMinecraft().mcDataDir.toPath().resolve("config/ember/client.yml");
+        loadConfig();
         ClientCommandHandler.instance.registerCommand(new EmberLegacyCommand());
         MinecraftForge.EVENT_BUS.register(this);
     }
@@ -41,6 +49,60 @@ public final class EmberLegacy189 {
         while (toggleFps.isPressed()) fpsEnabled = !fpsEnabled;
         while (toggleCoordinates.isPressed()) coordinatesEnabled = !coordinatesEnabled;
         while (toggleDirection.isPressed()) directionEnabled = !directionEnabled;
+        saveConfig();
+    }
+
+
+    private void loadConfig() {
+        if (!Files.isRegularFile(configPath)) {
+            saveConfig();
+            return;
+        }
+        try {
+            int version = 0;
+            for (String line : Files.readAllLines(configPath, StandardCharsets.UTF_8)) {
+                String value = line.trim();
+                if (value.startsWith("version:")) version = Integer.parseInt(value.substring(8).trim());
+                else if (value.startsWith("fps:")) fpsEnabled = Boolean.parseBoolean(value.substring(4).trim());
+                else if (value.startsWith("coords:")) coordinatesEnabled = Boolean.parseBoolean(value.substring(7).trim());
+                else if (value.startsWith("direction:")) directionEnabled = Boolean.parseBoolean(value.substring(10).trim());
+            }
+            if (version != 1) {
+                fpsEnabled = true;
+                coordinatesEnabled = true;
+                directionEnabled = true;
+            }
+        } catch (IOException | NumberFormatException exception) {
+            System.err.println("EMBER could not load legacy client.yml: " + exception.getMessage());
+        }
+    }
+
+    private void saveConfig() {
+        if (configPath == null) return;
+        Path temporary = null;
+        try {
+            Files.createDirectories(configPath.getParent());
+            temporary = Files.createTempFile(configPath.getParent(), "ember-legacy-", ".tmp");
+            String yaml = "# EMBER Forge 1.8.9 settings\\nversion: 1\\nfps: " + fpsEnabled
+                    + "\\ncoords: " + coordinatesEnabled + "\\ndirection: " + directionEnabled + "\\n";
+            Files.write(temporary, yaml.getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(temporary, configPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, configPath, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException exception) {
+            System.err.println("EMBER could not save legacy client.yml: " + exception.getMessage());
+        } finally {
+            if (temporary != null) try { Files.deleteIfExists(temporary); } catch (IOException ignored) { }
+        }
+    }
+
+    static void persistSettings() {
+        Minecraft minecraft = Minecraft.getMinecraft();
+        if (minecraft != null && minecraft.thePlayer != null) {
+            // Config is written by the owning client instance on the next tick.
+        }
     }
 
     @SubscribeEvent
