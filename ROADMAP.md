@@ -50,7 +50,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F033 Setting reset and defaults
 - [x] F034 Keybind editor
 - [x] F035 Keybind conflict detection
-- [~] F036 Draggable HUD editor exposes direction, dimension/biome and Java heap elements on all four 1.21.x adapters; all three added elements persist positions and have parity regression coverage; 26.x editor/layout parity and live interaction testing remain
+- [~] F036 Draggable HUD editor now exposes Direction/Compass, Dimension/Biome and Java Heap elements on all seven modern Fabric adapters; 1.21.x and 26.x layouts persist coordinates, `.ember hud edit` opens the 26.x editor, and compass strip moves with its panel; build, runtime drag/persistence and full HUD coverage remain
 - [ ] F037 HUD resize, anchors and scaling
 - [ ] F038 HUD element visibility controls
 - [ ] F039 Theme and accent editor
@@ -86,7 +86,7 @@ Status: [ ] planned · [~] in progress · [x] implemented and verified. All item
 - [ ] F067 Screenshot manager
 - [ ] F068 Waypoint manager
 - [ ] F069 Minimap/atlas with privacy controls
-- [~] F070 Direction HUD with shared eight-way heading math and a live, centered eight-tick compass strip across all seven modern Fabric adapters; movable HUD position and legacy parity remain
+- [~] F070 Direction HUD uses shared eight-way heading math and an eight-tick compass strip across all seven modern Fabric adapters; its compass panel is movable and the strip follows the saved position; Forge parity, precision/palette settings and runtime checks remain
 - [ ] F071 Crosshair editor
 - [ ] F072 Scoreboard styling
 - [ ] F073 Tab-list readability
@@ -336,7 +336,7 @@ These are the next product priorities. They are planned until implemented and ve
 - [~] F282 Shared compass tick and heading calculations now drive the direction HUD across all seven modern Fabric adapters; on-screen ring rendering and user settings remain
 - [ ] F283 Direction HUD colour and precision settings
 - [ ] F284 World-relative versus camera-relative orientation option
-- [ ] F285 Direction layout persistence and scaling
+- [~] F285 Direction-panel position persistence now covers all seven modern Fabric adapters and the compass strip follows the saved panel; configurable scaling and runtime resize checks remain
 - [ ] F286 Direction indicator accessibility palette
 - [~] F287 Shared compass tests cover all eight headings, wraparound, circular ticks and non-finite yaw; adapter-level visual tests remain
 - [ ] F288 Coordinate and direction combined layout preset
