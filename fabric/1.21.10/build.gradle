@@ -1,0 +1,34 @@
+plugins {
+    id "net.fabricmc.fabric-loom-remap" version "1.19.7"
+}
+version = providers.gradleProperty("mod_version").get()
+group = providers.gradleProperty("maven_group").get()
+def minecraftVersion = "1.21.10"
+base { archivesName = "ember-client-fabric-${minecraftVersion}" }
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    mavenCentral()
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    mappings "net.fabricmc:yarn:1.21.10+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.19.5"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.138.4+1.21.10"
+    implementation project(":common")
+}
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+}
+processResources {
+    inputs.property("version", project.version)
+    filesMatching("fabric.mod.json") { expand("version": project.version) }
+}
+jar {
+    dependsOn(":common:classes")
+    from(project(":common").sourceSets.main.output)
+}
