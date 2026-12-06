@@ -296,6 +296,16 @@ public final class EmberFabricClient implements ClientModInitializer {
         if (EmberFeatures.enabled("bedwars", window)) {
             renderBedWars(context, client);
         }
+        if (EmberFeatures.enabled("memory", window)) {
+            Runtime runtime = Runtime.getRuntime();
+            long usedMiB = (runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L);
+            long maxMiB = runtime.maxMemory() / (1024L * 1024L);
+            var layout = EmberHudLayout.get("memory", 8, y);
+            context.drawTextWithShadow(client.textRenderer,
+                    "JAVA HEAP  " + usedMiB + " / " + maxMiB + " MiB",
+                    layout.x(), layout.y(), 0xFFB8C4D8);
+            y += 12;
+        }
         if (EmberFeatures.enabled("session", window)) {
             long elapsed = EmberSessionTracker.elapsedSeconds();
             String duration = String.format(java.util.Locale.ROOT, "%02d:%02d:%02d", elapsed / 3600, (elapsed / 60) % 60, elapsed % 60);
