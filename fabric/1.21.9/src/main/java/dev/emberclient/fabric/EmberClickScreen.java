@@ -78,6 +78,8 @@ public final class EmberClickScreen extends Screen {
             }).dimensions(x, y, cardWidth, cardHeight).build());
         }
 
+        addDrawableChild(ButtonWidget.builder(Text.literal("HUD Layout"), button -> client.setScreen(new EmberHudEditorScreen()))
+                .dimensions(left + 14, top + PANEL_HEIGHT - 34, 128, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Keybinds"), button -> client.setScreen(new EmberKeybindScreen()))
                 .dimensions(contentLeft + 120, top + PANEL_HEIGHT - 34, 96, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Profiles"), button -> client.setScreen(new EmberProfileScreen()))
@@ -118,8 +120,7 @@ public final class EmberClickScreen extends Screen {
         context.drawTextWithShadow(textRenderer, "CATEGORIES", left + 14, top + 74, ACCENT);
         context.drawTextWithShadow(textRenderer, "MODULE LIBRARY", left + 158, top + 60, 0xFFF0F3FA);
         context.drawTextWithShadow(textRenderer, "Select a card to toggle it. Configure keybinds with .ember bind.", left + 158, top + 98, MUTED);
-        context.drawTextWithShadow(textRenderer, "Right Shift  ·  Open ClickGUI", left + 14, bottom - 48, MUTED);
-        context.drawTextWithShadow(textRenderer, ".ember help  ·  Commands", left + 14, bottom - 32, ACCENT);
+        context.drawTextWithShadow(textRenderer, "Right Shift  ·  Open ClickGUI", left + 14, bottom - 54, MUTED);
         super.render(context, mouseX, mouseY, delta);
     }
 
