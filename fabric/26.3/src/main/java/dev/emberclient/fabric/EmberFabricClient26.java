@@ -113,7 +113,7 @@ public final class EmberFabricClient26 implements ClientModInitializer {
                         float yaw = client.player.getYRot();
                         String heading = dev.emberclient.core.orientation.CompassMath.heading(yaw);
                         int degrees = dev.emberclient.core.orientation.CompassMath.normalizedDegrees(yaw);
-                        EmberHudLayout26.Position position = EmberHudLayout26.get("direction", 8, y);
+                        EmberHudLayout26.Position position = EmberHudLayout26.get("direction", Math.max(8, (client.getWindow().getGuiScaledWidth() - 196) / 2), y);
                         graphics.text(client.font, "FACING  " + heading + "  ·  " + degrees + "°",
                                 position.x(), position.y(), 0xFFB69BFF, true);
                         int compassCenter = position.x() + 98;
