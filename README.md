@@ -58,7 +58,7 @@ EMBER's experimental gameplay features are intended for private worlds and serve
 
 ## Status
 
-Early development. No release JAR or Bedrock world should be considered production-ready until CI and in-game smoke tests pass.
+Early-access development. The first GitHub release is scoped to the CI-built Java 1.21.8 adapter plus original resource-pack ZIPs. It is a prerelease until a real Minecraft launch and interaction smoke test is recorded; no Bedrock world is included.
 
 
 ## In-game controls (1.21.8 adapter)
@@ -114,3 +114,22 @@ The BedWars HUD module reads only the visible sidebar scoreboard and is enabled 
 - **26.1.2 / 26.2 / 26.3:** separate unobfuscated adapters with F6 HUD toggle and F7 control screen; full feature parity pending because 26.x uses new rendering and SDL input APIs.
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for exact toolchain versions and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for build, launch and test commands.
+
+
+## EMBER BedWars 16x resource pack
+
+The repository includes an original, lightweight 16x overlay pack with six short swords, an EMBER totem and a reduced-height player fire overlay. Generate the versioned ZIPs locally with:
+
+```bash
+python3 resourcepacks/ember-bedwars-16x/generate.py
+```
+
+The generated variants target Java 1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.2 and 26.3. They are separate from the Fabric client JAR. Put EMBER above another pack in Minecraft's resource-pack order to override only the sword, totem and fire textures.
+
+Compatibility notes and creator links for Tightfault Revamp Edit, Great Bedwars 16x, Better Bedwars and 26mph's Banger 16x are in [the resource-pack README](resourcepacks/ember-bedwars-16x/README.md). EMBER does not redistribute the ARR packs' textures.
+
+## First release
+
+The v0.0.1 workflow builds the 1.21.8 client JAR, tests and generates the resource-pack ZIPs, creates SHA-256 checksums and publishes a GitHub Early Access release. It deliberately does not upload to Modrinth or CurseForge.
+
+To create the first release, open **Actions → Build and release EMBER v0.0.1 → Run workflow**, select `main`, and keep the version at `0.0.1`. The workflow creates the v0.0.1 tag and GitHub prerelease from the selected main revision.
