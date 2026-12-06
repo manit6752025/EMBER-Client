@@ -68,7 +68,7 @@ The 1.21.8 adapter currently includes a searchable, category-based ClickGUI, key
 | Input | Action |
 |---|---|
 | Right Shift | Open the EMBER ClickGUI |
-| F6 | Toggle FPS counter |
+| F5 | Toggle left/right clicks-per-second HUD |\n| F6 | Toggle FPS counter |
 | F7 | Toggle coordinates |
 | F8 | Toggle keystrokes HUD |\n| F9 | Toggle ping HUD |\n| F10 | Toggle local clock |\n| F11 | Toggle sprint indicator |\n| F12 | Toggle armour status |
 | Hold Left Alt | Show the temporary Focus indicator |
@@ -83,7 +83,7 @@ Type these in the Minecraft chat:
 .ember help
 .ember clickgui open
 .ember features
-.ember toggle fps
+.ember toggle cps\n.ember toggle fps
 .ember bind fps F9
 .ember bind focus SPACE
 .ember mode fps hold
