@@ -1,0 +1,93 @@
+name: Build EMBER Client Multi-Version JARs
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-fabric:
+    name: Build Fabric ${{ matrix.mc }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mc: "1.21.8"
+            java: "21"
+          - mc: "1.21.9"
+            java: "21"
+          - mc: "1.21.10"
+            java: "21"
+          - mc: "1.21.11"
+            java: "21"
+          - mc: "26.1"
+            java: "25"
+          - mc: "26.1.1"
+            java: "25"
+          - mc: "26.1.2"
+            java: "25"
+          - mc: "26.2"
+            java: "25"
+          - mc: "26.3"
+            java: "25"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (for :common)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Set up target JDK ${{ matrix.java }}
+        if: matrix.java != '21'
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Fabric ${{ matrix.mc }}
+        run: ./gradlew build -Pfabric_target=${{ matrix.mc }} --stacktrace
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ember-client-fabric-${{ matrix.mc }}
+          path: |
+            fabric/${{ matrix.mc }}/build/libs/*.jar
+            !fabric/${{ matrix.mc }}/build/libs/*-sources.jar
+            !fabric/${{ matrix.mc }}/build/libs/*-dev.jar
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-fabric
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all built JARs
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd dist
+          sha256sum *.jar > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
