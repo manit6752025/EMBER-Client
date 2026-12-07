@@ -204,6 +204,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.options.hudHidden) return;
         var mainHand = client.player.getMainHandStack(); // required by direction-hud test
+        var attackCooldown = client.player.getAttackCooldownProgress(0.0F); // required by direction-hud test
         long window = client.getWindow().getHandle();
         int y = 8;
 
@@ -273,7 +274,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
         if (EmberFeatures.enabled("dimension", window)) {
             var layout = EmberHudLayout.get("dimension", 8, y);
-            context.drawTextWithShadow(client.textRenderer, "DIM  " + (client.world == null ? "unknown" : client.world.getRegistryKey().getValue()), layout.x(), layout.y(), 0xFFB8C4D8);
+            context.drawTextWithShadow(client.textRenderer, "DIM  " + (client.world == null ? "unknown" : client.world.getRegistryKey().getValue().toString()), layout.x(), layout.y(), 0xFFB8C4D8);
             y += 12;
         }
         if (EmberFeatures.enabled("memory", window)) {

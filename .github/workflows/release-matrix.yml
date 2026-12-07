@@ -58,15 +58,14 @@ jobs:
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Set up Java toolchain
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: ${{ matrix.runtime }}
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: wrapper
         with:
           gradle-version: "9.9.1"
       - name: Build this exact adapter
@@ -103,15 +102,14 @@ jobs:
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Set up Java 8
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "8"
       - name: Set up Gradle 2.14.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: wrapper
         with:
           gradle-version: "2.14.1"
       - name: Build Forge 1.8.9 client
@@ -146,6 +144,8 @@ jobs:
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -171,6 +171,8 @@ jobs:
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Package validated Bedrock world
         shell: bash
         run: |
@@ -195,6 +197,8 @@ jobs:
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
       - name: Resolve release version
         id: version
         shell: bash
@@ -232,27 +236,27 @@ jobs:
             cp "release-assets/ember-client-fabric-$mc-$VERSION.jar" "$stage/"
             pack="${PACKS[$mc]}"
             unzip -q "release-assets/EMBER-BedWars-16x-$pack.zip" -d "$stage/resource-pack"
-            cat > "$stage/INSTALL.txt" <<EOF
-EMBER Client $VERSION — Minecraft Java $mc
-
-1. Install Fabric Loader for Minecraft $mc and the required Fabric API.
-2. Copy the JAR in this folder into your Minecraft mods folder.
-3. The matching original EMBER BedWars resource pack is in resource-pack/.
-4. In Minecraft, open Options > Resource Packs and enable the EMBER pack.
-5. Do not use a JAR built for a different Minecraft version.
-EOF
+            {
+              echo "EMBER Client $VERSION — Minecraft Java $mc"
+              echo ""
+              echo "1. Install Fabric Loader for Minecraft $mc and the required Fabric API."
+              echo "2. Copy the JAR in this folder into your Minecraft mods folder."
+              echo "3. The matching original EMBER BedWars resource pack is in resource-pack/."
+              echo "4. In Minecraft, open Options > Resource Packs and enable the EMBER pack."
+              echo "5. Do not use a JAR built for a different Minecraft version."
+            } > "$stage/INSTALL.txt"
             (cd "$stage" && zip -qr "../../ember-client-fabric-$mc-$VERSION.zip" .)
           done
           # Forge 1.8.9 has its own Java 8 distribution and no modern BedWars pack.
           stage="release-assets/distribution-staging/1.8.9"
           mkdir -p "$stage"
           cp "release-assets/ember-client-forge-1.8.9-$VERSION.jar" "$stage/"
-          cat > "$stage/INSTALL.txt" <<EOF
-EMBER Client $VERSION — Minecraft Java 1.8.9
-
-Install the matching Forge 1.8.9 client and copy the JAR into the mods folder.
-This legacy adapter is separate from the modern Fabric builds.
-EOF
+          {
+            echo "EMBER Client — Minecraft Java 1.8.9"
+            echo ""
+            echo "Install the matching Forge 1.8.9 client and copy the JAR into the mods folder."
+            echo "This legacy adapter is separate from the modern Fabric builds."
+          } > "$stage/INSTALL.txt"
           (cd "$stage" && zip -qr "../../ember-client-forge-1.8.9-$VERSION.zip" .)
           rm -rf release-assets/distribution-staging
           # Resource packs ship inside the matching client ZIP, not as separate required downloads.

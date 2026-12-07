@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+      - name: Make gradlew executable
+        run: chmod +x gradlew
 
       - name: Set up JDK 21 (for :common)
         uses: actions/setup-java@v4
@@ -53,9 +55,6 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: wrapper
 
       - name: Build Fabric ${{ matrix.mc }}
       - name: Make gradlew executable
