@@ -1,0 +1,45 @@
+name: Package Bedrock world
+
+on:
+  pull_request:
+    paths:
+      - bedrock/**
+  push:
+    tags:
+      - "world-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the exported world is complete
+        run: |
+          test -f bedrock/world/level.dat || { echo "Export a world from Minecraft Bedrock into bedrock/world first (needs level.dat and db/)"; exit 1; }
+          test -d bedrock/world/db || { echo "bedrock/world/db is missing"; exit 1; }
+
+      - name: Package the .mcworld
+        run: python3 bedrock/package_world.py bedrock/world dist/EMBER-Bedrock-BedWars-Practice.mcworld
+
+      - name: Verify the archive
+        run: |
+          unzip -l dist/EMBER-Bedrock-BedWars-Practice.mcworld | grep -E ' level\.dat$'
+          unzip -l dist/EMBER-Bedrock-BedWars-Practice.mcworld | grep -E ' db/'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EMBER-Bedrock-BedWars-Practice
+          path: dist/EMBER-Bedrock-BedWars-Practice.mcworld
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/world-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/EMBER-Bedrock-BedWars-Practice.mcworld
+          name: EMBER Bedrock BedWars practice world ${{ github.ref_name }}
+          prerelease: true

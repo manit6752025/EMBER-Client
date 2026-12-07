@@ -1,0 +1,69 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check pages and internal links
+        run: |
+          cd website
+          for f in index features download controls roadmap compatibility safety community 404; do
+            test -s "$f.html" || { echo "Missing $f.html"; exit 1; }
+          done
+          bad=0
+          for f in *.html; do
+            for l in $(grep -o 'href="[^"#:]*\.html"' "$f" | sed 's/href="//;s/"$//'); do
+              test -f "$l" || { echo "Broken link in $f: $l"; bad=1; }
+            done
+          done
+          test "$bad" = 0
+
+      - name: Add sitemap, robots and .nojekyll
+        run: |
+          cd website
+          base="https://manit6752025.github.io/EMBER-Client"
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            for f in index features download controls roadmap compatibility safety community; do
+              if [ "$f" = index ]; then echo "<url><loc>$base/</loc></url>"; else echo "<url><loc>$base/$f.html</loc></url>"; fi
+            done
+            echo '</urlset>'
+          } > sitemap.xml
+          printf 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' "$base" > robots.txt
+          touch .nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
