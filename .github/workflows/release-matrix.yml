@@ -66,6 +66,7 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.runtime }}
       - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.9.1"
       - name: Build this exact adapter

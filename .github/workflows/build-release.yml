@@ -55,11 +55,9 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build Fabric ${{ matrix.mc }}
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
         run: ./gradlew build -Pfabric_target=${{ matrix.mc }} --stacktrace
 
       - name: Upload JAR artifact
