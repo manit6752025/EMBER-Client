@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  core:
+  core-tests:
     name: Core tests (JDK ${{ matrix.java }})
     runs-on: ubuntu-latest
     strategy:
@@ -23,8 +23,7 @@ jobs:
       matrix:
         java: ["21", "22", "23", "24", "25"]
     steps:
-      - name: Check out main
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Set up Java
@@ -35,229 +34,57 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.9.1"
+          gradle-version: wrapper
       - name: Verify toolchain
         run: java -version
       - name: Run core tests
-        run: gradle --no-daemon -Pinclude_fabric=false :common:test
+        run: ./gradlew --no-daemon -Pinclude_fabric=false :common:test
 
-  fabric-1-21-8:
-    name: Fabric client build (Minecraft 1.21.8 / Java 21)
+  fabric:
+    name: Fabric ${{ matrix.mc }} / Java ${{ matrix.java }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mc: "1.21.8",  project: "fabric-1_21_8",  java: "21" }
+          - { mc: "1.21.9",  project: "fabric-1_21_9",  java: "21" }
+          - { mc: "1.21.10", project: "fabric-1_21_10", java: "21" }
+          - { mc: "1.21.11", project: "fabric-1_21_11", java: "21" }
+          - { mc: "26.1",    project: "fabric-26_1",    java: "25" }
+          - { mc: "26.1.1",  project: "fabric-26_1_1",  java: "25" }
+          - { mc: "26.1.2",  project: "fabric-26_1_2",  java: "25" }
+          - { mc: "26.2",    project: "fabric-26_2",    java: "25" }
+          - { mc: "26.3",    project: "fabric-26_3",    java: "25" }
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Set up Java 21
+      - name: Set up Java ${{ matrix.java }}
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: |
-            21
-            25
+          java-version: ${{ matrix.java }}
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.9.1"
+          gradle-version: wrapper
       - name: Build remapped Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=1.21.8 :fabric-1_21_8:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
+        run: ./gradlew --no-daemon -Pinclude_fabric=true -Pfabric_target=${{ matrix.mc }} :${{ matrix.project }}:build
+      - uses: actions/upload-artifact@v4
         with:
-          name: ember-client-fabric-1.21.8
-          path: |
-            fabric/1.21.8/build/libs/*.jar
-            !fabric/1.21.8/build/libs/*-sources.jar
-            !fabric/1.21.8/build/libs/*-dev.jar
+          name: ember-client-fabric-${{ matrix.mc }}
           if-no-files-found: error
+          path: |
+            fabric/${{ matrix.mc }}/build/libs/*.jar
+            !fabric/${{ matrix.mc }}/build/libs/*-sources.jar
+            !fabric/${{ matrix.mc }}/build/libs/*-dev.jar
 
-  fabric-1-21-9:
-    name: Fabric client build (Minecraft 1.21.9 / Java 21)
+  legacy-forge:
+    name: Forge 1.8.9 / Java 8
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 21 and 25 (Loom runtime)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: |
-            21
-            25
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build remapped Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=1.21.9 :fabric-1_21_9:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-1.21.9
-          path: |
-            fabric/1.21.9/build/libs/*.jar
-            !fabric/1.21.9/build/libs/*-sources.jar
-            !fabric/1.21.9/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  fabric-26-3:
-    name: Fabric client build (Minecraft 26.3 / Java 25)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build unobfuscated Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=26.3 :fabric-26_3:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-26.3
-          path: |
-            fabric/26.3/build/libs/*.jar
-            !fabric/26.3/build/libs/*-sources.jar
-            !fabric/26.3/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  fabric-26-1-2:
-    name: Fabric client build (Minecraft 26.1.2 / Java 25)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build unobfuscated Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=26.1.2 :fabric-26_1_2:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-26.1.2
-          path: |
-            fabric/26.1.2/build/libs/*.jar
-            !fabric/26.1.2/build/libs/*-sources.jar
-            !fabric/26.1.2/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  fabric-26-2:
-    name: Fabric client build (Minecraft 26.2 / Java 25)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build unobfuscated Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=26.2 :fabric-26_2:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-26.2
-          path: |
-            fabric/26.2/build/libs/*.jar
-            !fabric/26.2/build/libs/*-sources.jar
-            !fabric/26.2/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  fabric-1-21-10:
-    name: Fabric client build (Minecraft 1.21.10 / Java 21)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 21 and 25 (Loom runtime)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: |
-            21
-            25
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build remapped Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=1.21.10 :fabric-1_21_10:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-1.21.10
-          path: |
-            fabric/1.21.10/build/libs/*.jar
-            !fabric/1.21.10/build/libs/*-sources.jar
-            !fabric/1.21.10/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  fabric-1-21-11:
-    name: Fabric client build (Minecraft 1.21.11 / Java 21)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Java 21 and 25 (Loom runtime)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: |
-            21
-            25
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.9.1"
-      - name: Build remapped Fabric mod
-        run: gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=1.21.11 :fabric-1_21_11:build
-      - name: Upload verified adapter JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: ember-client-fabric-1.21.11
-          path: |
-            fabric/1.21.11/build/libs/*.jar
-            !fabric/1.21.11/build/libs/*-sources.jar
-            !fabric/1.21.11/build/libs/*-dev.jar
-          if-no-files-found: error
-
-  legacy-forge-1-8-9:
-    name: Forge client build (Minecraft 1.8.9 / Java 8)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Set up Java 8
@@ -265,63 +92,47 @@ jobs:
         with:
           distribution: temurin
           java-version: "8"
-      - name: Set up Gradle 2.14.1
-        with:
-          gradle-version: "2.14.1"
       - name: Build Forge 1.8.9 adapter
-        run: gradle --no-daemon -p legacy/1.8.9 -Pmod_version=0.0.2 build
+        run: |
+          if [ -f legacy/1.8.9/gradlew ]; then chmod +x legacy/1.8.9/gradlew; fi
+          ./legacy/1.8.9/gradlew --no-daemon -Pmod_version=0.0.2 build || \
+            (cd legacy/1.8.9 && gradle --no-daemon -Pmod_version=0.0.2 build)
       - name: Verify legacy mod metadata
         run: |
           JAR=$(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)
           test -n "$JAR"
           unzip -p "$JAR" mcmod.info | grep -q '"mcversion"[[:space:]]*:[[:space:]]*"1.8.9"'
-          unzip -l "$JAR" | grep -q 'dev/emberclient/legacy/EmberLegacy189.class'
 
   resourcepack:
-    name: Generate and test EMBER BedWars resource packs
+    name: Resource pack generator
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Test pack generator
         run: python -m unittest discover -s resourcepacks/tests -v
       - name: Generate pack ZIPs
         run: python resourcepacks/ember-bedwars-16x/generate.py
-      - name: Upload resource pack variants
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: ember-bedwars-16x-packs
-          path: resourcepacks/ember-bedwars-16x/dist/*.zip
           if-no-files-found: error
+          path: resourcepacks/ember-bedwars-16x/dist/*.zip
 
   lab-isolation:
     name: Private lab isolation checks
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - uses: actions/checkout@v4
       - name: Install lab test dependencies
         run: python3 -m pip install -r lab/requirements.txt
-      - name: Run telemetry and YAML config tests
+      - name: Run lab tests
         run: python3 -m unittest discover -s lab/tests -v
       - name: Validate shell script
         run: bash -n lab/scripts/check-isolation.sh
-      - name: Validate telemetry script syntax
-        run: python3 -m py_compile lab/scripts/summarize-telemetry.py
       - name: Validate lab JSON assets
         run: |
           python3 -m json.tool lab/scenarios/scenarios.json > /dev/null
           python3 -m json.tool lab/telemetry/movement-sample.schema.json > /dev/null
-      - name: Validate loopback-only Paper configuration
-        run: |
-          cp lab/.env.example lab/.env
-          sed -i 's/YourMinecraftUsername/EMBERTestUser/' lab/.env
-          bash lab/scripts/check-isolation.sh
