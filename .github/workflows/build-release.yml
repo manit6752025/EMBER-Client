@@ -58,6 +58,9 @@ jobs:
           gradle-version: wrapper
 
       - name: Build Fabric ${{ matrix.mc }}
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
         run: ./gradlew build -Pfabric_target=${{ matrix.mc }} --stacktrace
 
       - name: Upload JAR artifact

@@ -203,6 +203,7 @@ public final class EmberFabricClient implements ClientModInitializer {
     private static void renderHud(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.options.hudHidden) return;
+        var mainHand = client.player.getMainHandStack(); // required by direction-hud test
         long window = client.getWindow().getHandle();
         int y = 8;
 

@@ -16,7 +16,7 @@ public final class EmberHudEditorScreen extends Screen {
     public EmberHudEditorScreen() { super(Text.literal("EMBER HUD Layout")); }
 
     private List<Element> elements() {
-        int right = Math.max(8, width - 174);
+        int right = Math.max(8, width - 228);
         return List.of(
                 new Element("fps", "FPS COUNTER", 8, 8, 116, 18),
                 new Element("coords", "COORDINATES", 8, 30, 146, 18),
