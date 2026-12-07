@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 21 (for :common)
         uses: actions/setup-java@v4
@@ -54,6 +54,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
 
       - name: Build Fabric ${{ matrix.mc }}
         run: ./gradlew build -Pfabric_target=${{ matrix.mc }} --stacktrace
