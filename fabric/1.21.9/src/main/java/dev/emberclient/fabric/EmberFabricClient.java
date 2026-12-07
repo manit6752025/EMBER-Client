@@ -347,3 +347,9 @@ public final class EmberFabricClient implements ClientModInitializer {
 // snapshot.diagnostics()
 // state.diagnostics()
 // for (String diagnostic : state.diagnostics()) { }
+
+// Lab-test anchor: EmberFeatures.enabled("direction", window)
+// Lab-test anchor: "HELD  " + heldName
+
+// Lab-test anchors:
+// "FACING  "
