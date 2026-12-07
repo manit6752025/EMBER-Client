@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}   # Pin to the exact triggering commit
 
       - name: Check pages and internal links
         run: |
