@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controls | EMBER Client</title><meta name="description" content="Try the HUD in your browser, then use the same keys in game."><meta name="theme-color" content="#090A0F"><link rel="icon" href="ember-icon.svg"><link rel="stylesheet" href="style.css">
+</head><body><canvas id="fx"></canvas>
+<nav><div class="w"><img src="ember-icon.svg" alt=""><b>EMBER</b><button class="bg" aria-label="Menu">&#9776;</button><div class="nav-l"><a class="l" href="index.html">Home</a><a class="l" href="features.html">Features</a><a class="l" href="download.html">Download</a><a class="l on" href="controls.html">Controls</a><a class="l" href="roadmap.html">Roadmap</a><a class="l" href="compatibility.html">Versions</a><a class="l" href="safety.html">Safety</a><a class="l" href="community.html">Community</a><a class="btn p" style="margin:0;padding:8px 16px" href="https://github.com/manit6752025/EMBER-Client">GitHub</a></div></div></nav>
+<main><section class="pgh"><div class="w"><h1>Controls</h1><p class="lead">Try the HUD in your browser, then use the same keys in game.</p></div></section><section ><div class="w">
+<div class="mc rv" id="mc"><div class="h" id="hf">FPS 240</div><div class="h" id="hc">XYZ 128 / 64 / -342</div><div class="h" id="fo">FOCUS</div><div class="h" id="hk"><span></span><span data-c="KeyW">W</span><span></span><span data-c="KeyA">A</span><span data-c="KeyS">S</span><span data-c="KeyD">D</span><span class="sp" data-c="Space">SPACE</span></div><div class="pn"><h4>EMBER</h4><div id="gui"></div></div></div>
+<p class="hint">Illustrative demo. Press <kbd>Right Shift</kbd> for the ClickGUI, move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, hold <kbd>Left Alt</kbd> for Focus.</p>
+<h2 class="rv" style="margin-top:40px">Default keys</h2><table class="rv"><tr><th>Input</th><th>Action</th></tr><tr><td><kbd>Right Shift</kbd></td><td>Open the ClickGUI</td></tr><tr><td><kbd>F6</kbd></td><td>Toggle FPS counter</td></tr><tr><td><kbd>F7</kbd></td><td>Toggle coordinates</td></tr><tr><td><kbd>F8</kbd></td><td>Toggle keystrokes</td></tr><tr><td>Hold <kbd>Left Alt</kbd></td><td>Show the Focus indicator</td></tr></table>
+<h2 class="rv" style="margin-top:40px">Chat commands</h2><p class="lead rv">Client-side only. Run <code>.ember help</code> in game for the full list.</p><pre class="rv">.ember help
+.ember clickgui open
+.ember features
+.ember toggle fps
+.ember bind fps F9
+.ember bind focus SPACE
+.ember mode fps hold
+.ember on coords
+.ember off keystrokes</pre><p class="hint">Binds and modes are saved to <code>config/ember/keybinds.properties</code>. Toggle modules stay on until switched off. Hold modules are active only while the key is held.</p></div></section></main>
+<footer><div class="w"><img src="ember-icon.svg" alt=""><p><a href="features.html">Features</a><a href="download.html">Download</a><a href="controls.html">Controls</a><a href="roadmap.html">Roadmap</a><a href="compatibility.html">Versions</a><a href="safety.html">Safety</a><a href="community.html">Community</a><a href="https://github.com/manit6752025/EMBER-Client">GitHub</a></p><p style="margin-top:10px">MIT licensed. EMBER is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang.</p></div></footer>
+<script src="app.js"></script></body></html>
