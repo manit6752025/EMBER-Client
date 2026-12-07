@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="asses/ember-logo.svg" width="82%" alt="EMBER Client"/>
+<img src="assets/ember-logo.svg" width="82%" alt="EMBER Client"/>
 
 **A modular Minecraft client with a premium dark interface, minigame-aware HUDs and a private test lab.**
 
