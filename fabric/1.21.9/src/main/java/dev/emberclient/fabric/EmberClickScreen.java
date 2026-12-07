@@ -1,150 +1,214 @@
 package dev.emberclient.fabric;
 
+import dev.emberclient.core.module.Module;
+import dev.emberclient.core.module.ModuleCategory;
+import dev.emberclient.core.settings.Setting;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
 
-/** Searchable, category-based dark module browser. */
+/**
+ * Registry-driven ClickGUI. Every registered module appears automatically with
+ * its declared settings, so adding a module never requires touching this file.
+ */
 public final class EmberClickScreen extends Screen {
-    private static final int PANEL_WIDTH = 620;
-    private static final int PANEL_HEIGHT = 440;
-    private static final int ACCENT = 0xFF9B7BFF;
-    private static final int MUTED = 0xFF91A0B8;
-    private static final List<String> CATEGORIES = List.of("ALL", "HUD", "INFO", "MINIGAME", "ACCESSIBILITY");
-    private String selectedCategory = "ALL";
-    private String searchQuery = "";
-    private TextFieldWidget searchField;
+    private static final int PAD = 16;
+    private static final int ROW = 18;
+    private static final int HEADER = 42;
 
-    public EmberClickScreen() { super(Text.literal("EMBER Client")); }
+    private ModuleCategory category = ModuleCategory.COMBAT;
+    private Module selected;
+    private Setting<?> dragging;
 
-    @Override
-    protected void init() { rebuildWidgets(searchQuery); }
+    public EmberClickScreen() { super(Text.literal("EMBER")); }
 
-    private void rebuildWidgets(String query) {
-        searchQuery = query;
-        clearChildren();
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = (this.height - PANEL_HEIGHT) / 2;
-        int contentLeft = left + 158;
+    @Override public boolean shouldPause() { return false; }
 
-        searchField = new TextFieldWidget(textRenderer, contentLeft, top + 72, 444, 22, Text.literal("Search modules"));
-        searchField.setPlaceholder(Text.literal("Search by module name, ID or description..."));
-        searchField.setText(searchQuery);
-        searchField.setChangedListener(value -> {
-            if (!value.equals(searchQuery)) rebuildWidgets(value);
-        });
-        addDrawableChild(searchField);
-
-        for (int i = 0; i < CATEGORIES.size(); i++) {
-            String category = CATEGORIES.get(i);
-            int y = top + 94 + i * 30;
-            addDrawableChild(ButtonWidget.builder(Text.literal((selectedCategory.equals(category) ? "◆  " : "") + category),
-                    button -> { selectedCategory = category; rebuildWidgets(searchQuery); })
-                    .dimensions(left + 14, y, 128, 24).build());
-        }
-
-        List<EmberFeatures.Feature> visible = new ArrayList<>();
-        String normalized = searchQuery.toLowerCase(Locale.ROOT);
-        for (EmberFeatures.Feature feature : EmberFeatures.all()) {
-            boolean categoryMatch = selectedCategory.equals("ALL") || feature.category.equals(selectedCategory);
-            boolean searchMatch = normalized.isBlank()
-                    || feature.id.toLowerCase(Locale.ROOT).contains(normalized)
-                    || feature.name.toLowerCase(Locale.ROOT).contains(normalized)
-                    || feature.description.toLowerCase(Locale.ROOT).contains(normalized);
-            if (categoryMatch && searchMatch) visible.add(feature);
-        }
-
-        int cardWidth = 210;
-        int cardHeight = 38;
-        int gapX = 12;
-        int gapY = 4;
-        for (int i = 0; i < visible.size() && i < 14; i++) {
-            EmberFeatures.Feature feature = visible.get(i);
-            int column = i % 2;
-            int row = i / 2;
-            int x = contentLeft + column * (cardWidth + gapX);
-            int y = top + 108 + row * (cardHeight + gapY);
-            addDrawableChild(ButtonWidget.builder(Text.literal(""), button -> {
-                if (feature.mode == EmberFeatures.Mode.TOGGLE) {
-                    EmberFeatures.toggle(feature.id);
-                    EmberFeatures.save(MinecraftConfig.path());
-
-                }
-            }).dimensions(x, y, cardWidth, cardHeight).build());
-        }
-
-        addDrawableChild(ButtonWidget.builder(Text.literal("HUD Layout"), button -> client.setScreen(new EmberHudEditorScreen()))
-                .dimensions(left + 14, top + PANEL_HEIGHT - 34, 128, 22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Keybinds"), button -> client.setScreen(new EmberKeybindScreen()))
-                .dimensions(contentLeft + 120, top + PANEL_HEIGHT - 34, 96, 22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Profiles"), button -> client.setScreen(new EmberProfileScreen()))
-                .dimensions(contentLeft + 222, top + PANEL_HEIGHT - 34, 80, 22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Done"), button -> close())
-                .dimensions(left + PANEL_WIDTH - 96, top + PANEL_HEIGHT - 34, 80, 22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Reset toggles"), button -> {
-            for (EmberFeatures.Feature feature : EmberFeatures.all()) {
-                if (feature.mode == EmberFeatures.Mode.TOGGLE) feature.toggled = false;
-            }
-            EmberFeatures.save(MinecraftConfig.path());
-            rebuildWidgets(searchQuery);
-        }).dimensions(contentLeft, top + PANEL_HEIGHT - 34, 112, 22).build());
-        searchField.setFocused(true);
-    }
+    private int leftX() { return PAD; }
+    private int leftW() { return 118; }
+    private int midX() { return leftX() + leftW() + 10; }
+    private int midW() { return 196; }
+    private int rightX() { return midX() + midW() + 10; }
+    private int rightW() { return Math.max(160, width - rightX() - PAD); }
+    private int top() { return HEADER; }
+    private int bottom() { return height - 44; }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = (this.height - PANEL_HEIGHT) / 2;
-        int right = left + PANEL_WIDTH;
-        int bottom = top + PANEL_HEIGHT;
-        context.fill(0, 0, this.width, this.height, 0xC8050810);
-        context.fill(left, top, right, bottom, 0xF0101725);
-        context.fill(left, top, right, top + 3, ACCENT);
-        context.fill(left + 1, top + 3, right - 1, bottom - 1, 0xFF111A2A);
-        context.fill(left + 1, top + 58, right - 1, top + 59, 0xFF273248);
-        context.fill(left + 1, top + 60, left + 150, bottom - 1, 0xFF0D1421);
-        context.fill(left + 150, top + 60, left + 151, bottom - 1, 0xFF273248);
-        context.drawTextWithShadow(textRenderer, "EMBER", left + 18, top + 16, 0xFFF7F4FF);
-        context.drawTextWithShadow(textRenderer, "CLIENT  /  CONTROL CENTRE", left + 91, top + 18, ACCENT);
-        context.drawTextWithShadow(textRenderer, "A clean, searchable workspace for your client modules", left + 18, top + 39, MUTED);
-        context.drawTextWithShadow(textRenderer, "CATEGORIES", left + 14, top + 74, ACCENT);
-        context.drawTextWithShadow(textRenderer, "MODULE LIBRARY", left + 158, top + 60, 0xFFF0F3FA);
-        context.drawTextWithShadow(textRenderer, "Select a card to toggle it. Configure keybinds with .ember bind.", left + 158, top + 98, MUTED);
-        context.drawTextWithShadow(textRenderer, "Right Shift  ·  Open ClickGUI", left + 14, bottom - 54, MUTED);
-        super.render(context, mouseX, mouseY, delta);
+        renderBackground(context, mouseX, mouseY, delta);
 
-        List<EmberFeatures.Feature> visible = new ArrayList<>();
-        String normalized = searchQuery.toLowerCase(Locale.ROOT);
-        for (EmberFeatures.Feature feature : EmberFeatures.all()) {
-            boolean categoryMatch = selectedCategory.equals("ALL") || feature.category.equals(selectedCategory);
-            boolean searchMatch = normalized.isBlank()
-                    || feature.id.toLowerCase(Locale.ROOT).contains(normalized)
-                    || feature.name.toLowerCase(Locale.ROOT).contains(normalized)
-                    || feature.description.toLowerCase(Locale.ROOT).contains(normalized);
-            if (categoryMatch && searchMatch) visible.add(feature);
+        context.fill(leftX() - 8, top() - 12, width - PAD + 8, bottom() + 8, 0xD00A1018);
+        context.fill(leftX() - 8, top() - 12, width - PAD + 8, top() - 10, 0xFF9B7BFF);
+
+        context.drawTextWithShadow(textRenderer, "EMBER", leftX(), 16, 0xFFF2F5FA);
+        context.drawTextWithShadow(textRenderer, "modules", leftX() + 52, 17, 0xFF7C8AA3);
+        context.drawTextWithShadow(textRenderer, "esc", width - PAD - 16, 17, 0xFF7C8AA3);
+
+        int y = top();
+        for (ModuleCategory value : ModuleCategory.values()) {
+            if (!value.name().equals("HUD") && EmberModules.REGISTRY.inCategory(value).isEmpty()
+                    && value != ModuleCategory.COMBAT) continue;
+            boolean active = value == category;
+            context.fill(leftX(), y, leftX() + leftW(), y + ROW - 3, active ? 0xFF2B1E4A : 0x80131C2B);
+            context.drawTextWithShadow(textRenderer, value.name(), leftX() + 8, y + 4,
+                    active ? 0xFFCDBBFF : 0xFFA9B6CA);
+            y += ROW;
+            if (y > bottom() - ROW) break;
         }
-        int cardWidth = 210;
-        int cardHeight = 42;
-        int gapX = 12;
-        int gapY = 6;
-        int contentLeft = left + 158;
-        for (int i = 0; i < visible.size() && i < 14; i++) {
-            EmberFeatures.Feature feature = visible.get(i);
-            int x = contentLeft + (i % 2) * (cardWidth + gapX);
-            int y = top + 108 + (i / 2) * (cardHeight + gapY);
-            String state = feature.mode == EmberFeatures.Mode.HOLD ? "HOLD" : (feature.toggled ? "ON" : "OFF");
-            context.drawTextWithShadow(textRenderer, feature.name, x + 9, y + 6, 0xFFF4F2FF);
-            context.drawTextWithShadow(textRenderer, state + "  ·  " + feature.category + "  ·  " + EmberFeatures.keyName(feature),
-                    x + 9, y + 20, ACCENT);
-            context.drawTextWithShadow(textRenderer, feature.description, x + 9, y + 33, MUTED);
+
+        List<Module> modules = new ArrayList<>(EmberModules.REGISTRY.inCategory(category));
+        y = top();
+        for (Module module : modules) {
+            if (y > bottom() - ROW) break;
+            boolean hovered = mouseX >= midX() && mouseX <= midX() + midW() && mouseY >= y && mouseY <= y + ROW - 3;
+            context.fill(midX(), y, midX() + midW(), y + ROW - 3, module.isEnabled() ? 0xFF2F2350 : 0x80131C2B);
+            if (hovered) context.fill(midX(), y, midX() + 2, y + ROW - 3, 0xFF9B7BFF);
+            context.drawTextWithShadow(textRenderer, module.displayName(), midX() + 8, y + 4,
+                    module.isEnabled() ? 0xFFF0EAFE : 0xFFA9B6CA);
+            String state = module.isEnabled() ? "ON" : "OFF";
+            context.drawTextWithShadow(textRenderer, state, midX() + midW() - 8 - textRenderer.getWidth(state),
+                    y + 4, module.isEnabled() ? 0xFF8FE3B0 : 0xFF6C7A90);
+            if (module == selected) context.fill(midX(), y + ROW - 4, midX() + midW(), y + ROW - 3, 0xFF9B7BFF);
+            y += ROW;
+        }
+        if (modules.isEmpty()) {
+            context.drawTextWithShadow(textRenderer, "no modules", midX() + 8, top() + 4, 0xFF6C7A90);
+        }
+
+        renderSettings(context, mouseX, mouseY);
+
+        context.drawTextWithShadow(textRenderer,
+                "left click toggles  ·  right click opens settings  ·  right shift closes",
+                leftX(), height - 26, 0xFF6C7A90);
+    }
+
+    private void renderSettings(DrawContext context, int mouseX, int mouseY) {
+        if (selected == null) {
+            context.drawTextWithShadow(textRenderer, "select a module", rightX(), top() + 4, 0xFF6C7A90);
+            return;
+        }
+        context.fill(rightX(), top(), rightX() + rightW(), bottom(), 0x80131C2B);
+        context.drawTextWithShadow(textRenderer, selected.displayName(), rightX() + 8, top() + 6, 0xFFF0EAFE);
+        context.drawTextWithShadow(textRenderer, selected.description(), rightX() + 8, top() + 18, 0xFF6C7A90);
+
+        int y = top() + 36;
+        for (Setting<?> setting : selected.settings()) {
+            if (y > bottom() - 26) break;
+            context.drawTextWithShadow(textRenderer, setting.label(), rightX() + 8, y, 0xFFA9B6CA);
+
+            if (setting.type() == Boolean.class) {
+                boolean on = (Boolean) setting.value();
+                context.fill(rightX() + rightW() - 40, y - 2, rightX() + rightW() - 10, y + 10,
+                        on ? 0xFF7654C8 : 0xFF233046);
+                context.drawTextWithShadow(textRenderer, on ? "yes" : "no", rightX() + rightW() - 34, y, 0xFFFFFFFF);
+                y += 20;
+            } else if (setting.type() == Double.class) {
+                int trackX = rightX() + 8;
+                int trackW = rightW() - 16;
+                double min = setting.min() == null ? 0 : setting.min();
+                double max = setting.max() == null ? 1 : setting.max();
+                double ratio = (max - min) <= 0 ? 0 : ((Double) setting.value() - min) / (max - min);
+                context.fill(trackX, y + 12, trackX + trackW, y + 16, 0xFF233046);
+                context.fill(trackX, y + 12, trackX + (int) (trackW * ratio), y + 16, 0xFF9B7BFF);
+                String value = String.format(java.util.Locale.ROOT, "%.2f", setting.value());
+                context.drawTextWithShadow(textRenderer, value, trackX, y + 1, 0xFFCDBBFF);
+                y += 28;
+            } else if (setting.type().isEnum()) {
+                context.fill(rightX() + 8, y + 11, rightX() + rightW() - 8, y + 22, 0xFF233046);
+                context.drawTextWithShadow(textRenderer, setting.value().toString(),
+                        rightX() + 12, y + 13, 0xFFCDBBFF);
+                y += 26;
+            }
         }
     }
 
     @Override
-    public boolean shouldPause() { return false; }
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        int y = top();
+        for (ModuleCategory value : ModuleCategory.values()) {
+            if (mouseX >= leftX() && mouseX <= leftX() + leftW() && mouseY >= y && mouseY <= y + ROW - 3) {
+                category = value;
+                selected = null;
+                return true;
+            }
+            y += ROW;
+        }
+
+        y = top();
+        for (Module module : new ArrayList<>(EmberModules.REGISTRY.inCategory(category))) {
+            if (mouseX >= midX() && mouseX <= midX() + midW() && mouseY >= y && mouseY <= y + ROW - 3) {
+                if (button == 1) selected = module;
+                else { module.toggle(); selected = module; }
+                return true;
+            }
+            y += ROW;
+        }
+
+        if (selected != null) {
+            int settingY = top() + 36;
+            for (Setting<?> setting : selected.settings()) {
+                if (setting.type() == Boolean.class && mouseY >= settingY && mouseY <= settingY + 14) {
+                    setting.set(!(Boolean) setting.value());
+                    return true;
+                }
+                if (setting.type() == Double.class && mouseY >= settingY && mouseY <= settingY + 20) {
+                    dragging = setting;
+                    applyDrag(setting, mouseX);
+                    return true;
+                }
+                if (setting.type().isEnum() && mouseY >= settingY && mouseY <= settingY + 24) {
+                    cycle(setting);
+                    return true;
+                }
+                settingY += setting.type() == Double.class ? 28 : (setting.type() == Boolean.class ? 20 : 26);
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dx, double dy) {
+        if (dragging != null) { applyDrag(dragging, mouseX); return true; }
+        return super.mouseDragged(mouseX, mouseY, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (dragging != null) { dragging = null; ModulesConfig.save(EmberFabricClient.moduleConfigPath()); return true; }
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void applyDrag(Setting setting, double mouseX) {
+        int trackX = rightX() + 8;
+        int trackW = rightW() - 16;
+        double ratio = Math.max(0, Math.min(1, (mouseX - trackX) / (double) trackW));
+        double min = setting.min() == null ? 0 : setting.min();
+        double max = setting.max() == null ? 1 : setting.max();
+        setting.set(min + ratio * (max - min));
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void cycle(Setting setting) {
+        Object[] constants = setting.type().getEnumConstants();
+        if (constants == null) return;
+        int index = 0;
+        for (int i = 0; i < constants.length; i++) if (constants[i] == setting.value()) index = i;
+        setting.set(constants[(index + 1) % constants.length]);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT || keyCode == GLFW.GLFW_KEY_ESCAPE) { close(); return true; }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public void close() {
+        ModulesConfig.save(EmberFabricClient.moduleConfigPath());
+        super.close();
+    }
 }

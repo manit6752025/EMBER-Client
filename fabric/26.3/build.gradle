@@ -6,7 +6,9 @@ version = providers.gradleProperty("mod_version").get()
 group = providers.gradleProperty("maven_group").get()
 
 def minecraftVersion = "26.3"
-base { archivesName = "ember-client-fabric-${minecraftVersion}" }
+base {
+    archivesName = "ember-client-fabric-${minecraftVersion}"
+}
 
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
@@ -15,13 +17,15 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraftVersion}"
-    implementation "net.fabricmc:fabric-loader:0.19.5"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
     implementation "net.fabricmc.fabric-api:fabric-api:0.169.0+26.3"
     implementation project(":common")
 }
 
 java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
     withSourcesJar()
 }
 
@@ -32,14 +36,16 @@ tasks.withType(JavaCompile).configureEach {
 
 processResources {
     inputs.property("version", project.version)
-    filesMatching("fabric.mod.json") { expand("version": project.version) }
+    filesMatching("fabric.mod.json") {
+        expand("version": project.version)
+    }
 }
 
 jar {
+    // Bundle the Minecraft-independent EMBER core into the distributable mod.
     dependsOn(":common:classes")
     from(project(":common").sourceSets.main.output)
 }
 
-loom {
-    useLegacyMixinAp = true
 }
+

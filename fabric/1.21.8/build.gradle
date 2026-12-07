@@ -49,6 +49,6 @@ jar {
 }
 
 loom {
-    useLegacyMixinAp = true
+    mixin { mixin { mixin { useLegacyMixinAp = true } } }
 }
 

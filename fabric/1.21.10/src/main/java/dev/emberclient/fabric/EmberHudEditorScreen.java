@@ -1,7 +1,6 @@
 package dev.emberclient.fabric;
 
 import java.util.List;
-import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -32,9 +31,9 @@ public final class EmberHudEditorScreen extends Screen {
                 new Element("keystrokes", "KEYSTROKES", 8, 226, 94, 72),
                 new Element("bedwars", "BEDWARS HUD", right, 8, 164, 82),
                 new Element("inventory", "HOTBAR INVENTORY", Math.max(8, (width - 222) / 2), Math.max(8, height - 86), 222, 42),
-                new Element("direction", "DIRECTION HUD", Math.max(8, (width - 196) / 2), 104, 196, 34),
-                new Element("dimension", "DIMENSION / BIOME", Math.max(8, width - 228), 144, 220, 18),
-                new Element("memory", "JAVA HEAP MONITOR", Math.max(8, width - 184), 166, 176, 18)
+                new Element("direction", "DIRECTION HUD", Math.max(8, (width - 196) / 2), 94, 196, 34),
+                new Element("dimension", "DIMENSION / BIOME", 8, 118, 220, 18),
+                new Element("memory", "JAVA HEAP MONITOR", 8, 140, 176, 18)
         );
     }
 
@@ -69,10 +68,8 @@ public final class EmberHudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(Click click, boolean doubled) {
-        double mouseX = click.x();
-        double mouseY = click.y();
-        if (click.button() == 0) {
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0) {
             List<Element> items = elements();
             for (int i = items.size() - 1; i >= 0; i--) {
                 Element element = items.get(i);
@@ -88,14 +85,12 @@ public final class EmberHudEditorScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(click, doubled);
+        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
-    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
-        double mouseX = click.x();
-        double mouseY = click.y();
-        if (draggingId != null && click.button() == 0) {
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+        if (draggingId != null && button == 0) {
             Element element = elements().stream().filter(item -> item.id().equals(draggingId)).findFirst().orElse(null);
             if (element != null) {
                 int x = Math.min(Math.max(0, (int) mouseX - dragOffsetX), Math.max(0, width - element.width()));
@@ -104,17 +99,17 @@ public final class EmberHudEditorScreen extends Screen {
             }
             return true;
         }
-        return super.mouseDragged(click, deltaX, deltaY);
+        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(Click click) {
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (draggingId != null) {
             EmberHudLayout.save();
             draggingId = null;
             return true;
         }
-        return super.mouseReleased(click);
+        return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override

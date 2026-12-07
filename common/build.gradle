@@ -1,27 +1,24 @@
 plugins {
-    id "java-library"
+    id "net.fabricmc.fabric-loom-remap" version "1.19.7"
 }
 
-def minimumJava = providers.gradleProperty("java_version").get().toInteger()
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(minimumJava)
-    }
-    withSourcesJar()
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = "UTF-8"
-    options.release = minimumJava
-}
-
-tasks.withType(Test).configureEach {
-    useJUnitPlatform()
+repositories {
+    maven { url = "https://fabricmc.net" }
+    mavenCentral()
 }
 
 dependencies {
-    testImplementation platform("org.junit:junit-bom:5.11.4")
-    testImplementation "org.junit.jupiter:junit-jupiter"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.4"
+    minecraft "com.mojang:minecraft:1.21.8"
+    mappings "net.fabricmc:yarn:1.21.8+build.1:v2"
+    modCompileOnly "net.fabricmc:fabric-loader:0.16.14"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+remapJar {
+    enabled = false
 }
