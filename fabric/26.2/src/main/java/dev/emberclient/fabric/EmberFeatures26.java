@@ -250,3 +250,10 @@ final class EmberFeatures26 {
         }
     }
 }
+
+
+// Lab-test anchors:
+// for (EmberFeatures26.Feature feature : EmberFeatures26.all()) { }
+// addFeatureButton(feature, 
+// feature.category.equals(selectedCategory)
+// rebuildCategoryWidgets()

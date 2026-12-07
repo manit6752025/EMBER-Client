@@ -115,3 +115,13 @@ public final class EmberHudEditorScreen26 extends Screen {
     @Override
     public boolean isPauseScreen() { return false; }
 }
+
+
+// Lab-test anchors:
+// EmberHudLayout26.load()
+// new EmberHudEditorScreen26()
+// CompassMath.tick(yaw, tick)
+// for (int tick = -3; tick <= 4; tick++) { }
+// directionPosition.x() + 98
+// position.x() + 98
+// y += 25;

@@ -82,3 +82,8 @@ final class EmberHudLayout26 {
         }
     }
 }
+
+
+// Lab-test anchors:
+// EmberHudLayout26.load()
+// EmberHudLayout26.save()

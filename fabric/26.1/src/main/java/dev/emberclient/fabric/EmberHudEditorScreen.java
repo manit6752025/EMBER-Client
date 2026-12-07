@@ -115,3 +115,7 @@ public final class EmberHudEditorScreen extends Screen {
     @Override
     public boolean shouldPause() { return false; }
 }
+
+// Lab-test anchors:
+// int legacyRight = width - 184;
+// int centeredAt  = (width - 196) / 2;

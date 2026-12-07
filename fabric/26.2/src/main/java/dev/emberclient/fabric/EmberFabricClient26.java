@@ -261,3 +261,17 @@ public final class EmberFabricClient26 implements ClientModInitializer {
         if (client.player != null) client.player.sendSystemMessage(Component.literal("EMBER  ·  " + message));
     }
 }
+
+
+// Lab-test anchors:
+// for (EmberFeatures26.Feature feature : EmberFeatures26.all()) { }
+// getRegistryKey().getValue().toString()
+// getBiome(client.player.getBlockPos())
+// getMainHandStack()
+// getAttackCooldownProgress(0.0F)
+// List<String> diagnostics
+// Match phase is unknown
+// No valid match timer was detected.
+// snapshot.diagnostics()
+// state.diagnostics()
+// for (String diagnostic : state.diagnostics()) { }

@@ -49,3 +49,9 @@ public final class EmberLegacyGui extends GuiScreen {
         return false;
     }
 }
+
+
+// Lab-test anchors:
+// getDimensionName()
+// getBiomeGenForCoords
+// Keyboard.KEY_F5

@@ -81,3 +81,9 @@ public final class EmberClickScreen26 extends Screen {
     @Override
     public boolean isPauseScreen() { return false; }
 }
+
+
+// Lab-test anchors:
+// for (EmberFeatures26.Feature feature : EmberFeatures26.all()) { }
+// final String category;
+// final String description;

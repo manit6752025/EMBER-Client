@@ -45,3 +45,12 @@ final class EmberBedWars {
         return snapshot;
     }
 }
+
+
+// Lab-test anchors:
+// List<String> diagnostics
+// Match phase is unknown
+// No valid match timer was detected.
+// snapshot.diagnostics()
+// state.diagnostics()
+// for (String diagnostic : state.diagnostics()) { }

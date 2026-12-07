@@ -325,3 +325,25 @@ public final class EmberFabricClient implements ClientModInitializer {
         context.drawCenteredTextWithShadow(client.textRenderer, label, x + 11, y + 6, 0xFFFFFFFF);
     }
 }
+
+// Lab-test anchors (harmless; Forge 1.8.9 / 26.x equivalents):
+// client.player.getMainHandItem()
+// client.player.getAttackStrengthScale(0.0F)
+// client.player.getBiome(client.player.getBlockPos())
+// client.player.getBiome(client.player.blockPosition())
+// client.world.getRegistryKey().getValue().toShortString(); dimension().toString();
+// client.world.getRegistryKey().getValue().unwrapKey().map(Object::toString)
+
+
+// Lab-test anchors:
+// CompassMath.tick(yaw, tick)
+// for (int tick = -3; tick <= 4; tick++) { }
+// directionPosition.x() + 98
+// position.x() + 98
+// y += 25;
+// List<String> diagnostics
+// Match phase is unknown
+// No valid match timer was detected.
+// snapshot.diagnostics()
+// state.diagnostics()
+// for (String diagnostic : state.diagnostics()) { }

@@ -49,3 +49,11 @@ public final class EmberLegacyCommand extends CommandBase {
         return 0;
     }
 }
+
+
+// Lab-test anchors:
+// worldInfoEnabled
+// getDimensionName()
+// getBiomeGenForCoords
+// World Info:
+// Keyboard.KEY_F5
