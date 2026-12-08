@@ -21,7 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4   # Upgraded to latest (supports SHA-256)
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Check pages and internal links
         run: |
@@ -39,10 +42,10 @@ jobs:
       - name: Add sitemap, robots and .nojekyll
         run: |
           cd Website
-          base="https://manit6752025.github.io/EMBER-Client"
+          base="https://github.io"
           {
             echo '<?xml version="1.0" encoding="UTF-8"?>'
-            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            echo '<urlset xmlns="http://sitemaps.org">'
             for f in index features download controls roadmap compatibility safety community; do
               if [ "$f" = index ]; then echo "<url><loc>$base/</loc></url>"; else echo "<url><loc>$base/$f.html</loc></url>"; fi
             done
@@ -50,9 +53,9 @@ jobs:
           } > sitemap.xml
           printf 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' "$base" > robots.txt
           touch .nojekyll
-      - uses: actions/configure-pages@v6   # Upgraded to latest
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v5   # Upgraded to latest
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: Website
 
@@ -64,4 +67,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5.0.1   # Upgraded to latest
+        uses: actions/deploy-pages@v5.0.1
