@@ -22,8 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4   # Upgraded to latest (supports SHA-256)
-        with:
-          ref: ${{ github.sha }}
 
       - name: Check pages and internal links
         run: |
@@ -38,7 +36,6 @@ jobs:
             done
           done
           test "$bad" = 0
-
       - name: Add sitemap, robots and .nojekyll
         run: |
           cd Website
@@ -53,7 +50,6 @@ jobs:
           } > sitemap.xml
           printf 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' "$base" > robots.txt
           touch .nojekyll
-
       - uses: actions/configure-pages@v6   # Upgraded to latest
 
       - uses: actions/upload-pages-artifact@v5   # Upgraded to latest
