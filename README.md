@@ -3,6 +3,7 @@
 <img src="assets/ember-logo.svg" width="82%" alt="EMBER Client"/>
 
 **A modular Minecraft client with a premium dark interface, minigame-aware HUDs and a private test lab.**
+Note this client has hacking or cheating features though they my be disabled
 
 [![Status](https://img.shields.io/badge/status-early%20development-FF6A00?style=for-the-badge&labelColor=090A0F)](ROADMAP.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.8%20baseline-FFB000?style=for-the-badge&labelColor=090A0F)](#compatibility)
