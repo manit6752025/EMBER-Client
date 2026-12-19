@@ -7,51 +7,32 @@ import static org.junit.jupiter.api.Assertions.*;
 class SettingTest {
     @Test
     void startsAtDefaultAndCanBeChangedAndReset() {
-        Setting<Boolean> setting = new Setting<>(
-                "hud.fps", "FPS counter", "Show the FPS counter",
-                Boolean.class, true, value -> true
-        );
-
+        Setting<Boolean> setting = Setting.bool("hud.fps", "FPS counter", true);
         assertTrue(setting.value());
-        assertTrue(setting.isDefault());
-
-        setting.setValue(false);
+        setting.set(false);
         assertFalse(setting.value());
-        assertFalse(setting.isDefault());
-
         setting.reset();
         assertTrue(setting.value());
-        assertTrue(setting.isDefault());
     }
 
     @Test
     void rejectsValuesOutsideTheConfiguredRange() {
-        Setting<Integer> scale = new Setting<>(
-                "hud.scale", "HUD scale", "Scale percentage",
-                Integer.class, 100, value -> value >= 50 && value <= 200
-        );
-
-        assertThrows(IllegalArgumentException.class, () -> scale.setValue(201));
-        assertEquals(100, scale.value());
+        Setting<Double> scale = Setting.number("hud.scale", "HUD scale", 100.0, 50.0, 200.0);
+        assertThrows(IllegalArgumentException.class, () -> scale.set(201.0));
+        assertEquals(100.0, scale.value());
     }
 
     @Test
     void rejectsInvalidDefaults() {
-        assertThrows(IllegalArgumentException.class, () -> new Setting<>(
-                "hud.scale", "HUD scale", "Scale percentage",
-                Integer.class, 10, value -> value >= 50 && value <= 200
-        ));
+        assertThrows(IllegalArgumentException.class,
+                () -> Setting.number("hud.scale", "HUD scale", 10.0, 50.0, 200.0));
     }
 
     @Test
     @SuppressWarnings({"rawtypes", "unchecked"})
     void checksRuntimeValueType() {
-        Setting raw = new Setting<>(
-                "hud.enabled", "HUD enabled", "Enable HUD",
-                Boolean.class, true, value -> true
-        );
-
-        assertThrows(IllegalArgumentException.class, () -> raw.setValue("yes"));
+        Setting raw = Setting.bool("hud.enabled", "HUD enabled", true);
+        assertThrows(IllegalArgumentException.class, () -> raw.set("yes"));
         assertEquals(Boolean.TRUE, raw.value());
     }
 }

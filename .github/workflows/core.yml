@@ -19,32 +19,33 @@ env:
 
 jobs:
   core-tests:
-    name: Core tests (JDK ${{ matrix.java }})
+    name: Core tests (Java 21 toolchain / Java 25 Gradle)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        java: ["21", "22", "23", "24", "25"]
     steps:
       - uses: actions/checkout@v6
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - name: Set up Java 21 and 25 toolchains
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          java-version: |
+            21
+            25
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
-      - name: Verify toolchain
-        run: java -version
+      - name: Verify Gradle runtime and Java toolchains
+        run: |
+          java -version
+          echo "Java 21: $JAVA_HOME_21_X64"
+          echo "Java 25: $JAVA_HOME_25_X64"
       - name: Run core tests
-        run: ./gradlew --no-daemon -Dorg.gradle.java.home=$JAVA_HOME -Pinclude_fabric=false :common:test
+        run: ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=false :common:test
 
   fabric:
-    name: Fabric ${{ matrix.mc }} / Java ${{ matrix.java }}
+    name: Fabric ${{ matrix.mc }} / Java ${{ matrix.java }} toolchain
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -63,17 +64,19 @@ jobs:
       - uses: actions/checkout@v6
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Set up Java ${{ matrix.java }}
-        uses: actions/setup-java@v4
+      - name: Set up Java 21 and 25 toolchains
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          java-version: |
+            21
+            25
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
       - name: Build remapped Fabric mod
-        run: ./gradlew --no-daemon -Dorg.gradle.java.home=$JAVA_HOME -Pinclude_fabric=true -Pfabric_target=${{ matrix.mc }} :${{ matrix.project }}:build
+        run: ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=true -Pfabric_target=${{ matrix.mc }} :${{ matrix.project }}:build
       - uses: actions/upload-artifact@v4
         with:
           name: ember-client-fabric-${{ matrix.mc }}
@@ -84,26 +87,22 @@ jobs:
             !fabric/${{ matrix.mc }}/build/libs/*-dev.jar
 
   legacy-forge:
-    name: Forge 1.8.9 / Java 8
+    name: Forge 1.8.9 / Java 8 / Gradle 2.14.1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Set up Java 8 and 21
-        uses: actions/setup-java@v4
+      - name: Set up Java 8
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: |
-            8
-            21
+          java-version: "8"
+      - name: Set up Gradle 2.14.1 for ForgeGradle 2.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "2.14.1"
       - name: Build Forge 1.8.9 adapter
         working-directory: legacy/1.8.9
-        run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew --no-daemon -Dorg.gradle.java.home=$JAVA_HOME -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64 -Pmod_version=0.0.2 build
-          else
-            gradle --no-daemon -Dorg.gradle.java.home=$JAVA_HOME -Pmod_version=0.0.2 build
-          fi
+        run: gradle --no-daemon -Pmod_version=0.0.2 build
       - name: Verify legacy mod metadata
         run: |
           JAR=$(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)

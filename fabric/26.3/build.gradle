@@ -46,6 +46,3 @@ jar {
     dependsOn(":common:classes")
     from(project(":common").sourceSets.main.output)
 }
-
-}
-
