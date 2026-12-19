@@ -87,10 +87,9 @@ A single JAR is never assumed to work across Minecraft releases. EMBER uses a sh
 
 | Target | Status |
 |---|---|
-| Java 1.21.8 | Baseline adapter, first controls in. Needs CI and an in-game launch test. |
-| Newer 1.21.x | Planned as independent targets once dependencies are confirmed |
-| 26.x line | Planned as independent targets |
-| 26.3 | Tracked. Not advertised until CI builds and a launch smoke test pass. |
+| Java 1.21.8 | Baseline adapter; CI build and tests run on every main update. In-game launch testing is still required. |
+| Java 1.21.9–1.21.11 | Separate adapters built against their exact game and Fabric API versions; in-game launch testing is still required. |
+| 26.x line | Porting work in progress. Not included in CI or release downloads until the code is migrated to Mojang's unobfuscated names and passes its own build tests. |
 | Bedrock | Separate companion world |
 
 Release downloads will be published per Minecraft version. Never install a JAR built for a different game version.
@@ -99,13 +98,13 @@ Release downloads will be published per Minecraft version. Never install a JAR b
 
 ## Editable client configuration
 
-All supported adapters now store their supported client settings in `.minecraft/config/ember/client.yml`: Fabric 1.21.8–1.21.11, Fabric 26.1.2/26.2/26.3 and Forge 1.8.9. The modern Fabric adapters persist module enablement, keybinds and toggle/hold modes; Forge 1.8.9 currently persists its three HUD visibility settings. The file is generated on first save and can be edited while Minecraft is closed. Modern adapters validate the schema version, ignore invalid values in favour of safe defaults, and use a temporary file with an atomic replace where supported. Existing 1.21.x `keybinds.properties` files are imported when no YAML file exists. See [docs/client.example.yml](docs/client.example.yml) for the modern schema. This is a deliberately small YAML subset for EMBER's own settings, not a general-purpose YAML interpreter.
+The verified release adapters store their supported client settings in `.minecraft/config/ember/client.yml`: Fabric 1.21.8–1.21.11 and Forge 1.8.9. The separate 26.x source port is not yet a supported build or release target. The modern Fabric adapters persist module enablement, keybinds and toggle/hold modes; Forge 1.8.9 currently persists its three HUD visibility settings. The file is generated on first save and can be edited while Minecraft is closed. Modern adapters validate the schema version, ignore invalid values in favour of safe defaults, and use a temporary file with an atomic replace where supported. Existing 1.21.x `keybinds.properties` files are imported when no YAML file exists. See [docs/client.example.yml](docs/client.example.yml) for the modern schema. This is a deliberately small YAML subset for EMBER's own settings, not a general-purpose YAML interpreter.
 
 Fabric 26.x also supports local settings profiles through `.ember profile save <name>`, `.ember profile load <name>` and `.ember profile list`. Profile names are restricted to letters, digits, `_` and `-`; profile files are stored locally under `config/ember/profiles/` and are never uploaded.
 
 ## Release asset layout
 
-Each full release is intended to publish a version-matched Java client JAR and an install ZIP for every supported Java target: Fabric 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3, plus Forge 1.8.9. Each modern install ZIP bundles its exact JAR, installation notes and the matching original EMBER BedWars resource pack, so users do not need to generate the pack themselves. The resource pack is selected in Minecraft's Resource Packs screen after installation; it is not silently enabled. The release also includes `SHA256SUMS.txt` and GitHub's source-code ZIP/TAR.GZ archives. A `.mcworld` is published only when a genuine exported Bedrock world passes packaging validation.
+Each full release publishes a version-matched Java client JAR and install ZIP for the verified targets: Fabric 1.21.8, 1.21.9, 1.21.10 and 1.21.11, plus Forge 1.8.9. Each Fabric install ZIP bundles its exact JAR, installation notes and matching original EMBER BedWars resource pack, so users do not need to generate the pack themselves. The 26.x source port is kept separate until its Mojang-mappings migration and CI builds are complete. The resource pack is selected in Minecraft's Resource Packs screen after installation; it is not silently enabled. The release also includes `SHA256SUMS.txt` and GitHub's source-code ZIP/TAR.GZ archives. A `.mcworld` is published only when a genuine exported Bedrock world passes packaging validation.
 
 ## Architecture
 

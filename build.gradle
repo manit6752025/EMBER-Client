@@ -11,4 +11,19 @@ subprojects {
     repositories {
         mavenCentral()
     }
+
+    // Only the packaged modules referenced by EmberModules are executable.
+    // The generated per-block/per-entity source stubs in this directory do
+    // not declare a Java package and are not registered by the client.
+    // Exclude those orphan stubs from compilation while preserving the
+    // real, package-qualified modules.
+    plugins.withId("java") {
+        sourceSets.main.java.exclude { entry ->
+            def path = entry.file.toPath().normalize().toString().replace('\\', '/')
+            def moduleSource = path.contains('/src/main/java/dev/emberclient/fabric/modules/')
+            moduleSource && !entry.file.getText('UTF-8').readLines().any {
+                it.trim() == 'package dev.emberclient.fabric.modules;'
+            }
+        }
+    }
 }

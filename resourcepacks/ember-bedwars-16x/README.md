@@ -6,7 +6,7 @@ This is an original, lightweight PvP overlay pack generated from the pixel-art s
 - A custom EMBER totem
 - A low-visibility player fire overlay
 - A dark violet/cyan pack icon
-- Version-specific pack metadata for Java 1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.2 and 26.3
+- Version-specific pack metadata for Java 1.21.8, 1.21.9–1.21.10, 1.21.11 and the 26.1–26.3 format line. The 26.x pack variants are resource-pack assets only; they do not imply a compatible 26.x client JAR is available.
 
 ## Build
 
