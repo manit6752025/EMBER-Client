@@ -1,0 +1,3 @@
+Release v0.0.2 only after every required main CI job succeeds.
+Verified client targets: Fabric 1.21.8 and Forge 1.8.9.
+All generated BedWars resource-pack variants are attached separately.
