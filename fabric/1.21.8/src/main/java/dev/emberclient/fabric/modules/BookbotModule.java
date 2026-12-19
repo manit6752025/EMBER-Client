@@ -22,7 +22,7 @@ import net.minecraft.registry.Registries;
 
 public final class BookbotModule extends Module {
     public BookbotModule() { super("bookbot", "BookBot", "Writes into books", ModuleCategory.PLAYER); }
-    public final Setting<String> text = add(Setting.text("text", "Text", "EMBER"));
+    public final Setting<String> text = add(Setting.string("text", "Text", "EMBER"));
 
     @Override public void onTick() {
         var c = MinecraftClient.getInstance();

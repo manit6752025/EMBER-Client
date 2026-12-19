@@ -55,6 +55,17 @@ public final class ModuleRegistry {
         return out.toString();
     }
 
+    private static String quoteYamlString(String value) {
+        return "'" + value.replace("'", "''") + "'";
+    }
+
+    private static String unquoteYamlString(String value) {
+        if (value.length() >= 2 && value.startsWith("'") && value.endsWith("'")) {
+            return value.substring(1, value.length() - 1).replace("''", "'");
+        }
+        return value;
+    }
+
     public void loadYaml(List<String> lines) {
         Module current = null;
         for (String raw : lines) {
@@ -83,6 +94,7 @@ public final class ModuleRegistry {
         try {
             if (setting.type() == Boolean.class) setting.set(Boolean.parseBoolean(rawValue));
             else if (setting.type() == Double.class) setting.set(Double.parseDouble(rawValue));
+            else if (setting.type() == String.class) setting.set(unquoteYamlString(rawValue));
             else if (setting.type().isEnum()) {
                 setting.set(Enum.valueOf((Class<? extends Enum>) setting.type(), rawValue));
             }

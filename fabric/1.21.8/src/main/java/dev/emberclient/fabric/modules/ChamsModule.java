@@ -32,7 +32,9 @@ public final class ChamsModule extends Module {
         float a = alpha.value().floatValue();
         for (LivingEntity e : c.world.getEntitiesByClass(LivingEntity.class,
                 c.player.getBoundingBox().expand(range.value()), LivingEntity::isAlive)) {
-            VertexRendering.drawFilledBox(m, buf, e.getBoundingBox(),
+            var box = e.getBoundingBox();
+            VertexRendering.drawFilledBox(m, buf,
+                    box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ,
                     e instanceof PlayerEntity ? 0.62f : 0.95f, 0.42f, 0.98f, a);
         }
     }

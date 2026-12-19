@@ -116,6 +116,10 @@ public final class EmberClickScreen extends Screen {
                 String value = String.format(java.util.Locale.ROOT, "%.2f", setting.value());
                 context.drawTextWithShadow(textRenderer, value, trackX, y + 1, 0xFFCDBBFF);
                 y += 28;
+            } else if (setting.type() == String.class) {
+                context.drawTextWithShadow(textRenderer, String.valueOf(setting.value()),
+                        rightX() + 8, y + 12, 0xFFCDBBFF);
+                y += 26;
             } else if (setting.type().isEnum()) {
                 context.fill(rightX() + 8, y + 11, rightX() + rightW() - 8, y + 22, 0xFF233046);
                 context.drawTextWithShadow(textRenderer, setting.value().toString(),
@@ -151,7 +155,7 @@ public final class EmberClickScreen extends Screen {
             int settingY = top() + 36;
             for (Setting<?> setting : selected.settings()) {
                 if (setting.type() == Boolean.class && mouseY >= settingY && mouseY <= settingY + 14) {
-                    setting.set(!(Boolean) setting.value());
+                    toggleBoolean(setting);
                     return true;
                 }
                 if (setting.type() == Double.class && mouseY >= settingY && mouseY <= settingY + 20) {
@@ -179,6 +183,12 @@ public final class EmberClickScreen extends Screen {
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (dragging != null) { dragging = null; ModulesConfig.save(EmberFabricClient.moduleConfigPath()); return true; }
         return super.mouseReleased(mouseX, mouseY, button);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void toggleBoolean(Setting<?> setting) {
+        Setting<Boolean> booleanSetting = (Setting<Boolean>) setting;
+        booleanSetting.set(!booleanSetting.value());
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

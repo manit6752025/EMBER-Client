@@ -25,7 +25,7 @@ public final class ScaffoldModule extends Module {
 
         RotationManager.applyNow(client.player);
         client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND,
-                new BlockHitResult(client.player.getPos().down(), Direction.UP, below, false));
+                new BlockHitResult(client.player.getPos().add(0.0, -1.0, 0.0), Direction.UP, below, false));
         client.player.swingHand(Hand.MAIN_HAND);
     }
 }

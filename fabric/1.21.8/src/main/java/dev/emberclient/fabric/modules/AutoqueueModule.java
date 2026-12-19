@@ -22,7 +22,7 @@ import net.minecraft.registry.Registries;
 
 public final class AutoqueueModule extends Module {
     public AutoqueueModule() { super("autoqueue", "AutoQueue", "Requeues after death", ModuleCategory.PLAYER); }
-    public final Setting<String> command = add(Setting.text("command", "Command", "/play bedwars_four_four"));
+    public final Setting<String> command = add(Setting.string("command", "Command", "/play bedwars_four_four"));
     public final Setting<Double> delay = add(Setting.number("delay", "Delay s", 2.0, 0.5, 10.0));
     private boolean queued;
 

@@ -13,7 +13,7 @@ public final class SpeedModule extends Module {
     @Override
     public void onTick() {
         var client = MinecraftClient.getInstance();
-        if (client.player == null || client.player.isOnGround() || client.player.isFallFlying()) return;
+        if (client.player == null || client.player.isOnGround() || client.player.isGliding()) return;
         var velocity = client.player.getVelocity();
         if (velocity.horizontalLength() < 0.01) return;
         double factor = multiplier.value();

@@ -1,10 +1,34 @@
 package dev.emberclient.core.settings;
 
 import org.junit.jupiter.api.Test;
+import dev.emberclient.core.module.Module;
+import dev.emberclient.core.module.ModuleCategory;
+import dev.emberclient.core.module.ModuleRegistry;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SettingTest {
+    private static final class TestModule extends Module {
+        private final Setting<String> message = add(Setting.string("message", "Message", "default"));
+        private TestModule() { super("test", "Test", "Test module", ModuleCategory.PLAYER); }
+    }
+
+    @Test
+    void stringSettingsRoundTripThroughModuleYaml() {
+        ModuleRegistry registry = new ModuleRegistry();
+        TestModule module = new TestModule();
+        registry.register(module);
+        module.message.set("Hello: it's EMBER");
+
+        String yaml = registry.toYaml();
+        ModuleRegistry restored = new ModuleRegistry();
+        TestModule restoredModule = new TestModule();
+        restored.register(restoredModule);
+        restored.loadYaml(java.util.Arrays.asList(yaml.split("\\R")));
+
+        assertEquals("Hello: it's EMBER", restoredModule.message.value());
+    }
+
     @Test
     void startsAtDefaultAndCanBeChangedAndReset() {
         Setting<Boolean> setting = Setting.bool("hud.fps", "FPS counter", true);

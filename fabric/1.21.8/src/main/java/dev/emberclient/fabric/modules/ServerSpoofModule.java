@@ -22,5 +22,5 @@ import net.minecraft.registry.Registries;
 
 public final class ServerSpoofModule extends Module {
     public ServerSpoofModule() { super("serverSpoof", "ServerSpoof", "Fakes the client brand", ModuleCategory.PLAYER); }
-    public final Setting<String> brand = add(Setting.text("brand", "Brand", "vanilla"));
+    public final Setting<String> brand = add(Setting.string("brand", "Brand", "vanilla"));
 }

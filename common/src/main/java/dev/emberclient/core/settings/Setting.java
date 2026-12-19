@@ -28,6 +28,10 @@ public final class Setting<T> {
         return new Setting<>(id, label, Double.class, def, v -> v >= min && v <= max, null, min, max);
     }
 
+    public static Setting<String> string(String id, String label, String def) {
+        return new Setting<>(id, label, String.class, def, v -> true, null, null, null);
+    }
+
     public static <E extends Enum<E>> Setting<E> choice(String id, String label, E def) {
         return new Setting<>(id, label, def.getDeclaringClass(), def, v -> true, null, null, null);
     }

@@ -9,6 +9,7 @@ import dev.emberclient.fabric.EmberModules;
 import java.util.*;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.client.render.*;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.*;
@@ -28,7 +29,12 @@ public final class AutocompleteModule extends Module {
     @Override public void onTick() {
         var c = MinecraftClient.getInstance();
         if (c.player == null || !(c.currentScreen instanceof net.minecraft.client.gui.screen.ChatScreen chat)) return;
-        String text = chat.chatField.getText();
+        String text = chat.children().stream()
+                .filter(TextFieldWidget.class::isInstance)
+                .map(TextFieldWidget.class::cast)
+                .map(TextFieldWidget::getText)
+                .findFirst()
+                .orElse("");
         if (text.isEmpty()) return;
         if (HISTORY.contains(text)) return;
         HISTORY.addLast(text);
