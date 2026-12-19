@@ -1,8 +1,17 @@
 plugins {
-    id "java-library"
+    id "net.fabricmc.fabric-loom-remap" version "1.19.7"
+}
+
+repositories {
+    maven { url = "https://fabricmc.net" }
+    mavenCentral()
 }
 
 dependencies {
+    minecraft "com.mojang:minecraft:1.21.8"
+    mappings "net.fabricmc:yarn:1.21.8+build.1:v2"
+    modCompileOnly "net.fabricmc:fabric-loader:0.16.14"
+
     testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
@@ -15,4 +24,8 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+}
+
+remapJar {
+    enabled = false
 }
