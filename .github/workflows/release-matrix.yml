@@ -34,7 +34,7 @@ jobs:
           - { minecraft: "26.2",    project: "fabric-26_2",    java: "25" }
           - { minecraft: "26.3",    project: "fabric-26_3",    java: "25" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Set up Java ${{ matrix.java }}
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-fabric]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Resolve release version
         id: version
         shell: bash

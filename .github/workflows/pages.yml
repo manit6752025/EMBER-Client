@@ -23,7 +23,13 @@ jobs:
     env:
       GIT_DEFAULT_HASH: sha256
     steps:
+<<<<<<< HEAD
       - uses: actions/checkout@v4
+=======
+      - uses: actions/checkout@v6   # Upgraded to latest (supports SHA-256)
+        with:
+          ref: ${{ github.sha }}
+>>>>>>> 1ca1ccf (Update Workflows)
 
       - name: Check pages and internal links
         run: |

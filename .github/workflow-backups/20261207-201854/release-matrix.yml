@@ -1,0 +1,72 @@
+name: EMBER full multi-version release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version without the v prefix
+        required: true
+        type: string
+        default: "0.0.2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ember-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-fabric:
+    name: Fabric ${{ matrix.minecraft }} / Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { minecraft: "1.21.8",  project: "fabric-1_21_8",  java: "21" }
+          - { minecraft: "1.21.9",  project: "fabric-1_21_9",  java: "21" }
+          - { minecraft: "1.21.10", project: "fabric-1_21_10", java: "21" }
+          - { minecraft: "1.21.11", project: "fabric-1_21_11", java: "21" }
+          - { minecraft: "26.1.2",  project: "fabric-26_1_2",  java: "25" }
+          - { minecraft: "26.2",    project: "fabric-26_2",    java: "25" }
+          - { minecraft: "26.3",    project: "fabric-26_3",    java: "25" }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+      - name: Set up Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.3"   # 9.9.1 may not exist; 9.9.3 is documented
+      - name: Build this exact adapter
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then VERSION="${{ inputs.version }}"; fi
+          gradle --no-daemon -Pinclude_fabric=true -Pfabric_target=${{ matrix.minecraft }} -Pmod_version="$VERSION" :${{ matrix.project }}:build
+      - name: Verify and name distributable JAR
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          mapfile -t JARS < <(find "fabric/${{ matrix.minecraft }}/build/libs" -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-dev.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
+          if [[ "${#JARS[@]}" -ne 1 ]]; then
+            echo "Expected exactly one JAR, found ${#JARS[@]}"; printf '%s\n' "${JARS[@]}"; exit 1
+          fi
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then VERSION="${{ inputs.version }}"; fi
+          cp "${JARS[0]}" "release-assets/ember-client-fabric-${{ matrix.minecraft }}-${VERSION}.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ember-fabric-${{ matrix.minecraft }}
+          path: release-assets/*.jar
+          if-no-files-found: error
+          retention-days: 14
