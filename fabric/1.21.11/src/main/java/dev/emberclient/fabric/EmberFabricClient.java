@@ -8,7 +8,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -31,8 +30,8 @@ public final class EmberFabricClient implements ClientModInitializer {
         HudElementRegistry.addLast(Identifier.of("emberclient", "status_hud"),
                 (context, tickCounter) -> renderHud(context));
 
-        WorldRenderEvents.LAST.register(context -> {
-            if (EmberModules.ESP.isEnabled()) EmberModules.ESP.render(context.matrixStack(), context.consumers());
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> {
+            if (EmberModules.ESP.isEnabled()) EmberModules.ESP.render(context.matrices(), context.consumers());
         });
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> ModulesConfig.save(moduleConfigPath()));

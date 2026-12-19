@@ -5,7 +5,6 @@ import dev.emberclient.fabric.modules.*;
 
 public final class EmberModules {
     public static final ModuleRegistry REGISTRY = new ModuleRegistry();
-    public static AnticheatProfile currentProfile = AnticheatProfile.VANILLA;
 
     public static final AmbienceModule AMBIENCE = new AmbienceModule();
     public static final AntibotModule ANTIBOT = new AntibotModule();
