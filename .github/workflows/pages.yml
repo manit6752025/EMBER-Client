@@ -17,19 +17,14 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      GIT_DEFAULT_HASH: sha256
     steps:
-<<<<<<< HEAD
-      - uses: actions/checkout@v4
-=======
-      - uses: actions/checkout@v6   # Upgraded to latest (supports SHA-256)
-        with:
-          ref: ${{ github.sha }}
->>>>>>> 1ca1ccf (Update Workflows)
+      - uses: actions/checkout@v6
 
       - name: Check pages and internal links
         run: |
@@ -47,10 +42,10 @@ jobs:
       - name: Add sitemap, robots and .nojekyll
         run: |
           cd Website
-          base="https://github.io"
+          base="https://manit6752025.github.io/EMBER-Client"
           {
             echo '<?xml version="1.0" encoding="UTF-8"?>'
-            echo '<urlset xmlns="http://sitemaps.org">'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             for f in index features download controls roadmap compatibility safety community; do
               if [ "$f" = index ]; then echo "<url><loc>$base/</loc></url>"; else echo "<url><loc>$base/$f.html</loc></url>"; fi
             done

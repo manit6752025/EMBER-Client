@@ -14,6 +14,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   core-tests:
     name: Core tests (JDK ${{ matrix.java }})
@@ -85,18 +88,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Make gradlew executable
-        run: chmod +x gradlew
       - name: Set up Java 8
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "8"
       - name: Build Forge 1.8.9 adapter
+        working-directory: legacy/1.8.9
         run: |
-          if [ -f legacy/1.8.9/gradlew ]; then chmod +x legacy/1.8.9/gradlew; fi
-          ./legacy/1.8.9/gradlew --no-daemon -Pmod_version=0.0.2 build || \
-            (cd legacy/1.8.9 && gradle --no-daemon -Pmod_version=0.0.2 build)
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            ./gradlew --no-daemon -Pmod_version=0.0.2 build
+          else
+            gradle --no-daemon -Pmod_version=0.0.2 build
+          fi
       - name: Verify legacy mod metadata
         run: |
           JAR=$(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)
