@@ -17,12 +17,8 @@ def includeFabric = providers.gradleProperty("include_fabric")
 
 if (includeFabric) {
     def adapters = [
-        "1.21.8" : "fabric-1_21_8",
-        "1.21.9" : "fabric-1_21_9",
-        "1.21.10": "fabric-1_21_10",
-        "1.21.11": "fabric-1_21_11",
-        // 26.x remains a separate Mojang-mappings port and is intentionally
-        // excluded until its sources are migrated and independently verified.
+        "1.21.8" : "fabric-1_21_8"
+        // 1.21.9–1.21.11 and 26.x remain source ports until independently verified.
     ]
     def requestedTarget = providers.gradleProperty("fabric_target").orNull
     def selected = requestedTarget == null ? adapters.keySet() : [requestedTarget]

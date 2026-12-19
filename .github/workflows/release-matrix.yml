@@ -1,41 +1,58 @@
-name: EMBER full multi-version release
+name: EMBER Client v0.0.2 release
 
 on:
-  push:
-    tags: [ "v*" ]
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Release version without the v prefix
-        required: true
-        type: string
-        default: "0.0.2"
+  workflow_run:
+    workflows: ["Core CI"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
 
 concurrency:
-  group: ember-release-${{ github.ref }}
+  group: ember-release-v0.0.2
   cancel-in-progress: false
 
 env:
   GIT_DEFAULT_HASH: sha256
-  INPUT_VERSION: ${{ inputs.version }}
+  INPUT_VERSION: "0.0.2"
 
 jobs:
-  build-fabric:
-    name: Fabric ${{ matrix.minecraft }} / Java ${{ matrix.java }}
+  build-resourcepack:
+    name: Generate all EMBER BedWars pack variants
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_commit.message == 'release: request v0.0.2' }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { minecraft: "1.21.8",  project: "fabric-1_21_8",  java: "21" }
-          - { minecraft: "1.21.9",  project: "fabric-1_21_9",  java: "21" }
-          - { minecraft: "1.21.10", project: "fabric-1_21_10", java: "21" }
-          - { minecraft: "1.21.11", project: "fabric-1_21_11", java: "21" }
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test and generate every resource-pack variant
+        run: |
+          python -m unittest discover -s resourcepacks/tests -v
+          python resourcepacks/ember-bedwars-16x/generate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ember-resourcepacks
+          path: resourcepacks/ember-bedwars-16x/dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  build-fabric:
+    name: Fabric 1.21.8 / Java 21
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_commit.message == 'release: request v0.0.2' }}
+    needs: [build-resourcepack]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ember-resourcepacks
+          path: release-inputs/resourcepacks
       - name: Make gradlew executable
         run: chmod +x gradlew
       - name: Set up Java 21 and 25 toolchains
@@ -49,34 +66,52 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
-      - name: Build this exact adapter
-        run: |
-          VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME#v}}"
-          ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=true -Pfabric_target=${{ matrix.minecraft }} -Pmod_version="$VERSION" :${{ matrix.project }}:build
-      - name: Verify and name distributable JAR
+      - name: Build verified Fabric adapter
+        run: ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=true -Pfabric_target=1.21.8 -Pmod_version="$INPUT_VERSION" :fabric-1_21_8:build
+      - name: Create versioned JAR and install ZIP
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p release-assets
-          mapfile -t JARS < <(find "fabric/${{ matrix.minecraft }}/build/libs" -maxdepth 1 -type f -name '*.jar' \
-            ! -name '*-dev.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
+          mkdir -p release-assets bundle/mods bundle/resourcepacks
+          mapfile -t JARS < <(find fabric/1.21.8/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-dev.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
           if [[ "${#JARS[@]}" -ne 1 ]]; then
-            echo "Expected exactly one JAR, found ${#JARS[@]}"; printf '%s\n' "${JARS[@]}"; exit 1
+            echo "::error::Expected one remapped Fabric JAR; found ${#JARS[@]}"
+            printf '%s\n' "${JARS[@]}"
+            exit 1
           fi
-          VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME#v}}"
-          cp "${JARS[0]}" "release-assets/ember-client-fabric-${{ matrix.minecraft }}-${VERSION}.jar"
+          JAR_NAME="ember-client-fabric-1.21.8-${INPUT_VERSION}.jar"
+          cp "${JARS[0]}" "release-assets/${JAR_NAME}"
+          cp "${JARS[0]}" "bundle/mods/${JAR_NAME}"
+          PACK="release-inputs/resourcepacks/EMBER-BedWars-16x-1.21.8.zip"
+          test -s "$PACK"
+          cp "$PACK" bundle/resourcepacks/
+          cat > bundle/INSTALL.txt <<'EOF'
+          EMBER Client — Fabric 1.21.8
+
+          1. Install Minecraft Java Edition 1.21.8.
+          2. Install Fabric Loader for Minecraft 1.21.8.
+          3. Copy the JAR from mods/ into your Minecraft mods folder.
+          4. Optionally copy the ZIP from resourcepacks/ into your resourcepacks folder.
+          5. Select EMBER BedWars 16x in Options > Resource Packs.
+
+          Do not use this JAR on other Minecraft versions. This is an early-access build.
+          EOF
+          (cd bundle && zip -qr "../release-assets/ember-client-fabric-1.21.8-${INPUT_VERSION}-install.zip" .)
       - uses: actions/upload-artifact@v4
         with:
-          name: ember-fabric-${{ matrix.minecraft }}
-          path: release-assets/*.jar
+          name: ember-fabric-1.21.8
+          path: release-assets/*
           if-no-files-found: error
           retention-days: 14
 
   build-legacy:
     name: Forge 1.8.9 / Java 8
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_commit.message == 'release: request v0.0.2' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - name: Set up Java 8
         uses: actions/setup-java@v5
         with:
@@ -92,62 +127,68 @@ jobs:
           "$RUNNER_TEMP/gradle-2.14.1/bin/gradle" --version
       - name: Build Forge 1.8.9 adapter
         working-directory: legacy/1.8.9
-        run: |
-          VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME#v}}"
-          gradle --no-daemon -Pmod_version="$VERSION" build
-      - name: Name the distributable JAR
+        run: gradle --no-daemon -Pmod_version="$INPUT_VERSION" build
+      - name: Create versioned JAR and install ZIP
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p release-assets
-          JAR=$(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n 1)
-          test -n "$JAR"
-          VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME#v}}"
-          cp "$JAR" "release-assets/ember-client-forge-1.8.9-${VERSION}.jar"
+          mkdir -p release-assets forge-bundle/mods
+          mapfile -t JARS < <(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | sort)
+          if [[ "${#JARS[@]}" -ne 1 ]]; then
+            echo "::error::Expected one Forge JAR; found ${#JARS[@]}"
+            printf '%s\n' "${JARS[@]}"
+            exit 1
+          fi
+          JAR_NAME="ember-client-forge-1.8.9-${INPUT_VERSION}.jar"
+          cp "${JARS[0]}" "release-assets/${JAR_NAME}"
+          cp "${JARS[0]}" "forge-bundle/mods/${JAR_NAME}"
+          cat > forge-bundle/INSTALL.txt <<'EOF'
+          EMBER Client — Forge 1.8.9
+
+          1. Install Minecraft Java Edition 1.8.9.
+          2. Install the matching Forge 1.8.9 build.
+          3. Copy the JAR from mods/ into your Minecraft mods folder.
+
+          This early-access package targets Forge 1.8.9 only.
+          EOF
+          (cd forge-bundle && zip -qr "../release-assets/ember-client-forge-1.8.9-${INPUT_VERSION}-install.zip" .)
       - uses: actions/upload-artifact@v4
         with:
           name: ember-forge-1.8.9
-          path: release-assets/*.jar
-          if-no-files-found: error
-          retention-days: 14
-
-  build-resourcepack:
-    name: Resource packs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Generate pack ZIPs
-        run: python resourcepacks/ember-bedwars-16x/generate.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ember-resourcepacks
-          path: resourcepacks/ember-bedwars-16x/dist/*.zip
+          path: release-assets/*
           if-no-files-found: error
           retention-days: 14
 
   publish:
-    name: Publish complete tested release
+    name: Publish v0.0.2 after green main CI
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_commit.message == 'release: request v0.0.2' }}
     runs-on: ubuntu-latest
     needs: [build-fabric, build-legacy, build-resourcepack]
     steps:
       - uses: actions/checkout@v6
-      - name: Resolve release version
-        id: version
-        shell: bash
-        run: |
-          VERSION="${INPUT_VERSION:-${GITHUB_REF_NAME#v}}"
-          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
-            echo "::error::Invalid release version: ${VERSION}"
-            exit 1
-          fi
-          echo "value=${VERSION}" >> "${GITHUB_OUTPUT}"
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/download-artifact@v4
         with:
           path: release-assets
           merge-multiple: true
+      - name: Validate release asset set
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            ember-client-fabric-1.21.8-0.0.2.jar \
+            ember-client-fabric-1.21.8-0.0.2-install.zip \
+            ember-client-forge-1.8.9-0.0.2.jar \
+            ember-client-forge-1.8.9-0.0.2-install.zip \
+            EMBER-BedWars-16x-1.21.8.zip \
+            EMBER-BedWars-16x-1.21.9-1.21.10.zip \
+            EMBER-BedWars-16x-1.21.11.zip \
+            EMBER-BedWars-16x-26.1.zip \
+            EMBER-BedWars-16x-26.2.zip \
+            EMBER-BedWars-16x-26.3.zip; do
+            test -s "release-assets/$file" || { echo "::error::Missing release asset: $file"; exit 1; }
+          done
       - name: Create SHA-256 manifest
         shell: bash
         run: |
@@ -156,17 +197,19 @@ jobs:
             cd release-assets
             shopt -s nullglob
             assets=( *.jar *.zip )
+            test "${#assets[@]}" -gt 0
             sha256sum "${assets[@]}" > SHA256SUMS.txt
           )
-          ls -la release-assets
+          ls -lh release-assets
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.version.outputs.value }}
-          target_commitish: main
-          name: EMBER Client v${{ steps.version.outputs.value }}
-          generate_release_notes: true
-          prerelease: ${{ contains(steps.version.outputs.value, '-') }}
-          fail_on_unmatched_files: false
+          tag_name: v0.0.2
+          target_commitish: ${{ github.event.workflow_run.head_sha }}
+          name: EMBER Client v0.0.2 — Early Access
+          body_path: docs/releases/v0.0.2.md
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
           files: |
             release-assets/*.jar
             release-assets/*.zip

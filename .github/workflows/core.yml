@@ -51,10 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mc: "1.21.8",  project: "fabric-1_21_8",  java: "21" }
-          - { mc: "1.21.9",  project: "fabric-1_21_9",  java: "21" }
-          - { mc: "1.21.10", project: "fabric-1_21_10", java: "21" }
-          - { mc: "1.21.11", project: "fabric-1_21_11", java: "21" }
+          - { mc: "1.21.8", project: "fabric-1_21_8", java: "21" }
     steps:
       - uses: actions/checkout@v6
       - name: Make gradlew executable
