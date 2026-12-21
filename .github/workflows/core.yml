@@ -80,7 +80,7 @@ jobs:
           unzip -p "${JARS[0]}" fabric.mod.json | grep -F '"id": "emberclient"'
           unzip -p "${JARS[0]}" fabric.mod.json | grep -F '"minecraft": "~${{ matrix.mc }}"'
           unzip -l "${JARS[0]}" | grep -F 'dev/emberclient/fabric/EmberFabricClient.class'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ember-client-fabric-${{ matrix.mc }}
           if-no-files-found: error
@@ -129,7 +129,7 @@ jobs:
         run: python -m unittest discover -s resourcepacks/tests -v
       - name: Generate pack ZIPs
         run: python resourcepacks/ember-bedwars-16x/generate.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ember-bedwars-16x-packs
           if-no-files-found: error
