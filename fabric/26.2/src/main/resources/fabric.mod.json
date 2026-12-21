@@ -3,16 +3,14 @@
   "id": "emberclient",
   "version": "${version}",
   "name": "EMBER Client",
-  "description": "A modular Minecraft client with a configurable HUD, combat modules, BedWars utilities and a premium interface.",
+  "description": "EMBER client compatibility baseline for Minecraft 26.2.",
   "environment": "client",
   "entrypoints": {
     "client": ["dev.emberclient.fabric.EmberFabricClient"]
   },
-  "mixins": ["ember.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.16.14",
+    "fabricloader": ">=0.20.1",
     "minecraft": "~26.2",
-    "java": ">=21",
-    "fabric-api": "*"
+    "java": ">=25"
   }
 }
