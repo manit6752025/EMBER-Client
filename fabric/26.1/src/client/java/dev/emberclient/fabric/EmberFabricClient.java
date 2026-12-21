@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -18,8 +18,8 @@ import org.lwjgl.glfw.GLFW;
 /**
  * First functional feature slice for the Mojang-mapped Minecraft 26.1 adapter.
  *
- * This port deliberately owns its source set and uses the 26.1 Fabric API:
- * local HUD toggles, a simple ClickGUI, and registered user-editable keymaps.
+ * Minecraft 26.1 uses extraction-based GUI rendering. This adapter keeps its
+ * 26.x client source set independent from the Yarn 1.21.x ports.
  */
 public final class EmberFabricClient implements ClientModInitializer {
     private static boolean fpsEnabled = true;
@@ -90,7 +90,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         while (toggleKeystrokes.consumeClick()) keystrokesEnabled = !keystrokesEnabled;
     }
 
-    private static void renderHud(GuiGraphics graphics) {
+    private static void renderHud(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.options.hideGui) {
             return;
@@ -98,9 +98,9 @@ public final class EmberFabricClient implements ClientModInitializer {
 
         int y = 8;
         if (fpsEnabled) {
-            graphics.drawString(
+            graphics.text(
                     client.font,
-                    Component.literal("EMBER  |  " + client.getFps() + " FPS"),
+                    "EMBER  |  " + client.getFps() + " FPS",
                     8, y, 0xFFF2F5FA, true
             );
             y += 12;
@@ -108,17 +108,16 @@ public final class EmberFabricClient implements ClientModInitializer {
 
         if (coordinatesEnabled) {
             var position = client.player.blockPosition();
-            graphics.drawString(
+            graphics.text(
                     client.font,
-                    Component.literal("XYZ  " + position.getX() + " / " + position.getY() + " / " + position.getZ()),
+                    "XYZ  " + position.getX() + " / " + position.getY() + " / " + position.getZ(),
                     8, y, 0xFFB8C4D8, true
             );
             y += 12;
         }
 
         if (focusEnabled && focusKey.isDown()) {
-            graphics.drawString(client.font, Component.literal("FOCUS"), 8, y, 0xFFB69BFF, true);
-            y += 12;
+            graphics.text(client.font, "FOCUS", 8, y, 0xFFB69BFF, true);
         }
 
         if (keystrokesEnabled) {
@@ -126,7 +125,7 @@ public final class EmberFabricClient implements ClientModInitializer {
         }
     }
 
-    private static void renderKeystrokes(GuiGraphics graphics, Minecraft client) {
+    private static void renderKeystrokes(GuiGraphicsExtractor graphics, Minecraft client) {
         int y = client.getWindow().getGuiScaledHeight() - 62;
         int x = 8;
 
@@ -138,10 +137,17 @@ public final class EmberFabricClient implements ClientModInitializer {
         drawKey(graphics, client, x + 48, y + 44, "RMB", client.options.keyUse.isDown());
     }
 
-    private static void drawKey(GuiGraphics graphics, Minecraft client,
+    private static void drawKey(GuiGraphicsExtractor graphics, Minecraft client,
                                 int x, int y, String label, boolean down) {
         graphics.fill(x, y, x + 22, y + 20, down ? 0xFF7654C8 : 0xCC172033);
-        graphics.drawCenteredString(client.font, label, x + 11, y + 6, 0xFFFFFFFF);
+        graphics.text(
+                client.font,
+                label,
+                x + 11 - client.font.width(label) / 2,
+                y + 6,
+                0xFFFFFFFF,
+                true
+        );
     }
 
     static boolean isFpsEnabled() { return fpsEnabled; }
