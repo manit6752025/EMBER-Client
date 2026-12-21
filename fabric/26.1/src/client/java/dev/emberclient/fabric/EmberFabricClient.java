@@ -1,20 +1,156 @@
 package dev.emberclient.fabric;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+import org.lwjgl.glfw.GLFW;
 
 /**
- * Minimal, version-native entrypoint for the Minecraft 26.1 port.
+ * First functional feature slice for the Mojang-mapped Minecraft 26.1 adapter.
  *
- * The 26.x line uses Mojang's unobfuscated client classes and is being ported
- * independently from the Yarn-based 1.21.x adapters. This entrypoint proves
- * the loader/game compatibility without shipping the old, incompatible code.
+ * This port deliberately owns its source set and uses the 26.1 Fabric API:
+ * local HUD toggles, a simple ClickGUI, and registered user-editable keymaps.
  */
 public final class EmberFabricClient implements ClientModInitializer {
+    private static boolean fpsEnabled = true;
+    private static boolean coordinatesEnabled = true;
+    private static boolean keystrokesEnabled;
+    private static boolean focusEnabled;
+
+    private static KeyMapping openGui;
+    private static KeyMapping toggleFps;
+    private static KeyMapping toggleCoordinates;
+    private static KeyMapping toggleKeystrokes;
+    private static KeyMapping focusKey;
+
     @Override
     public void onInitializeClient() {
+        openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.open_gui",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                KeyMapping.Category.MISC
+        ));
+        toggleFps = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.toggle_fps",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F6,
+                KeyMapping.Category.MISC
+        ));
+        toggleCoordinates = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.toggle_coordinates",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F7,
+                KeyMapping.Category.MISC
+        ));
+        toggleKeystrokes = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.toggle_keystrokes",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F8,
+                KeyMapping.Category.MISC
+        ));
+        focusKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.emberclient.focus",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_LEFT_ALT,
+                KeyMapping.Category.MISC
+        ));
+
+        HudElementRegistry.addLast(
+                Identifier.fromNamespaceAndPath("emberclient", "compat_hud"),
+                (graphics, deltaTracker) -> renderHud(graphics)
+        );
+
+        ClientTickEvents.END_CLIENT_TICK.register(EmberFabricClient::onEndClientTick);
+
         System.getLogger("EMBER").log(
                 System.Logger.Level.INFO,
-                "EMBER Client 26.1 compatibility adapter loaded"
+                "EMBER Client 26.1 initialized (Mojang-mapped HUD + ClickGUI port)"
         );
     }
+
+    private static void onEndClientTick(Minecraft client) {
+        while (openGui.consumeClick()) {
+            if (client.screen == null) {
+                client.setScreen(new EmberClickScreen());
+            }
+        }
+        while (toggleFps.consumeClick()) fpsEnabled = !fpsEnabled;
+        while (toggleCoordinates.consumeClick()) coordinatesEnabled = !coordinatesEnabled;
+        while (toggleKeystrokes.consumeClick()) keystrokesEnabled = !keystrokesEnabled;
+    }
+
+    private static void renderHud(GuiGraphics graphics) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.player == null || client.options.hideGui) {
+            return;
+        }
+
+        int y = 8;
+        if (fpsEnabled) {
+            graphics.drawString(
+                    client.font,
+                    Component.literal("EMBER  |  " + client.getFps() + " FPS"),
+                    8, y, 0xFFF2F5FA, true
+            );
+            y += 12;
+        }
+
+        if (coordinatesEnabled) {
+            var position = client.player.blockPosition();
+            graphics.drawString(
+                    client.font,
+                    Component.literal("XYZ  " + position.getX() + " / " + position.getY() + " / " + position.getZ()),
+                    8, y, 0xFFB8C4D8, true
+            );
+            y += 12;
+        }
+
+        if (focusEnabled && focusKey.isDown()) {
+            graphics.drawString(client.font, Component.literal("FOCUS"), 8, y, 0xFFB69BFF, true);
+            y += 12;
+        }
+
+        if (keystrokesEnabled) {
+            renderKeystrokes(graphics, client);
+        }
+    }
+
+    private static void renderKeystrokes(GuiGraphics graphics, Minecraft client) {
+        int y = client.getWindow().getGuiScaledHeight() - 62;
+        int x = 8;
+
+        drawKey(graphics, client, x + 24, y, "W", client.options.keyUp.isDown());
+        drawKey(graphics, client, x, y + 22, "A", client.options.keyLeft.isDown());
+        drawKey(graphics, client, x + 24, y + 22, "S", client.options.keyDown.isDown());
+        drawKey(graphics, client, x + 48, y + 22, "D", client.options.keyRight.isDown());
+        drawKey(graphics, client, x, y + 44, "LMB", client.options.keyAttack.isDown());
+        drawKey(graphics, client, x + 48, y + 44, "RMB", client.options.keyUse.isDown());
+    }
+
+    private static void drawKey(GuiGraphics graphics, Minecraft client,
+                                int x, int y, String label, boolean down) {
+        graphics.fill(x, y, x + 22, y + 20, down ? 0xFF7654C8 : 0xCC172033);
+        graphics.drawCenteredString(client.font, label, x + 11, y + 6, 0xFFFFFFFF);
+    }
+
+    static boolean isFpsEnabled() { return fpsEnabled; }
+    static boolean isCoordinatesEnabled() { return coordinatesEnabled; }
+    static boolean isKeystrokesEnabled() { return keystrokesEnabled; }
+    static boolean isFocusEnabled() { return focusEnabled; }
+
+    static void toggleFps() { fpsEnabled = !fpsEnabled; }
+    static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; }
+    static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; }
+    static void toggleFocus() { focusEnabled = !focusEnabled; }
 }
