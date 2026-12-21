@@ -1,15 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Versions | EMBER Client</title><meta name="description" content="One shared core, one adapter per Minecraft version, each launch-tested before it is offered."><meta name="theme-color" content="#090A0F"><link rel="icon" href="ember-icon.svg"><link rel="stylesheet" href="style.css">
+<title>Versions | EMBER Client</title><meta name="description" content="Version-specific EMBER Java builds from 1.21.8 through 26.3, plus Forge 1.8.9 and a Bedrock practice world."><meta name="theme-color" content="#090A0F"><link rel="icon" href="ember-icon.svg"><link rel="stylesheet" href="style.css">
 </head><body><canvas id="fx"></canvas>
 <nav><div class="w"><img src="ember-icon.svg" alt=""><b>EMBER</b><button class="bg" aria-label="Menu">&#9776;</button><div class="nav-l"><a class="l" href="index.html">Home</a><a class="l" href="features.html">Features</a><a class="l" href="download.html">Download</a><a class="l" href="controls.html">Controls</a><a class="l" href="roadmap.html">Roadmap</a><a class="l on" href="compatibility.html">Versions</a><a class="l" href="safety.html">Safety</a><a class="l" href="community.html">Community</a><a class="btn p" style="margin:0;padding:8px 16px" href="https://github.com/manit6752025/EMBER-Client">GitHub</a></div></div></nav>
-<main><section class="pgh"><div class="w"><h1>Versions</h1><p class="lead">One shared core, one adapter per Minecraft version, each launch-tested before it is offered.</p></div></section><section ><div class="w">
-<table class="rv"><tr><th>Target</th><th>Status</th></tr><tr><td>Java 1.21.8 (Fabric, Java 21)</td><td>Included in v0.0.1</td></tr><tr><td>1.21.9 to 1.21.11</td><td>Separate development targets. Not supported builds yet.</td></tr><tr><td>26.x line</td><td>Separate development targets</td></tr><tr><td>26.3</td><td>Tracked. Not advertised until CI builds and a launch smoke test pass.</td></tr><tr><td>Bedrock</td><td>Companion world, separate from the Java mod and not in v0.0.1</td></tr></table>
-<h2 class="rv" style="margin-top:40px">Why adapters?</h2><p class="lead rv">A single JAR is never assumed to work across Minecraft releases. Minecraft internals live in version-specific adapters, while settings, profiles, HUD logic and minigame code stay shared and game-API independent. Each adapter is built against its exact Minecraft, Fabric Loader, mappings and Java toolchain.</p>
-<pre class="rv">common/    Minecraft-independent logic
-fabric/    entrypoint and version adapters
-gamemodes/ BedWars and other minigames
-lab/       private server and test tooling
-bedrock/   companion world sources</pre></div></section></main>
+<main><section class="pgh"><div class="w"><h1>Versions</h1><p class="lead">Every Java download is built for one exact Minecraft version and loader. No renamed cross-version JARs.</p></div></section><section><div class="w">
+<table class="rv"><tr><th>Target</th><th>Runtime</th><th>v0.0.3 build status</th><th>Feature status</th></tr>
+<tr><td>Java 1.21.8 · Fabric</td><td>Java 21</td><td>Build and metadata checks passed</td><td>Full early-access EMBER feature baseline</td></tr>
+<tr><td>Java 1.21.9 · Fabric</td><td>Java 21</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 1.21.10 · Fabric</td><td>Java 21</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 1.21.11 · Fabric</td><td>Java 21</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 26.1 · Fabric</td><td>Java 25 · Mojang mappings</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 26.2 · Fabric</td><td>Java 25 · Mojang mappings</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 26.3 · Fabric</td><td>Java 25 · Mojang mappings</td><td>Build and metadata checks passed</td><td>Compatibility entrypoint; advanced features not yet ported</td></tr>
+<tr><td>Java 1.8.9 · Forge</td><td>Java 8</td><td>Build and metadata checks passed</td><td>Separate legacy adapter</td></tr>
+<tr><td>Bedrock Edition</td><td>Bedrock world import</td><td>Server-generated world and archive checks passed</td><td>Standalone BedWars practice arena</td></tr></table>
+<h2 class="rv" style="margin-top:40px">Why adapters?</h2><p class="lead rv">Minecraft internals and mod-loader APIs change between releases. EMBER produces a separate binary for each target and checks that its embedded metadata matches that exact version. Fabric 26.x uses Java 25 and Mojang mappings; it does not reuse the 1.21.x Yarn sources.</p>
+<p class="lead rv">A green build does not prove gameplay or feature parity. The full existing ClickGUI, HUD and module layer is currently in the 1.21.8 feature baseline. The newer compatibility adapters are deliberately minimal until their version-specific feature ports are complete.</p>
+<div class="card rv"><h3>Bedrock is separate</h3><p>The Bedrock <code>.mcworld</code> is a distinct practice map generated and saved by the official Bedrock Dedicated Server. It cannot load Java Fabric or Forge code.</p><a class="btn p" href="https://github.com/manit6752025/EMBER-Client/releases/download/v0.0.3/EMBER-BedWars-Practice.mcworld">Download Bedrock world</a></div>
+<p class="hint rv" style="margin-top:24px">See the <a href="download.html" style="color:var(--am)">download page</a> for every JAR, install ZIP and resource-pack variant, or open the <a href="https://github.com/manit6752025/EMBER-Client/releases/tag/v0.0.3" style="color:var(--am)">v0.0.3 release</a>.</p>
+</div></section></main>
 <footer><div class="w"><img src="ember-icon.svg" alt=""><p><a href="features.html">Features</a><a href="download.html">Download</a><a href="controls.html">Controls</a><a href="roadmap.html">Roadmap</a><a href="compatibility.html">Versions</a><a href="safety.html">Safety</a><a href="community.html">Community</a><a href="https://github.com/manit6752025/EMBER-Client">GitHub</a></p><p style="margin-top:10px">MIT licensed. EMBER is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang.</p></div></footer>
 <script src="app.js"></script></body></html>
