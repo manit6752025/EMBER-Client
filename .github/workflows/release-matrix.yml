@@ -35,7 +35,7 @@ jobs:
         run: |
           python -m unittest discover -s resourcepacks/tests -v
           python resourcepacks/ember-bedwars-16x/generate.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ember-resourcepacks
           path: resourcepacks/ember-bedwars-16x/dist/*.zip
@@ -116,7 +116,7 @@ jobs:
 
           (cd bundle && zip -qr "../release-assets/ember-client-fabric-${{ matrix.mc }}-${INPUT_VERSION}-install.zip" .)
           unzip -p "release-assets/$JAR_NAME" fabric.mod.json | grep -F '"minecraft": "~${{ matrix.mc }}"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ember-fabric-${{ matrix.mc }}
           path: release-assets/*
@@ -174,7 +174,7 @@ jobs:
           EOF
           (cd forge-bundle && zip -qr "../release-assets/ember-client-forge-1.8.9-${INPUT_VERSION}-install.zip" .)
           unzip -p "release-assets/$JAR_NAME" mcmod.info | grep -q '"mcversion"[[:space:]]*:[[:space:]]*"1.8.9"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ember-forge-1.8.9
           path: release-assets/*
