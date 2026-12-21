@@ -232,7 +232,7 @@ jobs:
             cd release-assets
             shopt -s nullglob
             assets=( *.jar *.zip *.mcworld )
-            test "${#assets[@]}" -eq 17
+            test "${#assets[@]}" -eq 23
             sha256sum "${assets[@]}" > SHA256SUMS.txt
           )
           ls -lh release-assets
