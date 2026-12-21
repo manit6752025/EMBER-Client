@@ -30,7 +30,8 @@ curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
   --user-agent "Mozilla/5.0 EMBER-Client-Release" \
   "$DOWNLOAD_URL" --output "$WORK_DIR/bedrock-server.zip"
 unzip -q "$WORK_DIR/bedrock-server.zip" -d "$SERVER_DIR"
-test -x "$SERVER_DIR/bedrock_server"
+test -f "$SERVER_DIR/bedrock_server"
+chmod +x "$SERVER_DIR/bedrock_server"
 
 cat > "$SERVER_DIR/server.properties" <<'PROPERTIES'
 server-name=EMBER BedWars Practice
