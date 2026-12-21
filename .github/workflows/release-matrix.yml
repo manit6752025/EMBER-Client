@@ -25,7 +25,7 @@ jobs:
            github.event.workflow_run.head_commit.message == 'release: request v0.0.3' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/setup-python@v5
@@ -62,7 +62,7 @@ jobs:
           - { mc: "26.2", project: "fabric-26_2", java: "25" }
           - { mc: "26.3", project: "fabric-26_3", java: "25" }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/download-artifact@v4
@@ -130,7 +130,7 @@ jobs:
            github.event.workflow_run.head_commit.message == 'release: request v0.0.3' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - name: Set up Java 8
@@ -196,7 +196,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-fabric, build-legacy, build-resourcepack, build-bedrock]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/download-artifact@v4
