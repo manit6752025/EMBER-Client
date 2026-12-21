@@ -8,9 +8,9 @@ allprojects {
 }
 
 subprojects {
-    repositories {
-        mavenCentral()
-    }
+    // Each adapter declares its version-appropriate repositories itself.
+    // Avoid injecting Maven Central ahead of Fabric Maven: Fabric API/Loom
+    // artifacts can otherwise get masked by transient Central throttling.
 
     // Only the packaged modules referenced by EmberModules are executable.
     // The generated per-block/per-entity source stubs in this directory do
