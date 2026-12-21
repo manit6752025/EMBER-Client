@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ember-main-ci-v2-${{ github.ref }}
+  group: ember-main-ci-v3-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -19,56 +19,58 @@ env:
 
 jobs:
   core-tests:
-    name: Core tests (Java 21 toolchain / Java 25 Gradle)
+    name: Shared core tests (Java 21)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Set up Java 21 and 25 toolchains
+      - name: Set up Java 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: |
-            21
-            25
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
-      - name: Verify Gradle runtime and Java toolchains
-        run: |
-          java -version
-          echo "Java 21: $JAVA_HOME_21_X64"
-          echo "Java 25: $JAVA_HOME_25_X64"
-      - name: Run core tests
-        run: ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=false :common:test
+      - name: Run shared-core tests
+        run: ./gradlew --no-daemon -Pinclude_fabric=false :common:test
 
   fabric:
-    name: Fabric ${{ matrix.mc }} / Java ${{ matrix.java }} toolchain
+    name: Fabric ${{ matrix.mc }} / Java ${{ matrix.java }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - { mc: "1.21.8", project: "fabric-1_21_8", java: "21" }
+          - { mc: "1.21.9", project: "fabric-1_21_9", java: "21" }
+          - { mc: "1.21.10", project: "fabric-1_21_10", java: "21" }
+          - { mc: "1.21.11", project: "fabric-1_21_11", java: "21" }
     steps:
       - uses: actions/checkout@v6
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Set up Java 21 and 25 toolchains
+      - name: Set up Java toolchains
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: |
             21
             25
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: wrapper
       - name: Build remapped Fabric mod
-        run: ./gradlew --no-daemon -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64,JAVA_HOME_25_X64 -Pinclude_fabric=true -Pfabric_target=${{ matrix.mc }} :${{ matrix.project }}:build
+        run: ./gradlew --no-daemon -Pfabric_target=${{ matrix.mc }} :${{ matrix.project }}:build
+      - name: Verify distributable JAR metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t JARS < <(find fabric/${{ matrix.mc }}/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' ! -name '*-javadoc.jar' | sort)
+          test "${#JARS[@]}" -eq 1
+          unzip -p "${JARS[0]}" fabric.mod.json | grep -F '"id": "emberclient"'
+          unzip -p "${JARS[0]}" fabric.mod.json | grep -F '"minecraft": "~${{ matrix.mc }}"'
       - uses: actions/upload-artifact@v4
         with:
           name: ember-client-fabric-${{ matrix.mc }}
@@ -77,6 +79,7 @@ jobs:
             fabric/${{ matrix.mc }}/build/libs/*.jar
             !fabric/${{ matrix.mc }}/build/libs/*-sources.jar
             !fabric/${{ matrix.mc }}/build/libs/*-dev.jar
+            !fabric/${{ matrix.mc }}/build/libs/*-javadoc.jar
 
   legacy-forge:
     name: Forge 1.8.9 / Java 8 / Gradle 2.14.1
@@ -98,7 +101,7 @@ jobs:
           "$RUNNER_TEMP/gradle-2.14.1/bin/gradle" --version
       - name: Build Forge 1.8.9 adapter
         working-directory: legacy/1.8.9
-        run: gradle --no-daemon -Pmod_version=0.0.2 build
+        run: gradle --no-daemon -Pmod_version=0.0.3 build
       - name: Verify legacy mod metadata
         run: |
           JAR=$(find legacy/1.8.9/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)
