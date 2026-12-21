@@ -10,6 +10,21 @@ base {
     archivesName = "ember-client-fabric-${minecraftVersion}"
 }
 
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "emberclient" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+// 26.x uses Mojang's unobfuscated package names, so the old Yarn 1.21.x
+// source tree must not be compiled as a falsely-compatible binary.
+sourceSets.main.java.setSrcDirs([])
+sourceSets.client.java.setSrcDirs(["src/client/java"])
+
 repositories {
     maven { url = "https://maven.fabricmc.net/" }
     mavenCentral()
@@ -18,15 +33,12 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${minecraftVersion}"
     implementation "net.fabricmc:fabric-loader:0.20.1"
-    implementation "net.fabricmc.fabric-api:fabric-api:0.161.2+26.2"
-    implementation project(":common")
 }
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
-    withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
