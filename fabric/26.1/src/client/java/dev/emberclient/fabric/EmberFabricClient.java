@@ -1,25 +1,19 @@
 package dev.emberclient.fabric;
 
 import com.mojang.blaze3d.platform.InputConstants;
-
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-
 import org.lwjgl.glfw.GLFW;
 
 /**
  * First functional feature slice for the Mojang-mapped Minecraft 26.1 adapter.
- *
- * Minecraft 26.1 uses extraction-based GUI rendering. This adapter keeps its
- * 26.x client source set independent from the Yarn 1.21.x ports.
+ * Uses the 26.1 extraction-based HUD API and registered, user-editable key mappings.
  */
 public final class EmberFabricClient implements ClientModInitializer {
     private static boolean fpsEnabled = true;
@@ -36,54 +30,33 @@ public final class EmberFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.emberclient.open_gui",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyMapping.Category.MISC
-        ));
+                "key.emberclient.open_gui", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
         toggleFps = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.emberclient.toggle_fps",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_F6,
-                KeyMapping.Category.MISC
-        ));
+                "key.emberclient.toggle_fps", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F6, KeyMapping.Category.MISC));
         toggleCoordinates = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.emberclient.toggle_coordinates",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_F7,
-                KeyMapping.Category.MISC
-        ));
+                "key.emberclient.toggle_coordinates", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F7, KeyMapping.Category.MISC));
         toggleKeystrokes = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.emberclient.toggle_keystrokes",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_F8,
-                KeyMapping.Category.MISC
-        ));
+                "key.emberclient.toggle_keystrokes", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_F8, KeyMapping.Category.MISC));
         focusKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.emberclient.focus",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_ALT,
-                KeyMapping.Category.MISC
-        ));
+                "key.emberclient.focus", InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.Category.MISC));
 
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath("emberclient", "compat_hud"),
-                (graphics, deltaTracker) -> renderHud(graphics)
-        );
-
+                (graphics, deltaTracker) -> renderHud(graphics));
         ClientTickEvents.END_CLIENT_TICK.register(EmberFabricClient::onEndClientTick);
 
-        System.getLogger("EMBER").log(
-                System.Logger.Level.INFO,
-                "EMBER Client 26.1 initialized (Mojang-mapped HUD + ClickGUI port)"
-        );
+        System.getLogger("EMBER").log(System.Logger.Level.INFO,
+                "EMBER Client 26.1 initialized (Mojang-mapped HUD + ClickGUI port)");
     }
 
     private static void onEndClientTick(Minecraft client) {
         while (openGui.consumeClick()) {
-            if (client.screen == null) {
-                client.setScreen(new EmberClickScreen());
-            }
+            if (client.screen == null) client.setScreen(new EmberClickScreen());
         }
         while (toggleFps.consumeClick()) fpsEnabled = !fpsEnabled;
         while (toggleCoordinates.consumeClick()) coordinatesEnabled = !coordinatesEnabled;
@@ -92,43 +65,30 @@ public final class EmberFabricClient implements ClientModInitializer {
 
     private static void renderHud(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player == null || client.options.hideGui) {
-            return;
-        }
+        if (client.player == null || client.options.hideGui) return;
 
         int y = 8;
         if (fpsEnabled) {
-            graphics.text(
-                    client.font,
-                    "EMBER  |  " + client.getFps() + " FPS",
-                    8, y, 0xFFF2F5FA, true
-            );
+            graphics.text(client.font, "EMBER  |  " + client.getFps() + " FPS",
+                    8, y, 0xFFF2F5FA, true);
             y += 12;
         }
-
         if (coordinatesEnabled) {
-            var position = client.player.blockPosition();
-            graphics.text(
-                    client.font,
-                    "XYZ  " + position.getX() + " / " + position.getY() + " / " + position.getZ(),
-                    8, y, 0xFFB8C4D8, true
-            );
+            var pos = client.player.blockPosition();
+            graphics.text(client.font,
+                    "XYZ  " + pos.getX() + " / " + pos.getY() + " / " + pos.getZ(),
+                    8, y, 0xFFB8C4D8, true);
             y += 12;
         }
-
         if (focusEnabled && focusKey.isDown()) {
             graphics.text(client.font, "FOCUS", 8, y, 0xFFB69BFF, true);
         }
-
-        if (keystrokesEnabled) {
-            renderKeystrokes(graphics, client);
-        }
+        if (keystrokesEnabled) renderKeystrokes(graphics, client);
     }
 
     private static void renderKeystrokes(GuiGraphicsExtractor graphics, Minecraft client) {
         int y = client.getWindow().getGuiScaledHeight() - 62;
         int x = 8;
-
         drawKey(graphics, client, x + 24, y, "W", client.options.keyUp.isDown());
         drawKey(graphics, client, x, y + 22, "A", client.options.keyLeft.isDown());
         drawKey(graphics, client, x + 24, y + 22, "S", client.options.keyDown.isDown());
@@ -140,21 +100,14 @@ public final class EmberFabricClient implements ClientModInitializer {
     private static void drawKey(GuiGraphicsExtractor graphics, Minecraft client,
                                 int x, int y, String label, boolean down) {
         graphics.fill(x, y, x + 22, y + 20, down ? 0xFF7654C8 : 0xCC172033);
-        graphics.text(
-                client.font,
-                label,
-                x + 11 - client.font.width(label) / 2,
-                y + 6,
-                0xFFFFFFFF,
-                true
-        );
+        graphics.text(client.font, label,
+                x + 11 - client.font.width(label) / 2, y + 6, 0xFFFFFFFF, true);
     }
 
     static boolean isFpsEnabled() { return fpsEnabled; }
     static boolean isCoordinatesEnabled() { return coordinatesEnabled; }
     static boolean isKeystrokesEnabled() { return keystrokesEnabled; }
     static boolean isFocusEnabled() { return focusEnabled; }
-
     static void toggleFps() { fpsEnabled = !fpsEnabled; }
     static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; }
     static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; }
