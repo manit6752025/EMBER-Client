@@ -1,6 +1,11 @@
 name: Build EMBER Bedrock practice world
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "bedrock/**"
+      - ".github/workflows/bedrock.yml"
   workflow_call:
   workflow_dispatch:
 
