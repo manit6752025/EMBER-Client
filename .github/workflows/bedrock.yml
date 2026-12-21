@@ -1,59 +1,37 @@
-name: Package Bedrock world
+name: Build EMBER Bedrock practice world
 
 on:
-  pull_request:
-    paths:
-      - bedrock/**
-  push:
-    tags:
-      - "world-v*"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-env:
-  GIT_DEFAULT_HASH: sha256
+  contents: read
 
 jobs:
   package:
-    runs-on: ubuntu-latest
+    name: Generate and validate importable .mcworld
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v6
-
-      - name: Check the exported world is complete
-        id: world
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install server runtime dependencies
         run: |
-          if [ -f bedrock/world/level.dat ] && [ -d bedrock/world/db ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_REF" == refs/tags/world-v* ]]; then
-            echo "::error::Export a world from Minecraft Bedrock into bedrock/world first (needs level.dat and db/)"
-            exit 1
-          else
-            echo "::notice::No exported world in bedrock/world yet, skipping packaging"
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Package the .mcworld
-        if: steps.world.outputs.ready == 'true'
-        run: python3 bedrock/package_world.py bedrock/world dist/EMBER-Bedrock-BedWars-Practice.mcworld
-
-      - name: Verify the archive
-        if: steps.world.outputs.ready == 'true'
+          sudo apt-get update
+          sudo apt-get install --yes jq unzip libcurl4 libssl3
+      - name: Validate packaging scripts
         run: |
-          unzip -l dist/EMBER-Bedrock-BedWars-Practice.mcworld | grep -E ' level\.dat$'
-          unzip -l dist/EMBER-Bedrock-BedWars-Practice.mcworld | grep -E ' db/'
-
+          bash -n bedrock/build_world.sh
+          python3 -m py_compile bedrock/package_world.py
+      - name: Generate real Bedrock world from official BDS
+        run: |
+          chmod +x bedrock/build_world.sh
+          bedrock/build_world.sh "$RUNNER_TEMP/ember-bedrock" dist/EMBER-BedWars-Practice.mcworld
       - uses: actions/upload-artifact@v4
-        if: steps.world.outputs.ready == 'true'
         with:
-          name: EMBER-Bedrock-BedWars-Practice
-          path: dist/EMBER-Bedrock-BedWars-Practice.mcworld
-
-      - name: Attach to the release
-        if: steps.world.outputs.ready == 'true' && startsWith(github.ref, 'refs/tags/world-v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/EMBER-Bedrock-BedWars-Practice.mcworld
-          name: EMBER Bedrock BedWars practice world ${{ github.ref_name }}
-          prerelease: true
+          name: ember-bedrock-world
+          path: dist/EMBER-BedWars-Practice.mcworld
+          if-no-files-found: error
+          retention-days: 30
