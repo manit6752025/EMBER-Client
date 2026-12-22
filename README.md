@@ -39,28 +39,32 @@ Note this client has hacking or cheating features though they my be disabled
 
 **Early development.** No release JAR or Bedrock world should be treated as production-ready until CI and in-game smoke tests pass. A roadmap item is only ticked after implementation, tests, documentation and a verified build.
 
-| Area | State |
+| Area | Current source-tree state |
 |---|---|
-| ClickGUI, FPS / coordinates / keystrokes HUDs, Focus indicator | First slice in the 1.21.8 adapter |
-| `.ember` chat commands, keybinds saved to config | First slice |
-| Draggable HUD editor, module search, per-module settings, profiles | In progress |
-| BedWars, SkyWars, Duels, Bridge, practice packs | Planned |
-| Private test lab | Planned |
+| ClickGUI and HUD utilities | 1.21.8 feature baseline; FPS, coordinates, keystrokes and Focus slice also ported to Fabric 1.21.9–1.21.11 and 26.1–26.3 on `main` |
+| Remappable controls | EMBER key mappings registered in Minecraft Controls for 1.21.9–1.21.11 and 26.1–26.3 |
+| Persistent HUD preferences | Saved locally and atomically to `config/ember/hud.properties` on 1.21.9–1.21.11 and 26.1–26.3 |
+| `.ember` chat commands | First slice in the 1.21.8 feature baseline |
+| Draggable HUD editor, module search, per-module settings and profiles | In progress |
+| BedWars, SkyWars, Duels, Bridge and practice packs | Planned |
+| Private test lab | Test suite and isolation checks in CI |
 | Bedrock companion world | Generated and archive-validated BedWars practice world in v0.0.3 |
+
+The newer adapter feature ports on `main` are not included in the already-published v0.0.3 binaries. See [Compatibility](#compatibility) and [Release asset layout](#release-asset-layout) for the distinction.
 
 ## In-game controls
 
-Available in the 1.21.8 Fabric adapter:
+Default controls for the initial HUD/ClickGUI feature slice:
 
-| Input | Action |
+| Default input | Action |
 |---|---|
 | `Right Shift` | Open the EMBER ClickGUI |
 | `F6` | Toggle FPS counter |
 | `F7` | Toggle coordinates |
 | `F8` | Toggle keystrokes HUD |
-| Hold `Left Alt` | Show the temporary Focus indicator |
+| Hold `Left Alt` | Show the Focus indicator when enabled |
 
-Toggle modules stay enabled until switched off. Hold modules are active only while the key is physically held.
+On Fabric 1.21.9–1.21.11 and 26.1–26.3, these are registered EMBER entries in **Options → Controls → EMBER Client** and can be rebound there. The 1.21.8 baseline retains its own original input implementation. HUD toggle state is saved across restarts on the newer adapters; hold inputs remain active only while pressed.
 
 ## Chat commands
 
@@ -83,31 +87,39 @@ Binds and modes are saved to `config/ember/keybinds.properties`. Symbolic keys s
 
 ## Compatibility
 
-A single JAR is never assumed to work across Minecraft releases. EMBER uses a shared core plus isolated version adapters, and each adapter is built and tested against its exact Minecraft, Fabric Loader, Fabric API, mappings and Java toolchain.
+A single JAR is never assumed to work across Minecraft releases. EMBER uses isolated version adapters, and each adapter is built against its exact Minecraft, Fabric API, mappings and Java toolchain.
 
-| Target | v0.0.3 status |
+### Published v0.0.3 assets
+
+The already-published release contains:
+| Target | Published binary status |
 |---|---|
-| Java 1.21.8 (Fabric) | Full early-access client baseline. JAR build and metadata checks passed; in-game smoke testing is still required. |
-| Java 1.21.9 (Fabric) | Version-specific compatibility adapter. Loader entrypoint builds; 1.21.8 GUI/HUD/module feature parity is not yet ported. |
-| Java 1.21.10 (Fabric) | Version-specific compatibility adapter. Loader entrypoint builds; 1.21.8 GUI/HUD/module feature parity is not yet ported. |
-| Java 1.21.11 (Fabric) | Version-specific compatibility adapter. Loader entrypoint builds; 1.21.8 GUI/HUD/module feature parity is not yet ported. |
-| Java 26.1 (Fabric) | Mojang-mapped Java 25 compatibility adapter. Advanced 1.21.x features are not yet ported. |
-| Java 26.2 (Fabric) | Mojang-mapped Java 25 compatibility adapter. Advanced 1.21.x features are not yet ported. |
-| Java 26.3 (Fabric) | Mojang-mapped Java 25 compatibility adapter. Advanced 1.21.x features are not yet ported. |
-| Forge 1.8.9 | Separate legacy Forge adapter. JAR build and metadata checks passed; in-game launch testing is still required. |
-| Bedrock | Separate generated `.mcworld` BedWars practice arena; it is not a Java mod. |
+| Java 1.21.8 (Fabric) | Early-access feature baseline. In-game launch testing is still required. |
+| Java 1.21.9–1.21.11 (Fabric) | Minimal version-specific compatibility adapters; the newer GUI/HUD feature ports below are not in these release assets. |
+| Java 26.1–26.3 (Fabric) | Minimal Mojang-mapped Java 25 compatibility adapters; the newer HUD/GUI feature ports below are not in these release assets. |
+| Forge 1.8.9 | Separate legacy Forge adapter. In-game launch testing is still required. |
+| Bedrock | Separate generated `.mcworld` practice arena; it is not a Java mod. |
 
-CI compiled each adapter and verified its Minecraft metadata. This does not claim full feature parity or replace an in-game launch test. Never install a JAR on a different game version.
+### Current `main` branch (unreleased source changes)
+
+The latest source tree now compiles the first HUD/ClickGUI feature slice independently on all seven Fabric targets:
+- **1.21.9–1.21.11:** FPS, coordinates, keystrokes, Focus indicator, ClickGUI toggles, remappable Controls entries and persistent HUD settings.
+- **26.1–26.3:** the same starter feature slice using each version's Mojang-mapped/extraction-based APIs, remappable Controls entries and persistent HUD settings.
+- **1.21.8:** retains the original feature baseline.
+
+The newer feature ports are source changes on `main`; they have not been republished as release downloads yet. CI confirms compilation, JAR metadata and archive creation, but it does not replace an in-game launch and interaction test. Never install a JAR on a different game version.
 
 
 
 ## Editable client configuration
 
-The full client settings and module configuration described in this README belong to the 1.21.8 Fabric feature baseline and the separate Forge 1.8.9 legacy adapter. The 1.21.9–1.21.11 and 26.1–26.3 JARs in v0.0.3 are minimal compatibility entrypoints; the shared GUI, HUD, modules and profile features have not yet been ported to those game APIs.
+On Fabric 1.21.9–1.21.11 and 26.1–26.3 in the current source tree, HUD preferences are stored locally in `.minecraft/config/ember/hud.properties`. The `fps`, `coordinates`, `keystrokes` and `focus` values are written using a temporary file and atomic replacement; missing or malformed settings fall back to safe defaults. No settings are uploaded.
+
+The newer adapters register EMBER hotkeys with Fabric's keybinding API, so users can change them in Minecraft's Controls menu. Minecraft persists those key assignments in its own options file. These source-tree improvements are not included in the previously published v0.0.3 JARs.
 
 ## Release asset layout
 
-The v0.0.3 release pipeline builds eight independent Java JARs: Fabric 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.2 and 26.3, plus Forge 1.8.9. Each has its own install ZIP. The six BedWars resource-pack variants are separate optional downloads. The Bedrock companion is generated by the official Bedrock Dedicated Server and packaged as `EMBER-BedWars-Practice.mcworld`. Publication is gated on successful builds, version metadata checks, world-archive validation and a SHA-256 manifest. The 1.21.9–26.3 adapters are compatibility baselines, not feature-parity ports.
+The published v0.0.3 release has eight independent Java JARs (seven Fabric targets plus Forge 1.8.9), eight matching install ZIPs, six optional resource-pack ZIPs, the Bedrock `.mcworld` and `SHA256SUMS.txt`. Its newer 1.21.9–26.3 JARs are minimal compatibility baselines. The HUD/ClickGUI, remappable-controls and settings-persistence improvements described above are later `main`-branch source changes and require a future versioned release before users can download them.
 
 ## Architecture
 
