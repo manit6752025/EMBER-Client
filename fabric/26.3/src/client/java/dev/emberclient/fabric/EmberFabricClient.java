@@ -11,7 +11,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * First functional feature slice for the Mojang-mapped Minecraft 26.3 adapter.
@@ -33,19 +32,19 @@ public final class EmberFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.open_gui", InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
+                InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
         toggleFps = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.toggle_fps", InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_F6, KeyMapping.Category.MISC));
+                InputConstants.KEY_F6, KeyMapping.Category.MISC));
         toggleCoordinates = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.toggle_coordinates", InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_F7, KeyMapping.Category.MISC));
+                InputConstants.KEY_F7, KeyMapping.Category.MISC));
         toggleKeystrokes = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.toggle_keystrokes", InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_F8, KeyMapping.Category.MISC));
+                InputConstants.KEY_F8, KeyMapping.Category.MISC));
         focusKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.focus", InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_LEFT_ALT, KeyMapping.Category.MISC));
+                InputConstants.KEY_LALT, KeyMapping.Category.MISC));
 
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.CHAT,
