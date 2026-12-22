@@ -1,19 +1,26 @@
 package dev.emberclient.fabric;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 /** First functional feature port for the Yarn-mapped Minecraft 1.21.11 adapter. */
 public final class EmberFabricClient implements ClientModInitializer {
-    private static final Map<Integer, Boolean> KEY_STATES = new HashMap<>();
+    private static final KeyBinding.Category KEY_CATEGORY =
+            KeyBinding.Category.create(Identifier.of("emberclient", "controls"));
+
+    private static KeyBinding openGuiKey;
+    private static KeyBinding toggleFpsKey;
+    private static KeyBinding toggleCoordinatesKey;
+    private static KeyBinding toggleKeystrokesKey;
+    private static KeyBinding focusKey;
 
     private static boolean fpsEnabled = true;
     private static boolean coordinatesEnabled = true;
@@ -23,6 +30,7 @@ public final class EmberFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         loadHudConfig();
+        registerKeyBindings();
         HudElementRegistry.addLast(
                 Identifier.of("emberclient", "compat_hud"),
                 (context, tickCounter) -> renderHud(context)
@@ -34,30 +42,49 @@ public final class EmberFabricClient implements ClientModInitializer {
         );
     }
 
+    private static void registerKeyBindings() {
+        openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.emberclient.open_gui", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, KEY_CATEGORY));
+        toggleFpsKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.emberclient.toggle_fps", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F6, KEY_CATEGORY));
+        toggleCoordinatesKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.emberclient.toggle_coordinates", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F7, KEY_CATEGORY));
+        toggleKeystrokesKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.emberclient.toggle_keystrokes", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F8, KEY_CATEGORY));
+        focusKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.emberclient.focus", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_LEFT_ALT, KEY_CATEGORY));
+    }
+
     private static void onEndClientTick(MinecraftClient client) {
-        long window = client.getWindow().getHandle();
-        boolean openGui = wasPressed(window, GLFW.GLFW_KEY_RIGHT_SHIFT);
-        boolean toggleFps = wasPressed(window, GLFW.GLFW_KEY_F6);
-        boolean toggleCoordinates = wasPressed(window, GLFW.GLFW_KEY_F7);
-        boolean toggleKeystrokes = wasPressed(window, GLFW.GLFW_KEY_F8);
+        // Always consume key presses, but do not let a key pressed over another
+        // screen trigger as soon as that screen closes.
+        boolean openGuiPressed = false;
+        boolean fpsPressed = false;
+        boolean coordinatesPressed = false;
+        boolean keystrokesPressed = false;
+
+        while (openGuiKey.wasPressed()) openGuiPressed = true;
+        while (toggleFpsKey.wasPressed()) fpsPressed = !fpsPressed;
+        while (toggleCoordinatesKey.wasPressed()) coordinatesPressed = !coordinatesPressed;
+        while (toggleKeystrokesKey.wasPressed()) keystrokesPressed = !keystrokesPressed;
 
         if (client.currentScreen != null) return;
-        if (openGui) {
+
+        if (openGuiPressed) {
             client.setScreen(new EmberClickScreen());
             return;
         }
-        boolean changed = false;
-        if (toggleFps) { fpsEnabled = !fpsEnabled; changed = true; }
-        if (toggleCoordinates) { coordinatesEnabled = !coordinatesEnabled; changed = true; }
-        if (toggleKeystrokes) { keystrokesEnabled = !keystrokesEnabled; changed = true; }
-        if (changed) saveHudConfig();
-    }
 
-    private static boolean wasPressed(long window, int key) {
-        boolean down = GLFW.glfwGetKey(window, key) == GLFW.GLFW_PRESS;
-        boolean previous = KEY_STATES.getOrDefault(key, false);
-        KEY_STATES.put(key, down);
-        return down && !previous;
+        boolean changed = false;
+        if (fpsPressed) { fpsEnabled = !fpsEnabled; changed = true; }
+        if (coordinatesPressed) { coordinatesEnabled = !coordinatesEnabled; changed = true; }
+        if (keystrokesPressed) { keystrokesEnabled = !keystrokesEnabled; changed = true; }
+        if (changed) saveHudConfig();
     }
 
     private static void renderHud(DrawContext context) {
@@ -76,7 +103,7 @@ public final class EmberFabricClient implements ClientModInitializer {
                     "XYZ  " + pos.getX() + " / " + pos.getY() + " / " + pos.getZ(),
                     8, y, 0xFFB8C4D8);
         }
-        if (focusEnabled && isKeyDown(client, GLFW.GLFW_KEY_LEFT_ALT)) {
+        if (focusEnabled && focusKey.isPressed()) {
             context.drawTextWithShadow(client.textRenderer, "FOCUS", 8, y + 14, 0xFFB69BFF);
         }
         if (keystrokesEnabled) renderKeystrokes(context, client);
@@ -101,10 +128,6 @@ public final class EmberFabricClient implements ClientModInitializer {
         context.fill(x, y, x + 22, y + 20, down ? 0xFF7654C8 : 0xCC172033);
         context.drawCenteredTextWithShadow(client.textRenderer,
                 net.minecraft.text.Text.literal(label), x + 11, y + 6, 0xFFFFFFFF);
-    }
-
-    private static boolean isKeyDown(MinecraftClient client, int key) {
-        return isKeyDown(client.getWindow().getHandle(), key);
     }
 
     private static boolean isKeyDown(long window, int key) {

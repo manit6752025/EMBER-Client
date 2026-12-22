@@ -1,0 +1,8 @@
+{
+  "key.category.emberclient.controls": "EMBER Client",
+  "key.emberclient.open_gui": "Open EMBER ClickGUI",
+  "key.emberclient.toggle_fps": "Toggle FPS HUD",
+  "key.emberclient.toggle_coordinates": "Toggle Coordinates HUD",
+  "key.emberclient.toggle_keystrokes": "Toggle Keystrokes HUD",
+  "key.emberclient.focus": "Hold to show Focus HUD"
+}
