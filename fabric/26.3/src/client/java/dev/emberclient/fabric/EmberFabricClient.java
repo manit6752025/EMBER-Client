@@ -11,6 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
+import java.nio.file.Path;
 
 /**
  * First functional feature slice for the Mojang-mapped Minecraft 26.3 adapter.
@@ -30,6 +31,7 @@ public final class EmberFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        loadHudConfig();
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.emberclient.open_gui", InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
@@ -63,9 +65,11 @@ public final class EmberFabricClient implements ClientModInitializer {
                 client.gui.setScreen(new EmberClickScreen());
             }
         }
-        while (toggleFps.consumeClick()) fpsEnabled = !fpsEnabled;
-        while (toggleCoordinates.consumeClick()) coordinatesEnabled = !coordinatesEnabled;
-        while (toggleKeystrokes.consumeClick()) keystrokesEnabled = !keystrokesEnabled;
+        boolean changed = false;
+        while (toggleFps.consumeClick()) { fpsEnabled = !fpsEnabled; changed = true; }
+        while (toggleCoordinates.consumeClick()) { coordinatesEnabled = !coordinatesEnabled; changed = true; }
+        while (toggleKeystrokes.consumeClick()) { keystrokesEnabled = !keystrokesEnabled; changed = true; }
+        if (changed) saveHudConfig();
     }
 
     private static void extractHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
@@ -113,8 +117,25 @@ public final class EmberFabricClient implements ClientModInitializer {
     static boolean isCoordinatesEnabled() { return coordinatesEnabled; }
     static boolean isKeystrokesEnabled() { return keystrokesEnabled; }
     static boolean isFocusEnabled() { return focusEnabled; }
-    static void toggleFps() { fpsEnabled = !fpsEnabled; }
-    static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; }
-    static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; }
-    static void toggleFocus() { focusEnabled = !focusEnabled; }
+    static void toggleFps() { fpsEnabled = !fpsEnabled; saveHudConfig(); }
+    static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; saveHudConfig(); }
+    static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; saveHudConfig(); }
+    static void toggleFocus() { focusEnabled = !focusEnabled; saveHudConfig(); }
+
+    private static void loadHudConfig() {
+        EmberHudConfig.State state = EmberHudConfig.load(gameDirectory());
+        fpsEnabled = state.fps();
+        coordinatesEnabled = state.coordinates();
+        keystrokesEnabled = state.keystrokes();
+        focusEnabled = state.focus();
+    }
+
+    private static void saveHudConfig() {
+        EmberHudConfig.save(gameDirectory(),
+                new EmberHudConfig.State(fpsEnabled, coordinatesEnabled, keystrokesEnabled, focusEnabled));
+    }
+
+    private static java.nio.file.Path gameDirectory() {
+        return Minecraft.getInstance().gameDirectory.toPath();
+    }
 }

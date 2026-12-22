@@ -22,6 +22,7 @@ public final class EmberFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        loadHudConfig();
         HudElementRegistry.addLast(
                 Identifier.of("emberclient", "compat_hud"),
                 (context, tickCounter) -> renderHud(context)
@@ -45,9 +46,11 @@ public final class EmberFabricClient implements ClientModInitializer {
             client.setScreen(new EmberClickScreen());
             return;
         }
-        if (toggleFps) fpsEnabled = !fpsEnabled;
-        if (toggleCoordinates) coordinatesEnabled = !coordinatesEnabled;
-        if (toggleKeystrokes) keystrokesEnabled = !keystrokesEnabled;
+        boolean changed = false;
+        if (toggleFps) { fpsEnabled = !fpsEnabled; changed = true; }
+        if (toggleCoordinates) { coordinatesEnabled = !coordinatesEnabled; changed = true; }
+        if (toggleKeystrokes) { keystrokesEnabled = !keystrokesEnabled; changed = true; }
+        if (changed) saveHudConfig();
     }
 
     private static boolean wasPressed(long window, int key) {
@@ -112,8 +115,25 @@ public final class EmberFabricClient implements ClientModInitializer {
     static boolean isCoordinatesEnabled() { return coordinatesEnabled; }
     static boolean isKeystrokesEnabled() { return keystrokesEnabled; }
     static boolean isFocusEnabled() { return focusEnabled; }
-    static void toggleFps() { fpsEnabled = !fpsEnabled; }
-    static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; }
-    static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; }
-    static void toggleFocus() { focusEnabled = !focusEnabled; }
+    static void toggleFps() { fpsEnabled = !fpsEnabled; saveHudConfig(); }
+    static void toggleCoordinates() { coordinatesEnabled = !coordinatesEnabled; saveHudConfig(); }
+    static void toggleKeystrokes() { keystrokesEnabled = !keystrokesEnabled; saveHudConfig(); }
+    static void toggleFocus() { focusEnabled = !focusEnabled; saveHudConfig(); }
+
+    private static void loadHudConfig() {
+        EmberHudConfig.State state = EmberHudConfig.load(gameDirectory());
+        fpsEnabled = state.fps();
+        coordinatesEnabled = state.coordinates();
+        keystrokesEnabled = state.keystrokes();
+        focusEnabled = state.focus();
+    }
+
+    private static void saveHudConfig() {
+        EmberHudConfig.save(gameDirectory(),
+                new EmberHudConfig.State(fpsEnabled, coordinatesEnabled, keystrokesEnabled, focusEnabled));
+    }
+
+    private static java.nio.file.Path gameDirectory() {
+        return MinecraftClient.getInstance().runDirectory.toPath();
+    }
 }
